@@ -1,0 +1,40 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+
+import '../../features/habits/domain/habit_enums.dart';
+import 'converters.dart';
+import 'tables.dart';
+
+part 'app_database.g.dart';
+
+/// Offline-first SQLite database backed by Drift.
+///
+/// Migration plan for future versions:
+/// - Always increment [schemaVersion] when changing any table, column, or index.
+/// - Keep every upgrade step additive and idempotent inside `onUpgrade` using
+///   `if (from < N) { ... }` guards so users can upgrade from any older version.
+/// - Preserve soft-delete (`deleted_at`) and UUID primary keys across migrations
+///   so Phase 10 sync remains backwards-compatible.
+/// - Add a migration test in `test/core/database/` for each new schema version.
+@DriftDatabase(tables: <Type>[Habits, HabitLogs, Settings])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor])
+    : super(executor ?? driftDatabase(name: 'consistently_db'));
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (Migrator m) async {
+      await m.createAll();
+    },
+    onUpgrade: (Migrator m, int from, int to) async {
+      // No upgrades yet. Future schema changes belong here as:
+      // if (from < 2) { ... }
+    },
+    beforeOpen: (OpeningDetails details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+}

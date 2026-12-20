@@ -1,0 +1,22 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../features/habits/data/habit_repository.dart';
+import '../../features/habits/data/log_repository.dart';
+import 'app_database.dart';
+
+final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((
+  Ref ref,
+) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
+
+final Provider<HabitRepository> habitRepositoryProvider =
+    Provider<HabitRepository>(
+      (Ref ref) => DriftHabitRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<LogRepository> logRepositoryProvider = Provider<LogRepository>(
+  (Ref ref) => DriftLogRepository(ref.watch(appDatabaseProvider)),
+);
