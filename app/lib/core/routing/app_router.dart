@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/stats/presentation/calendar_screen.dart';
+import '../../features/stats/presentation/stats_screen.dart';
+import '../../features/today/presentation/today_screen.dart';
+import '../widgets/app_shell.dart';
+
+final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
+  final router = GoRouter(
+    initialLocation: '/today',
+    routes: <RouteBase>[
+      StatefulShellRoute.indexedStack(
+        builder:
+            (
+              BuildContext context,
+              GoRouterState state,
+              StatefulNavigationShell navigationShell,
+            ) => AppShell(navigationShell: navigationShell),
+        branches: <StatefulShellBranch>[
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/today',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const TodayScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/stats',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const StatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/calendar',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const CalendarScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/settings',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+
+  ref.onDispose(router.dispose);
+  return router;
+});

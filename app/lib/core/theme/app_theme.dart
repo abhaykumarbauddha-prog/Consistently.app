@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+
+import 'app_colors.dart';
+
+/// Builds Consistently's light and dark Material 3 themes.
+abstract final class AppTheme {
+  static ThemeData get dark {
+    const colorScheme = ColorScheme.dark(
+      primary: AppColors.accent,
+      onPrimary: Color(0xFF052016),
+      secondary: AppColors.accentStrong,
+      onSecondary: Color(0xFF052016),
+      surface: AppColors.darkSurface,
+      onSurface: AppColors.darkText,
+      surfaceContainerLowest: AppColors.darkBg,
+      surfaceContainerLow: AppColors.darkBgAlt,
+      surfaceContainer: AppColors.darkSurface,
+      surfaceContainerHigh: AppColors.darkSurfaceHover,
+      outline: AppColors.darkBorderStrong,
+      outlineVariant: AppColors.darkBorder,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: AppColors.darkBg,
+      fontFamilyFallback: const <String>['Inter', 'SF Pro Text', 'Segoe UI'],
+      dividerColor: AppColors.darkBorder,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.darkBg,
+        foregroundColor: AppColors.darkText,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.darkSurface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusCard),
+          side: const BorderSide(color: AppColors.darkBorder),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.darkSurface,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(color: AppColors.darkBorderStrong),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(color: AppColors.darkBorderStrong),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.darkBgAlt,
+        indicatorColor: AppColors.accentSoft,
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        ),
+      ),
+      navigationRailTheme: const NavigationRailThemeData(
+        backgroundColor: AppColors.darkBgAlt,
+        indicatorColor: AppColors.accentSoft,
+        selectedIconTheme: IconThemeData(color: AppColors.accent),
+        selectedLabelTextStyle: TextStyle(
+          color: AppColors.accent,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedIconTheme: IconThemeData(color: AppColors.darkTextMuted),
+        unselectedLabelTextStyle: TextStyle(color: AppColors.darkTextMuted),
+      ),
+      extensions: const <ThemeExtension<dynamic>>[HeatmapColors.dark],
+    );
+  }
+
+  static ThemeData get light {
+    const colorScheme = ColorScheme.light(
+      primary: AppColors.accentStrong,
+      onPrimary: Colors.white,
+      secondary: AppColors.accent,
+      onSecondary: Color(0xFF052016),
+      surface: AppColors.lightSurface,
+      onSurface: AppColors.lightText,
+      surfaceContainerLowest: AppColors.lightBg,
+      surfaceContainerLow: AppColors.lightBgAlt,
+      surfaceContainer: AppColors.lightSurface,
+      surfaceContainerHigh: AppColors.lightSurfaceHover,
+      outline: AppColors.lightBorderStrong,
+      outlineVariant: AppColors.lightBorder,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: AppColors.lightBg,
+      fontFamilyFallback: const <String>['Inter', 'SF Pro Text', 'Segoe UI'],
+      dividerColor: AppColors.lightBorder,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.lightBg,
+        foregroundColor: AppColors.lightText,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.lightSurface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusCard),
+          side: const BorderSide(color: AppColors.lightBorder),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.lightSurface,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(color: AppColors.lightBorderStrong),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.radiusControl),
+          borderSide: const BorderSide(
+            color: AppColors.accentStrong,
+            width: 1.5,
+          ),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.lightSurface,
+        indicatorColor: const Color(0xFFD1FAE5),
+        labelTextStyle: WidgetStateProperty.all(
+          const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        ),
+      ),
+      navigationRailTheme: const NavigationRailThemeData(
+        backgroundColor: AppColors.lightSurface,
+        indicatorColor: Color(0xFFD1FAE5),
+        selectedIconTheme: IconThemeData(color: AppColors.accentStrong),
+        selectedLabelTextStyle: TextStyle(
+          color: AppColors.accentStrong,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedIconTheme: IconThemeData(color: AppColors.lightTextMuted),
+        unselectedLabelTextStyle: TextStyle(color: AppColors.lightTextMuted),
+      ),
+      extensions: const <ThemeExtension<dynamic>>[HeatmapColors.light],
+    );
+  }
+}
