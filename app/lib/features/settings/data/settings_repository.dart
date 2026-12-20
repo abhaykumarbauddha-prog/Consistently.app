@@ -8,6 +8,8 @@ abstract final class SettingKeys {
   static const String accentColor = 'accent_color';
   static const String weekStartDay = 'week_start_day';
   static const String reminderDefaultTime = 'reminder_default_time';
+  static const String locale = 'locale';
+  static const String onboardingComplete = 'onboarding_complete';
 }
 
 abstract interface class SettingsRepository {

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/habits/presentation/archived_habits_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/stats/presentation/calendar_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
@@ -59,6 +60,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (BuildContext context, GoRouterState state) =>
+            const OnboardingScreen(),
       ),
       GoRoute(
         path: '/habits/:id',

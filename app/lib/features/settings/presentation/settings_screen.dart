@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/database/database_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/locale_provider.dart';
 import '../../../core/theme/theme_mode_provider.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../data/backup_service.dart';
 import '../data/settings_repository.dart';
@@ -33,6 +35,8 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+    final l10n = AppLocalizations.of(context);
     final settingsAsync = ref.watch(settingsMapProvider);
     final settings = settingsAsync.asData?.value ?? const <String, String>{};
     final accentHex = settings[SettingKeys.accentColor] ?? '#34D399';
@@ -128,6 +132,33 @@ class SettingsScreen extends ConsumerWidget {
               Card(
                 child: Column(
                   children: <Widget>[
+                    ListTile(
+                      leading: const Icon(Icons.language_rounded),
+                      title: Text(l10n.settingsLanguage),
+                      trailing: DropdownButton<String>(
+                        value: locale.languageCode == 'hi' ? 'hi' : 'en',
+                        items: <DropdownMenuItem<String>>[
+                          DropdownMenuItem<String>(
+                            value: 'en',
+                            child: Text(l10n.languageEnglish),
+                          ),
+                          DropdownMenuItem<String>(
+                            value: 'hi',
+                            child: Text(l10n.languageHindi),
+                          ),
+                        ],
+                        onChanged: (String? code) {
+                          if (code == null) return;
+                          ref
+                              .read(localeProvider.notifier)
+                              .setLocale(Locale(code));
+                          ref
+                              .read(settingsRepositoryProvider)
+                              .setValue(SettingKeys.locale, code);
+                        },
+                      ),
+                    ),
+                    const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.calendar_view_week_outlined),
                       title: const Text('Week starts on'),
