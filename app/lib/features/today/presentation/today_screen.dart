@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../habits/presentation/habit_form_modal.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../domain/today_models.dart';
 import 'today_controller.dart';
@@ -18,6 +20,11 @@ class TodayScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Today')),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add habit',
+        onPressed: () => showHabitFormModal(context),
+        child: const Icon(Icons.add_rounded),
+      ),
       body: asyncState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object err, StackTrace _) =>
@@ -40,11 +47,25 @@ class TodayScreen extends ConsumerWidget {
                   else if (state.items.isEmpty)
                     const _AllDoneRestState()
                   else
-                    ...state.items.map(
-                      (TodayHabitItem item) => Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: _HabitCard(item: item),
-                      ),
+                    ReorderableListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      buildDefaultDragHandles: false,
+                      itemCount: state.items.length,
+                      onReorder: (int oldIndex, int newIndex) => ref
+                          .read(todayActionsProvider)
+                          .reorder(state.items, oldIndex, newIndex),
+                      itemBuilder: (BuildContext context, int index) {
+                        final item = state.items[index];
+                        return Padding(
+                          key: ValueKey<String>(item.habit.id),
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: _HabitCard(
+                            item: item,
+                            reorderIndex: state.items.length > 1 ? index : null,
+                          ),
+                        );
+                      },
                     ),
                 ],
               ),
@@ -287,9 +308,10 @@ class _AllDoneRestState extends StatelessWidget {
 }
 
 class _HabitCard extends ConsumerWidget {
-  const _HabitCard({required this.item});
+  const _HabitCard({required this.item, this.reorderIndex});
 
   final TodayHabitItem item;
+  final int? reorderIndex;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -355,6 +377,14 @@ class _HabitCard extends ConsumerWidget {
                 tooltip: 'Quick actions',
                 onPressed: () => _showQuickActions(context, ref, item),
               ),
+              if (reorderIndex != null)
+                ReorderableDragStartListener(
+                  index: reorderIndex!,
+                  child: const Padding(
+                    padding: EdgeInsets.only(left: 2),
+                    child: Icon(Icons.drag_handle_rounded, size: 20),
+                  ),
+                ),
             ],
           ),
         ),
@@ -417,6 +447,14 @@ class _HabitCard extends ConsumerWidget {
                 onTap: () async {
                   Navigator.pop(sheetContext);
                   await _showNoteDialog(context, actions, item);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.info_outline_rounded),
+                title: const Text('View details / Edit'),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  context.push('/habits/${item.habit.id}');
                 },
               ),
             ],

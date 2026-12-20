@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/habits/presentation/archived_habits_screen.dart';
+import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/stats/presentation/calendar_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
@@ -57,6 +59,16 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/habits/:id',
+        builder: (BuildContext context, GoRouterState state) =>
+            HabitDetailScreen(habitId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/settings/archived',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ArchivedHabitsScreen(),
       ),
     ],
   );

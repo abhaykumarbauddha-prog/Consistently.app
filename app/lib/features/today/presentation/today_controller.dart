@@ -228,6 +228,18 @@ class TodayActions {
       now: createdAt,
     );
   }
+
+  Future<void> reorder(
+    List<TodayHabitItem> current,
+    int oldIndex,
+    int newIndex,
+  ) async {
+    if (newIndex > oldIndex) newIndex -= 1;
+    final ids = current.map((TodayHabitItem i) => i.habit.id).toList();
+    final moved = ids.removeAt(oldIndex);
+    ids.insert(newIndex, moved);
+    await _ref.read(habitRepositoryProvider).reorder(ids);
+  }
 }
 
 final Provider<TodayActions> todayActionsProvider = Provider<TodayActions>(
