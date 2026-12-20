@@ -1,0 +1,314 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+
+import '../../../core/database/app_database.dart';
+import '../../habits/domain/habit_enums.dart';
+
+/// Import conflict strategy for JSON backup restore.
+enum ImportMode { merge, replace }
+
+/// Thrown when a backup JSON file fails validation before/during import.
+class BackupValidationException implements Exception {
+  const BackupValidationException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// Summary returned after a successful JSON import.
+class ImportSummary {
+  const ImportSummary({
+    required this.habitsImported,
+    required this.logsImported,
+    required this.settingsImported,
+  });
+
+  final int habitsImported;
+  final int logsImported;
+  final int settingsImported;
+}
+
+/// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
+class BackupService {
+  BackupService(this._db);
+
+  static const int currentSchemaVersion = 1;
+
+  final AppDatabase _db;
+
+  /// Exports all habits, logs, and settings as a versioned JSON backup string.
+  Future<String> exportJson({DateTime? now}) async {
+    final habits = await _db.select(_db.habits).get();
+    final logs = await _db.select(_db.habitLogs).get();
+    final settings = await _db.select(_db.settings).get();
+
+    final payload = <String, Object?>{
+      'schemaVersion': currentSchemaVersion,
+      'exportedAt': (now ?? DateTime.now()).toUtc().toIso8601String(),
+      'habits': habits
+          .map(
+            (Habit h) => <String, Object?>{
+              'id': h.id,
+              'name': h.name,
+              'icon': h.icon,
+              'color': h.color,
+              'category': h.category,
+              'type': h.type.wireValue,
+              'targetValue': h.targetValue,
+              'scheduleType': h.scheduleType.wireValue,
+              'scheduleDays': h.scheduleDays,
+              'timesPerWeek': h.timesPerWeek,
+              'reminderTime': h.reminderTime,
+              'whyNote': h.whyNote,
+              'sortOrder': h.sortOrder,
+              'archived': h.archived,
+              'createdAt': h.createdAt.toUtc().toIso8601String(),
+              'updatedAt': h.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': h.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+      'habitLogs': logs
+          .map(
+            (HabitLog l) => <String, Object?>{
+              'id': l.id,
+              'habitId': l.habitId,
+              'date': l.date,
+              'value': l.value,
+              'status': l.status.wireValue,
+              'note': l.note,
+              'createdAt': l.createdAt.toUtc().toIso8601String(),
+              'updatedAt': l.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': l.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+      'settings': settings
+          .map(
+            (Setting s) => <String, Object?>{
+              'key': s.key,
+              'value': s.value,
+              'createdAt': s.createdAt.toUtc().toIso8601String(),
+              'updatedAt': s.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': s.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+    };
+
+    return const JsonEncoder.withIndent('  ').convert(payload);
+  }
+
+  /// Exports `habit_logs` flattened with habit names in RFC-4180 CSV format.
+  Future<String> exportCsv() async {
+    final habits = await _db.select(_db.habits).get();
+    final logs = await _db.select(_db.habitLogs).get();
+    final habitNames = <String, String>{for (final h in habits) h.id: h.name};
+
+    final buffer = StringBuffer()
+      ..writeln(
+        'habit_id,habit_name,date,status,value,note,created_at,updated_at,deleted_at',
+      );
+
+    for (final log in logs) {
+      final row = <String>[
+        log.habitId,
+        habitNames[log.habitId] ?? '',
+        log.date,
+        log.status.wireValue,
+        log.value?.toString() ?? '',
+        log.note ?? '',
+        log.createdAt.toUtc().toIso8601String(),
+        log.updatedAt.toUtc().toIso8601String(),
+        log.deletedAt?.toUtc().toIso8601String() ?? '',
+      ];
+      buffer.writeln(row.map(_escapeCsvField).join(','));
+    }
+
+    return buffer.toString();
+  }
+
+  /// Validates and imports a JSON backup inside a single SQLite transaction.
+  ///
+  /// Any error rolls back the entire import so no partial data is written.
+  Future<ImportSummary> importJson(
+    String rawJson, {
+    required ImportMode mode,
+  }) async {
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(rawJson);
+    } catch (_) {
+      throw const BackupValidationException('Backup file is not valid JSON.');
+    }
+
+    if (decoded is! Map<String, dynamic>) {
+      throw const BackupValidationException(
+        'Backup root must be a JSON object.',
+      );
+    }
+
+    final version = decoded['schemaVersion'];
+    if (version != currentSchemaVersion) {
+      throw BackupValidationException(
+        'Unsupported backup schema version: $version (expected $currentSchemaVersion).',
+      );
+    }
+
+    final rawHabits = decoded['habits'];
+    final rawLogs = decoded['habitLogs'];
+    final rawSettings = decoded['settings'];
+
+    if (rawHabits is! List<dynamic> ||
+        rawLogs is! List<dynamic> ||
+        rawSettings is! List<dynamic>) {
+      throw const BackupValidationException(
+        'Backup must contain habits, habitLogs, and settings arrays.',
+      );
+    }
+
+    return _db.transaction(() async {
+      if (mode == ImportMode.replace) {
+        await _db.delete(_db.habitLogs).go();
+        await _db.delete(_db.habits).go();
+        await _db.delete(_db.settings).go();
+      }
+
+      for (final raw in rawHabits) {
+        final m = _requireMap(raw, 'habit');
+        final type = HabitType.fromWire(_requireString(m, 'type'));
+        final scheduleType = ScheduleType.fromWire(
+          _requireString(m, 'scheduleType'),
+        );
+        final rawDays = m['scheduleDays'];
+        final days = rawDays is List<dynamic>
+            ? rawDays.map((dynamic d) => d as int).toList(growable: false)
+            : const <int>[];
+
+        await _db
+            .into(_db.habits)
+            .insertOnConflictUpdate(
+              HabitsCompanion.insert(
+                id: _requireString(m, 'id'),
+                name: _requireString(m, 'name'),
+                icon: _requireString(m, 'icon'),
+                color: _requireString(m, 'color'),
+                category: Value<String>(m['category'] as String? ?? 'general'),
+                type: type,
+                targetValue: Value<int?>(m['targetValue'] as int?),
+                scheduleType: scheduleType,
+                scheduleDays: Value<List<int>>(days),
+                timesPerWeek: Value<int?>(m['timesPerWeek'] as int?),
+                reminderTime: Value<String?>(m['reminderTime'] as String?),
+                whyNote: Value<String?>(m['whyNote'] as String?),
+                sortOrder: Value<int>(m['sortOrder'] as int? ?? 0),
+                archived: Value<bool>(m['archived'] as bool? ?? false),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
+      for (final raw in rawLogs) {
+        final m = _requireMap(raw, 'habitLog');
+        final status = HabitLogStatus.fromWire(_requireString(m, 'status'));
+        await _db
+            .into(_db.habitLogs)
+            .insertOnConflictUpdate(
+              HabitLogsCompanion.insert(
+                id: _requireString(m, 'id'),
+                habitId: _requireString(m, 'habitId'),
+                date: _requireString(m, 'date'),
+                value: Value<int?>(m['value'] as int?),
+                status: status,
+                note: Value<String?>(m['note'] as String?),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
+      for (final raw in rawSettings) {
+        final m = _requireMap(raw, 'setting');
+        await _db
+            .into(_db.settings)
+            .insertOnConflictUpdate(
+              SettingsCompanion.insert(
+                key: _requireString(m, 'key'),
+                value: _requireString(m, 'value'),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
+      return ImportSummary(
+        habitsImported: rawHabits.length,
+        logsImported: rawLogs.length,
+        settingsImported: rawSettings.length,
+      );
+    });
+  }
+
+  /// Permanently deletes all local habits, logs, and settings inside a transaction.
+  Future<void> deleteAllData() {
+    return _db.transaction(() async {
+      await _db.delete(_db.habitLogs).go();
+      await _db.delete(_db.habits).go();
+      await _db.delete(_db.settings).go();
+    });
+  }
+
+  static String _escapeCsvField(String field) {
+    if (field.contains(',') ||
+        field.contains('"') ||
+        field.contains('\n') ||
+        field.contains('\r')) {
+      return '"${field.replaceAll('"', '""')}"';
+    }
+    return field;
+  }
+
+  static Map<String, dynamic> _requireMap(Object? raw, String label) {
+    if (raw is! Map<String, dynamic>) {
+      throw BackupValidationException('Invalid $label entry in backup.');
+    }
+    return raw;
+  }
+
+  static String _requireString(Map<String, dynamic> map, String key) {
+    final value = map[key];
+    if (value is! String || value.isEmpty) {
+      throw BackupValidationException('Missing or invalid field: $key.');
+    }
+    return value;
+  }
+
+  static DateTime _requireDateTime(Map<String, dynamic> map, String key) {
+    final raw = _requireString(map, key);
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null) {
+      throw BackupValidationException('Invalid timestamp for field: $key.');
+    }
+    return parsed.toUtc();
+  }
+
+  static DateTime? _optionalDateTime(Map<String, dynamic> map, String key) {
+    final raw = map[key];
+    if (raw == null) return null;
+    if (raw is! String) {
+      throw BackupValidationException('Invalid timestamp for field: $key.');
+    }
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null) {
+      throw BackupValidationException('Invalid timestamp for field: $key.');
+    }
+    return parsed.toUtc();
+  }
+}

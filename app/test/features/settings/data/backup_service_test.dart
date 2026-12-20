@@ -1,0 +1,162 @@
+import 'dart:convert';
+
+import 'package:consistently/core/database/app_database.dart';
+import 'package:consistently/features/habits/data/habit_repository.dart';
+import 'package:consistently/features/habits/data/log_repository.dart';
+import 'package:consistently/features/habits/domain/habit_enums.dart';
+import 'package:consistently/features/settings/data/backup_service.dart';
+import 'package:consistently/features/settings/data/settings_repository.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late AppDatabase db;
+  late DriftHabitRepository habitRepo;
+  late DriftLogRepository logRepo;
+  late DriftSettingsRepository settingsRepo;
+  late BackupService backup;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    habitRepo = DriftHabitRepository(db);
+    logRepo = DriftLogRepository(db);
+    settingsRepo = DriftSettingsRepository(db);
+    backup = BackupService(db);
+  });
+
+  tearDown(() async {
+    await db.close();
+  });
+
+  test('round-trip export -> wipe -> import restores identical data', () async {
+    final habit = await habitRepo.create(
+      const NewHabitInput(
+        name: 'Code practice',
+        icon: 'code',
+        color: '#34D399',
+        category: 'coding',
+        type: HabitType.timed,
+        targetValue: 60,
+        scheduleType: ScheduleType.weekdays,
+        scheduleDays: <int>[1, 2, 3, 4, 5],
+        whyNote: 'Build daily skill',
+      ),
+      now: DateTime.utc(2026, 12, 1),
+    );
+    await logRepo.setLog(
+      habitId: habit.id,
+      date: '2026-12-20',
+      status: HabitLogStatus.done,
+      value: 75,
+      note: 'Finished Phase 7, "cleanly"',
+      now: DateTime.utc(2026, 12, 20),
+    );
+    await settingsRepo.setValue(SettingKeys.weekStartDay, '7');
+
+    final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
+    final csv = await backup.exportCsv();
+    expect(csv, contains('Code practice'));
+    expect(csv, contains('"Finished Phase 7, ""cleanly"""'));
+
+    await backup.deleteAllData();
+    expect(await db.select(db.habits).get(), isEmpty);
+    expect(await db.select(db.habitLogs).get(), isEmpty);
+    expect(await db.select(db.settings).get(), isEmpty);
+
+    final summary = await backup.importJson(json, mode: ImportMode.replace);
+    expect(summary.habitsImported, 1);
+    expect(summary.logsImported, 1);
+    expect(summary.settingsImported, 1);
+
+    final restoredHabit = await habitRepo.getById(habit.id);
+    expect(restoredHabit?.name, 'Code practice');
+    expect(restoredHabit?.scheduleDays, <int>[1, 2, 3, 4, 5]);
+    expect(restoredHabit?.whyNote, 'Build daily skill');
+
+    final restoredLogs = await logRepo.getLogsInRange(
+      startDate: '2026-12-01',
+      endDate: '2026-12-31',
+    );
+    expect(restoredLogs.single.value, 75);
+    expect(restoredLogs.single.note, 'Finished Phase 7, "cleanly"');
+    expect(await settingsRepo.getValue(SettingKeys.weekStartDay), '7');
+  });
+
+  test(
+    'rejects invalid JSON, wrong schemaVersion, and missing arrays',
+    () async {
+      await expectLater(
+        backup.importJson('not json', mode: ImportMode.merge),
+        throwsA(isA<BackupValidationException>()),
+      );
+      await expectLater(
+        backup.importJson(
+          jsonEncode(<String, Object?>{
+            'schemaVersion': 99,
+            'habits': <Object?>[],
+            'habitLogs': <Object?>[],
+            'settings': <Object?>[],
+          }),
+          mode: ImportMode.merge,
+        ),
+        throwsA(isA<BackupValidationException>()),
+      );
+      await expectLater(
+        backup.importJson(
+          jsonEncode(<String, Object?>{'schemaVersion': 1}),
+          mode: ImportMode.merge,
+        ),
+        throwsA(isA<BackupValidationException>()),
+      );
+    },
+  );
+
+  test('rolls back entire transaction when a later row is malformed', () async {
+    final existing = await habitRepo.create(
+      const NewHabitInput(
+        name: 'Existing',
+        icon: 'check',
+        color: '#34D399',
+        type: HabitType.yesNo,
+        scheduleType: ScheduleType.daily,
+      ),
+      now: DateTime.utc(2026, 12, 1),
+    );
+
+    final badBackup = jsonEncode(<String, Object?>{
+      'schemaVersion': 1,
+      'habits': <Object?>[
+        <String, Object?>{
+          'id': 'valid-new-id',
+          'name': 'Should Roll Back',
+          'icon': 'code',
+          'color': '#34D399',
+          'type': 'yes_no',
+          'scheduleType': 'daily',
+          'scheduleDays': <int>[],
+          'createdAt': '2026-12-20T00:00:00.000Z',
+          'updatedAt': '2026-12-20T00:00:00.000Z',
+        },
+        <String, Object?>{
+          'id': 'bad-id',
+          // Missing required 'name' -> throws mid-transaction
+          'icon': 'code',
+          'color': '#34D399',
+          'type': 'yes_no',
+          'scheduleType': 'daily',
+        },
+      ],
+      'habitLogs': <Object?>[],
+      'settings': <Object?>[],
+    });
+
+    await expectLater(
+      backup.importJson(badBackup, mode: ImportMode.replace),
+      throwsA(isA<BackupValidationException>()),
+    );
+
+    // Existing row is untouched and 'valid-new-id' was rolled back.
+    final habitsAfter = await db.select(db.habits).get();
+    expect(habitsAfter.map((Habit h) => h.id).toList(), <String>[existing.id]);
+  });
+}

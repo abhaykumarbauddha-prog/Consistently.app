@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/data/log_repository.dart';
+import '../../features/settings/data/backup_service.dart';
+import '../../features/settings/data/settings_repository.dart';
 import 'app_database.dart';
 
 final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((
@@ -19,4 +21,13 @@ final Provider<HabitRepository> habitRepositoryProvider =
 
 final Provider<LogRepository> logRepositoryProvider = Provider<LogRepository>(
   (Ref ref) => DriftLogRepository(ref.watch(appDatabaseProvider)),
+);
+
+final Provider<SettingsRepository> settingsRepositoryProvider =
+    Provider<SettingsRepository>(
+      (Ref ref) => DriftSettingsRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<BackupService> backupServiceProvider = Provider<BackupService>(
+  (Ref ref) => BackupService(ref.watch(appDatabaseProvider)),
 );
