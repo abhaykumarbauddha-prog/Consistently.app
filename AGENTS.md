@@ -75,3 +75,4 @@ test/
     - What is not done
     - Risks
     - Next recommended phase
+11. After finishing every phase, **cross-check all completed phases** (`dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`, and code scan), fix any errors found, report the real results, and **wait for user approval before starting the next phase**.
