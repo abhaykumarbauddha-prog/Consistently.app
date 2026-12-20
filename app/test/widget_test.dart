@@ -31,12 +31,12 @@ void main() {
 
       await tester.tap(find.text('Stats'));
       await tester.pumpAndSettle();
-      expect(find.text('Stats & Heatmap'), findsOneWidget);
+      expect(find.text('90-day heatmap'), findsOneWidget);
 
       await tester.tap(find.text('Calendar'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Month view and day detail sheet arrive in Phase 5.'),
+        find.text('Tap any day to view or edit habit statuses.'),
         findsOneWidget,
       );
 
