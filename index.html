@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consistently — Habit Tracker Built in Public</title>
+    <meta
+      name="description"
+      content="A minimal habit tracker built in public by a student developer using it to fix his own life. Join the waitlist and grab the free starter habit template."
+    />
+    <meta property="og:title" content="Consistently — Fix Your Routine, One Day at a Time" />
+    <meta
+      property="og:description"
+      content="Minimal habit tracker, heatmaps, and 30-day student challenges. Built in public alongside college."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Consistently home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand-name">Consistently</span>
+          <span class="brand-badge">BETA</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#demo">Live Demo</a>
+          <a href="#template">Free Template</a>
+          <a href="#roadmap">Build Log</a>
+          <a href="#pricing">Early Access</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#waitlist" class="btn btn-sm btn-primary">Join Waitlist</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Day 12 of building in public</span>
+            </div>
+
+            <h1>
+              Show up every day.<br />
+              <span class="text-gradient">Track what actually matters.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              A minimal habit tracker built by a student developer alongside college — to fix my own coding, gym, and study routines. No bloat, just streaks, heatmaps, and accountability.
+            </p>
+
+            <form class="hero-form" id="heroWaitlistForm" novalidate>
+              <input
+                type="email"
+                id="heroEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                aria-label="Email address"
+              />
+              <button type="submit" class="btn btn-primary">
+                Join Waitlist
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <p class="form-note" id="heroFormNote">
+              Get early beta access + the free <strong>30-Day Habit Tracker Template</strong>. No spam.
+            </p>
+
+            <div class="hero-proof">
+              <div class="proof-item">
+                <span class="proof-value">Free</span>
+                <span class="proof-label">Starter template</span>
+              </div>
+              <div class="proof-divider" aria-hidden="true"></div>
+              <div class="proof-item">
+                <span class="proof-value">20–50</span>
+                <span class="proof-label">First beta spots</span>
+              </div>
+              <div class="proof-divider" aria-hidden="true"></div>
+              <div class="proof-item">
+                <span class="proof-value">₹0</span>
+                <span class="proof-label">To join waitlist</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mini App Preview -->
+          <div class="hero-preview" id="demo">
+            <div class="app-card">
+              <div class="app-card-header">
+                <div>
+                  <div class="app-card-eyebrow">Interactive Preview</div>
+                  <div class="app-card-title">Today's Check-in</div>
+                </div>
+                <div class="streak-chip" title="Current streak">
+                  <span class="streak-flame" aria-hidden="true">●</span>
+                  <span id="streakCount">14</span>d streak
+                </div>
+              </div>
+
+              <div class="habit-list" id="habitList" role="group" aria-label="Today's habits">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="progress-row">
+                <span class="progress-label">Today's completion</span>
+                <span class="progress-value" id="completionText">60% (3/5)</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progressFill" style="width: 60%"></div>
+              </div>
+
+              <div class="heatmap-section">
+                <div class="heatmap-header">
+                  <span>Last 12 weeks</span>
+                  <div class="heatmap-legend" aria-hidden="true">
+                    <span>Less</span>
+                    <i class="cell l0"></i>
+                    <i class="cell l1"></i>
+                    <i class="cell l2"></i>
+                    <i class="cell l3"></i>
+                    <i class="cell l4"></i>
+                    <span>More</span>
+                  </div>
+                </div>
+                <div class="heatmap-grid" id="heatmapGrid" aria-label="Habit consistency heatmap">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+            <p class="preview-hint">Click any habit above to watch your streak and today's square update.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why / Built in Public -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Why Consistently</span>
+            <h2>Built for students who want discipline, not another cluttered dashboard.</h2>
+            <p>
+              Most habit apps bury you in settings, popups, and guilt. Consistently stays fast, focused, and honest about your daily output.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">01</div>
+              <h3>GitHub-style heatmaps</h3>
+              <p>See your last 90 days of consistency in one glance. Missed days stay visible so you build real streaks instead of cheating them.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">02</div>
+              <h3>Made for college schedules</h3>
+              <p>Designed around classes, coding practice, gym, and exam prep — including dedicated AKTU semester &amp; revision templates.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">03</div>
+              <h3>30-day public challenges</h3>
+              <p>Join small accountability sprints for coding, fitness, or study. Share your heatmap without showing your entire to-do list.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">04</div>
+              <h3>Built in public</h3>
+              <p>Every feature, bug, and milestone is documented via Shorts and devlogs. Early waitlist members help shape what ships next.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Free Template Lead Magnet -->
+      <section class="section section-alt" id="template">
+        <div class="container template-grid">
+          <div>
+            <span class="eyebrow">Start before the app launches</span>
+            <h2>Grab the free 30-day habit tracker template.</h2>
+            <p class="section-lead">
+              You don't have to wait for beta access to start fixing your routine. Download the clean starter template right now — works in Notion, Obsidian, or printed on paper.
+            </p>
+            <ul class="checklist">
+              <li>Daily check-in matrix for 5 core habits</li>
+              <li>Weekly reflection prompts (what worked, what slipped)</li>
+              <li>30-day coding, gym, &amp; study preset examples</li>
+              <li>Zero sign-up friction — instant Markdown download</li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="downloadTemplateBtn">
+                Download Free Template (.md)
+              </button>
+              <a href="#pricing" class="btn btn-secondary">See Upcoming Packs</a>
+            </div>
+            <p class="form-note" id="downloadNote"></p>
+          </div>
+
+          <div class="template-preview">
+            <div class="code-window">
+              <div class="code-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="code-title">30-day-habit-tracker.md</span>
+              </div>
+              <pre><code># Consistently — 30-Day Habit Starter
+
+## Core 5 Habits
+- [ ] Code / Full-stack practice (60 min)
+- [ ] Study / Exam prep (2 hrs)
+- [ ] Gym / Workout (45 min)
+- [ ] Read / Learn (20 min)
+- [ ] Sleep before 12:30 AM
+
+## Week 1 Check-in
+| Day | Code | Study | Gym | Read | Sleep | Score |
+|-----|------|-------|-----|------|-------|-------|
+| D01 |  [x] |  [x]  | [ ] |  [x] |  [x]  |  4/5  |
+| D02 |  [x] |  [ ]  | [x] |  [x] |  [ ]  |  3/5  |
+| D03 |  [ ] |  [ ]  | [ ] |  [ ] |  [ ]  |  0/5  |
+
+&gt; Rule: Never miss twice.</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 90-Day Build in Public Roadmap -->
+      <section class="section" id="roadmap">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">90-Day Roadmap</span>
+            <h2>Follow the build, week by week.</h2>
+            <p>Transparent milestones from first landing page to beta release and public 30-day challenge.</p>
+          </div>
+
+          <div class="phase-tabs" role="tablist" aria-label="Roadmap phases">
+            <button type="button" class="phase-tab active" data-phase="foundation" role="tab" aria-selected="true">
+              Days 1–14 · Foundation
+            </button>
+            <button type="button" class="phase-tab" data-phase="build" role="tab" aria-selected="false">
+              Days 15–45 · Build &amp; Templates
+            </button>
+            <button type="button" class="phase-tab" data-phase="beta" role="tab" aria-selected="false">
+              Days 46–90 · Beta &amp; Launch
+            </button>
+          </div>
+
+          <div class="phase-panel" id="phasePanel">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing / Early Access Preview -->
+      <section class="section section-alt" id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Early Access</span>
+            <h2>Simple pricing designed for students.</h2>
+            <p>Start free with templates and the core tracker. Support the indie build later if it earns a spot in your daily routine.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <div class="price-tier">Starter</div>
+              <div class="price-amount">₹0</div>
+              <p class="price-desc">Free forever. Enough to build your first 30-day streak.</p>
+              <ul class="checklist compact">
+                <li>Free 30-day habit template</li>
+                <li>Core habit check-ins (up to 5 habits)</li>
+                <li>Heatmap &amp; streak view</li>
+                <li>Public challenge access</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-secondary btn-block">Join Free Waitlist</a>
+            </article>
+
+            <article class="price-card featured">
+              <div class="featured-tag">Founder's Deal · Limited</div>
+              <div class="price-tier">Template Pack + Lifetime</div>
+              <div class="price-amount">₹299 <span class="price-note">est. launch</span></div>
+              <p class="price-desc">Early supporter bundle for the first 50 beta members.</p>
+              <ul class="checklist compact">
+                <li>Unlimited habits &amp; custom categories</li>
+                <li>All Notion + Printable + AKTU student packs</li>
+                <li>Founder's badge inside the app</li>
+                <li>Direct Telegram / WhatsApp beta group</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-primary btn-block">Reserve Early Access</a>
+            </article>
+
+            <article class="price-card">
+              <div class="price-tier">Student Packs</div>
+              <div class="price-amount">₹49–199</div>
+              <p class="price-desc">One-time digital packs arriving before the full app.</p>
+              <ul class="checklist compact">
+                <li>AKTU semester &amp; exam-prep planner</li>
+                <li>30-day coding consistency pack</li>
+                <li>Fitness + daily routine printable PDF</li>
+                <li>UPI / Razorpay / Gumroad delivery</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-secondary btn-block">Get Launch Alert</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Waitlist Section -->
+      <section class="section" id="waitlist">
+        <div class="container">
+          <div class="waitlist-box">
+            <div class="waitlist-copy">
+              <span class="eyebrow">Join the Waitlist</span>
+              <h2>Get the beta invite &amp; free template.</h2>
+              <p>
+                Tell me what you're trying to stay consistent with. I'll send the starter template immediately and invite the first 20–50 people as soon as the MVP is ready.
+              </p>
+              <div class="social-links">
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube Shorts ↗</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+              </div>
+            </div>
+
+            <form class="waitlist-form" id="mainWaitlistForm" novalidate>
+              <div class="field">
+                <label for="waitlistEmail">Email address *</label>
+                <input
+                  type="email"
+                  id="waitlistEmail"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="waitlistGoal">What habit are you building first?</label>
+                <select id="waitlistGoal" name="goal">
+                  <option value="coding">Coding / full-stack consistency</option>
+                  <option value="study">College study / AKTU exam prep</option>
+                  <option value="fitness">Gym / fitness routine</option>
+                  <option value="all">Fix my whole daily routine</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="waitlistWhatsapp">WhatsApp number <span class="optional">(optional, for beta invite)</span></label>
+                <input
+                  type="tel"
+                  id="waitlistWhatsapp"
+                  name="whatsapp"
+                  placeholder="+91 98765 43210"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                Join the Beta Waitlist
+              </button>
+
+              <p class="form-feedback" id="mainFormFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="container faq-wrap">
+          <div class="section-header">
+            <span class="eyebrow">FAQ</span>
+            <h2>Quick answers.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>When does the Consistently beta launch?</summary>
+              <p>The MVP is planned for Days 46–90 of the public build. Waitlist members get first access before any public launch.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Will there be a free version?</summary>
+              <p>Yes. The core tracker and the starter 30-day template will always have a free tier so students can use it without paying.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Who is building this?</summary>
+              <p>A student developer building Consistently in public alongside college, sharing every milestone as Shorts and devlogs.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How will I receive the digital template packs?</summary>
+              <p>The free starter template downloads right from this page. Paid packs will be delivered instantly as Notion links and printable PDFs via UPI/Razorpay or Gumroad.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>Consistently.app</span>
+        </div>
+        <p class="footer-copy">Built in public · Student developer + discipline · © <span id="year">2026</span></p>
+        <div class="footer-links">
+          <a href="#demo">Demo</a>
+          <a href="#template">Template</a>
+          <a href="#waitlist">Waitlist</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
