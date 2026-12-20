@@ -47,6 +47,9 @@ dependencies:
   intl: 0.20.2
   flutter_localizations:
     sdk: flutter
+  tray_manager: ^0.5.3
+  window_manager: ^0.5.2
+  hotkey_manager: ^0.2.3
 
 dev_dependencies:
   flutter_test:
