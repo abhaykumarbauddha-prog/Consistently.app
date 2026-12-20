@@ -10,6 +10,7 @@ abstract final class SettingKeys {
   static const String reminderDefaultTime = 'reminder_default_time';
   static const String locale = 'locale';
   static const String onboardingComplete = 'onboarding_complete';
+  static const String aiEnabled = 'ai_enabled';
 }
 
 abstract interface class SettingsRepository {
