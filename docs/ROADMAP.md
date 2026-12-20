@@ -1,0 +1,220 @@
+# Roadmap — Consistently
+
+Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](../AGENTS.md) and end every phase with a **DONE REPORT**.
+
+> Do not implement anything from a later phase. Capture out-of-scope ideas in `docs/IDEAS.md`.
+
+---
+
+## Phase 0 — Setup & design system
+**Goal:** Initialize the Flutter project, configure core dependencies, routing skeleton, and Material 3 theme matching `consistentlyapp.vercel.app`.
+
+**Tasks:**
+- [ ] Create the Flutter project for Android, iOS, Windows, macOS, and Linux.
+- [ ] Add core packages via `flutter pub add` (Riverpod, `go_router`, fonts/icons if needed).
+- [ ] Set up `lib/core/{theme,routing,utils,widgets}` and feature folder conventions.
+- [ ] Implement dark and light `ThemeData` using exact tokens from `docs/PRD.md`.
+- [ ] Add placeholder routes for core screens in `go_router`.
+- [ ] Verify `dart format`, `flutter analyze`, and `flutter test` pass.
+
+**Acceptance criteria:**
+- App compiles and launches cleanly on the current dev platform with the Consistently dark/light theme applied.
+- Navigation shell switches cleanly between placeholder screens.
+- `dart format`, `flutter analyze`, and `flutter test` pass with zero errors.
+
+---
+
+## Phase 1 — Data layer
+**Goal:** Set up the offline-first Drift/SQLite database, tables, repositories, and starter presets.
+
+**Tasks:**
+- [ ] Add Drift & SQLite packages via `flutter pub add` and dev dependencies for `build_runner`.
+- [ ] Confirm schema details (`id` type, optional `category`, `why_note`, `sort_order` columns) before migrating.
+- [ ] Define `habits`, `habit_logs` (unique `(habit_id, date)`), and `settings` tables.
+- [ ] Run `build_runner` to generate Drift code.
+- [ ] Implement repositories for habits, logs, and settings.
+- [ ] Add unit tests using an in-memory database (CRUD, archive preserves logs, unique date constraint).
+
+**Acceptance criteria:**
+- All tables create cleanly via Drift migrations with no hand-written generated code.
+- Repository CRUD and unique `(habit_id, date)` tests pass.
+- No network code exists anywhere in the app.
+
+---
+
+## Phase 2 — Streak engine with tests
+**Goal:** Build and thoroughly test the pure-Dart schedule and streak engine.
+
+**Tasks:**
+- [ ] Implement schedule matching (`daily`, `weekdays`, `times_per_week`).
+- [ ] Implement streak calculation rules:
+  - Consecutive scheduled days completed.
+  - Unscheduled days never break streaks.
+  - `skipped` and `frozen` days neither break nor add to streaks.
+  - Max 2 `frozen` days per habit per calendar month.
+  - Missed scheduled days stay visibly missed.
+- [ ] Compute `currentStreak`, `bestStreak`, `totalCompletions`, and `missedYesterday` ("bounce back" flag).
+- [ ] Write comprehensive unit tests covering edge cases (month boundaries, freeze cap, empty history, unscheduled gaps, `times_per_week`).
+
+**Acceptance criteria:**
+- Streak engine has zero Flutter/UI imports.
+- All unit tests pass covering every rule and edge case.
+- Freeze cap enforcement rejects a 3rd freeze in the same calendar month.
+
+---
+
+## Phase 3 — Today screen
+**Goal:** Ship the fast, calm primary screen where users log today's habits in under 2 seconds.
+
+**Tasks:**
+- [ ] Display only habits scheduled for today.
+- [ ] One-tap toggle for `yes_no` habits; inline inputs for `count` and `timed` habits.
+- [ ] Header displaying today's completion percentage and best active streak.
+- [ ] "Bounce back" banner when yesterday was missed ("never miss twice").
+- [ ] Quick actions sheet/menu per habit: skip, freeze (respecting 2/month limit), add/edit note.
+
+**Acceptance criteria:**
+- Checking off a `yes_no` habit takes 1 tap and persists across app restarts.
+- Header completion % and streak update immediately when logs change.
+- Freezes past the monthly cap are blocked with a clear message.
+- Widget tests cover check-off, inline count/timed input, and bounce-back banner.
+
+---
+
+## Phase 4 — Habit management
+**Goal:** Full habit lifecycle management and starter presets.
+
+**Tasks:**
+- [ ] Add/Edit habit screen (name, icon, color, category, type, target value, schedule, optional reminder time, optional "why" note).
+- [ ] Starter presets: Code practice, Study, Gym, Read, Sleep on time, AKTU exam prep, 30-day challenge presets.
+- [ ] Habit detail screen (history summary, edit, archive, delete with confirmation).
+- [ ] Reorder habits UI with persisted order.
+
+**Acceptance criteria:**
+- Users can create, edit, reorder, archive, and delete all 3 habit types and 3 schedule types.
+- Archiving hides a habit from Today while preserving its full log history.
+- Presets populate the Add form accurately.
+
+---
+
+## Phase 5 — Stats & heatmap
+**Goal:** Honest visual progress tracking with heatmaps, summaries, and calendar drill-down.
+
+**Tasks:**
+- [ ] GitHub-style 90-day heatmap (overall and per habit) using PRD heatmap tokens.
+- [ ] Completion rates over 7, 30, and 90 days.
+- [ ] Weekly and monthly summaries, plus best and worst weekday.
+- [ ] Calendar view with a per-day detail bottom sheet (showing done, skipped, frozen, missed, and notes).
+
+**Acceptance criteria:**
+- Missed scheduled days remain visibly distinct from unscheduled days.
+- Completion rates match pure-Dart calculation tests.
+- Tapping any calendar day opens accurate logs for that date.
+
+---
+
+## Phase 6 — Reminders
+**Goal:** Per-habit local notifications with smart quiet behavior and actions.
+
+**Tasks:**
+- [ ] Integrate `flutter_local_notifications` and permission handling.
+- [ ] Schedule per-habit reminders matching `schedule_type` and `reminder_time`.
+- [ ] Add notification actions: **Done**, **Snooze**, **Skip**.
+- [ ] Cancel/suppress reminder if the habit is already completed for the day.
+- [ ] Document/verify desktop behavior on Windows, macOS, and Linux (mark untested platforms `UNVERIFIED`).
+
+**Acceptance criteria:**
+- Notifications fire at scheduled times on verified platforms.
+- Completing a habit suppresses that day's reminder.
+- Action buttons update `habit_logs` properly.
+
+---
+
+## Phase 7 — Export/Import & settings
+**Goal:** Full data ownership, customization, and accessibility polish.
+
+**Tasks:**
+- [ ] Export all data to CSV and JSON.
+- [ ] Import CSV/JSON with validation and conflict handling.
+- [ ] Delete-all-data option with explicit confirmation dialog.
+- [ ] Settings UI: light/dark/system theme, accent color, week start day, color-blind-safe heatmap option.
+- [ ] Accessibility pass: large text scaling and screen-reader semantics/labels.
+
+**Acceptance criteria:**
+- Exporting then re-importing JSON restores habits and logs accurately.
+- Invalid import files fail gracefully without corrupting existing data.
+- Theme, accent, week start day, and color-blind heatmap persist across restarts.
+
+---
+
+## Phase 8 — Onboarding & Hindi
+**Goal:** Smooth first-run experience and English/Hindi localization.
+
+**Tasks:**
+- [ ] Build short onboarding flow with preset habit selection (skippable).
+- [ ] Add Flutter localization (`l10n`) for English and Hindi across all MVP screens.
+- [ ] Persist selected locale in `settings`.
+
+**Acceptance criteria:**
+- First launch guides users into Today with selected presets in under 30 seconds.
+- Switching between English and Hindi updates all strings cleanly with no overflow.
+
+---
+
+## Phase 9 — Desktop tray & mobile widgets
+**Goal:** Quick-log everywhere without opening the full app.
+
+**Tasks:**
+- [ ] Android and iOS home-screen widgets showing today's habits.
+- [ ] Desktop menu-bar / system-tray quick-log on Windows, macOS, and Linux.
+- [ ] Global keyboard shortcut for quick add on desktop.
+- [ ] Add GitHub Actions workflows for Windows and Linux builds.
+
+**Acceptance criteria:**
+- Widgets and tray reflect live completion state and allow quick logging (platforms not available locally marked `UNVERIFIED`).
+- CI workflows build Windows and Linux artifacts cleanly.
+
+---
+
+## Phase 10 — Sync & accounts
+**Goal:** Optional Supabase authentication and multi-device sync while staying local-first.
+
+**Tasks:**
+- [ ] Add optional account sign-in/sign-up via Supabase.
+- [ ] Design conflict-resolution rules (local-first, last-write-wins or explicit timestamps).
+- [ ] Sync `habits`, `habit_logs`, and `settings` securely with RLS.
+
+**Acceptance criteria:**
+- Users can still use the entire app without creating an account.
+- Signed-in users sync cleanly across devices with no cross-user data exposure.
+
+---
+
+## Phase 11 — Challenges
+**Goal:** Social consistency sprints with privacy-safe sharing.
+
+**Tasks:**
+- [ ] 7, 14, and 30-day sprint templates (coding, study, fitness).
+- [ ] Shareable heatmap-only progress card (hides private habit names).
+- [ ] Optional small accountability groups (2–5 people).
+
+**Acceptance criteria:**
+- Shareable card exports cleanly without leaking private habit details.
+- Sprint progress tracks accurately against challenge dates.
+
+---
+
+## Phase 12 — AI features (opt-in)
+**Goal:** Helpful, privacy-respecting AI tools powered by our own backend.
+
+**Tasks:**
+- [ ] Build small Node.js backend proxy (no AI keys in the Flutter app).
+- [ ] Natural-language habit creation (e.g., `"gym Mon/Wed/Fri at 6am"`).
+- [ ] Weekly review: what worked, what slipped, one small suggestion.
+- [ ] Tiny-habit mode (shrinks a habit when struggling).
+- [ ] Mood and energy check-ins linked to habits.
+
+**Acceptance criteria:**
+- All AI features are strictly opt-in and off by default.
+- Zero provider API keys exist inside client code.
+- App remains fully functional when offline or with AI disabled.
