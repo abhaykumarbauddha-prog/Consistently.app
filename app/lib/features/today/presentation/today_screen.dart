@@ -1,34 +1,605 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class TodayScreen extends StatelessWidget {
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/habit_ui_helpers.dart';
+import '../../habits/domain/habit_enums.dart';
+import '../../stats/domain/streak_engine.dart';
+import '../domain/today_models.dart';
+import 'today_controller.dart';
+
+class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final asyncState = ref.watch(todayStateProvider);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Today')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text('Today', style: textTheme.headlineMedium),
-              const SizedBox(height: 8),
-              Text(
-                'Habit check-ins arrive in Phase 3.',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.65),
+      body: asyncState.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (Object err, StackTrace _) =>
+            Center(child: Text('Could not load today: $err')),
+        data: (TodayViewState state) {
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: <Widget>[
+                  _TodayHeaderCard(state: state),
+                  if (state.showBounceBack) ...<Widget>[
+                    const SizedBox(height: 12),
+                    const _BounceBackBanner(),
+                  ],
+                  const SizedBox(height: 16),
+                  if (!state.hasAnyHabits)
+                    const _StarterEmptyState()
+                  else if (state.items.isEmpty)
+                    const _AllDoneRestState()
+                  else
+                    ...state.items.map(
+                      (TodayHabitItem item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _HabitCard(item: item),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _TodayHeaderCard extends StatelessWidget {
+  const _TodayHeaderCard({required this.state});
+
+  final TodayViewState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final fraction = state.items.isEmpty
+        ? 0.0
+        : state.completedCount / state.items.length;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '${state.completionPercent}%',
+                        style: theme.textTheme.headlineLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        state.items.isEmpty
+                            ? state.todayDate
+                            : '${state.completedCount}/${state.items.length} done · ${state.todayDate}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurface.withValues(alpha: 0.65),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                textAlign: TextAlign.center,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.accentSoft,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AppColors.accentBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        size: 16,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${state.bestActiveStreak}d streak',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: fraction,
+                minHeight: 7,
+                backgroundColor: colors.outlineVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BounceBackBanner extends StatelessWidget {
+  const _BounceBackBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      color: const Color(0x1FFBBF24),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppColors.radiusCard),
+        side: const BorderSide(color: Color(0x66FBBF24)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: <Widget>[
+            const Icon(Icons.replay_rounded, color: Color(0xFFFBBF24)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Bounce back — never miss twice',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    'You missed your last scheduled day. One check-in today keeps the momentum.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StarterEmptyState extends ConsumerWidget {
+  const _StarterEmptyState();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final actions = ref.read(todayActionsProvider);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('Start with one habit', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 6),
+            Text(
+              'Tap any starter habit below to add it to Today.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+              ),
+            ),
+            const SizedBox(height: 16),
+            ...StarterHabitSpec.defaults.map((StarterHabitSpec spec) {
+              final accent = habitColorFromHex(spec.color);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppColors.radiusControl),
+                  onTap: () => actions.createStarterHabit(spec),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        AppColors.radiusControl,
+                      ),
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        CircleAvatar(
+                          backgroundColor: accent.withValues(alpha: 0.16),
+                          child: Icon(
+                            habitIconFromKey(spec.icon),
+                            color: accent,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                spec.name,
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              Text(
+                                spec.subtitle,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.add_circle_outline_rounded),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AllDoneRestState extends StatelessWidget {
+  const _AllDoneRestState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Card(
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Center(child: Text('No habits scheduled for today.')),
+      ),
+    );
+  }
+}
+
+class _HabitCard extends ConsumerWidget {
+  const _HabitCard({required this.item});
+
+  final TodayHabitItem item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final accent = habitColorFromHex(item.habit.color);
+    final actions = ref.read(todayActionsProvider);
+
+    final statusLabel = item.isSkipped
+        ? 'Skipped today'
+        : item.isFrozen
+        ? 'Frozen today'
+        : '${item.stats.currentStreak}d streak';
+
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppColors.radiusCard),
+        onTap: item.habit.type == HabitType.yesNo
+            ? () => actions.toggleYesNo(item)
+            : null,
+        onLongPress: () => _showQuickActions(context, ref, item),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: <Widget>[
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: accent.withValues(alpha: 0.16),
+                child: Icon(habitIconFromKey(item.habit.icon), color: accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      item.habit.name,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        decoration: item.isDone
+                            ? TextDecoration.lineThrough
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      item.note != null && item.note!.isNotEmpty
+                          ? '$statusLabel · ${item.note}'
+                          : statusLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurface.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              _HabitInlineControl(item: item),
+              IconButton(
+                icon: const Icon(Icons.more_vert_rounded, size: 20),
+                tooltip: 'Quick actions',
+                onPressed: () => _showQuickActions(context, ref, item),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _showQuickActions(
+    BuildContext context,
+    WidgetRef ref,
+    TodayHabitItem item,
+  ) async {
+    final actions = ref.read(todayActionsProvider);
+    final limitReached = !item.canFreeze;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (BuildContext sheetContext) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              ListTile(
+                title: Text(
+                  item.habit.name,
+                  style: Theme.of(sheetContext).textTheme.titleMedium,
+                ),
+                subtitle: Text(
+                  '${item.freezesUsedThisMonth}/${StreakEngine.maxFreezesPerMonth} freezes used this month',
+                ),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.skip_next_rounded),
+                title: const Text('Skip today'),
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  await actions.skip(item);
+                },
+              ),
+              ListTile(
+                enabled: !limitReached,
+                leading: const Icon(Icons.ac_unit_rounded),
+                title: const Text('Freeze today'),
+                subtitle: limitReached
+                    ? const Text(
+                        'Monthly freeze limit reached (2/2 used this month).',
+                      )
+                    : const Text('Protects your streak without adding to it.'),
+                onTap: limitReached
+                    ? null
+                    : () async {
+                        Navigator.pop(sheetContext);
+                        await actions.freeze(item);
+                      },
+              ),
+              ListTile(
+                leading: const Icon(Icons.note_add_outlined),
+                title: Text(item.note == null ? 'Add note' : 'Edit note'),
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  await _showNoteDialog(context, actions, item);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showNoteDialog(
+    BuildContext context,
+    TodayActions actions,
+    TodayHabitItem item,
+  ) async {
+    final controller = TextEditingController(text: item.note ?? '');
+    final saved = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: Text('Note for ${item.habit.name}'),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              hintText: 'Add a quick reflection...',
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, controller.text),
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+    controller.dispose();
+    if (saved != null) {
+      await actions.saveNote(item, saved);
+    }
+  }
+}
+
+class _HabitInlineControl extends ConsumerWidget {
+  const _HabitInlineControl({required this.item});
+
+  final TodayHabitItem item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final actions = ref.read(todayActionsProvider);
+    final colors = Theme.of(context).colorScheme;
+
+    switch (item.habit.type) {
+      case HabitType.yesNo:
+        return IconButton(
+          tooltip: item.isDone ? 'Mark incomplete' : 'Mark done',
+          onPressed: () => actions.toggleYesNo(item),
+          icon: Icon(
+            item.isDone
+                ? Icons.check_circle_rounded
+                : Icons.radio_button_unchecked_rounded,
+            color: item.isDone ? colors.primary : colors.outline,
+            size: 28,
+          ),
+        );
+
+      case HabitType.count:
+        final target = item.habit.targetValue;
+        final label = target != null
+            ? '${item.loggedValue}/$target'
+            : '${item.loggedValue}';
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            IconButton(
+              tooltip: 'Decrease count',
+              visualDensity: VisualDensity.compact,
+              onPressed: item.loggedValue > 0
+                  ? () => actions.setNumericValue(item, item.loggedValue - 1)
+                  : null,
+              icon: const Icon(Icons.remove_circle_outline_rounded, size: 20),
+            ),
+            InkWell(
+              onTap: () => _showNumberDialog(
+                context,
+                title: item.habit.name,
+                label: 'Count',
+                initialValue: item.loggedValue,
+                onSubmit: (int value) => actions.setNumericValue(item, value),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Increase count',
+              visualDensity: VisualDensity.compact,
+              onPressed: () =>
+                  actions.setNumericValue(item, item.loggedValue + 1),
+              icon: Icon(
+                Icons.add_circle_rounded,
+                size: 20,
+                color: colors.primary,
+              ),
+            ),
+          ],
+        );
+
+      case HabitType.timed:
+        final target = item.habit.targetValue;
+        final label = target != null
+            ? '${item.loggedValue}/${target}m'
+            : '${item.loggedValue}m';
+        return OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+          ),
+          onPressed: () => _showNumberDialog(
+            context,
+            title: item.habit.name,
+            label: 'Minutes',
+            initialValue: item.loggedValue > 0
+                ? item.loggedValue
+                : (target ?? 30),
+            onSubmit: (int value) => actions.setNumericValue(item, value),
+          ),
+          child: Text(label),
+        );
+    }
+  }
+
+  Future<void> _showNumberDialog(
+    BuildContext context, {
+    required String title,
+    required String label,
+    required int initialValue,
+    required Future<void> Function(int value) onSubmit,
+  }) async {
+    final controller = TextEditingController(text: '$initialValue');
+    final result = await showDialog<int>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: Text(title),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            inputFormatters: <TextInputFormatter>[
+              FilteringTextInputFormatter.digitsOnly,
+            ],
+            decoration: InputDecoration(labelText: label),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final parsed = int.tryParse(controller.text.trim()) ?? 0;
+                Navigator.pop(dialogContext, parsed);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+    controller.dispose();
+    if (result != null) {
+      await onSubmit(result);
+    }
   }
 }
