@@ -56,49 +56,51 @@ class DriftLogRepository implements LogRepository {
     _validateDateKey(date);
     final timestamp = (now ?? DateTime.now()).toUtc();
 
-    final existing =
-        await (_db.select(_db.habitLogs)..where(
-              ($HabitLogsTable t) =>
-                  t.habitId.equals(habitId) & t.date.equals(date),
-            ))
-            .getSingleOrNull();
+    return _db.transaction(() async {
+      final existing =
+          await (_db.select(_db.habitLogs)..where(
+                ($HabitLogsTable t) =>
+                    t.habitId.equals(habitId) & t.date.equals(date),
+              ))
+              .getSingleOrNull();
 
-    if (existing != null) {
-      await (_db.update(
-        _db.habitLogs,
-      )..where(($HabitLogsTable t) => t.id.equals(existing.id))).write(
-        HabitLogsCompanion(
-          status: Value<HabitLogStatus>(status),
-          value: Value<int?>(value),
-          note: Value<String?>(note),
-          deletedAt: const Value<DateTime?>(null),
-          updatedAt: Value<DateTime>(timestamp),
-        ),
-      );
-      return (await (_db.select(
-        _db.habitLogs,
-      )..where(($HabitLogsTable t) => t.id.equals(existing.id))).getSingle());
-    }
-
-    final id = _uuid.v4();
-    await _db
-        .into(_db.habitLogs)
-        .insert(
-          HabitLogsCompanion.insert(
-            id: id,
-            habitId: habitId,
-            date: date,
-            status: status,
+      if (existing != null) {
+        await (_db.update(
+          _db.habitLogs,
+        )..where(($HabitLogsTable t) => t.id.equals(existing.id))).write(
+          HabitLogsCompanion(
+            status: Value<HabitLogStatus>(status),
             value: Value<int?>(value),
             note: Value<String?>(note),
-            createdAt: timestamp,
-            updatedAt: timestamp,
+            deletedAt: const Value<DateTime?>(null),
+            updatedAt: Value<DateTime>(timestamp),
           ),
         );
+        return (_db.select(
+          _db.habitLogs,
+        )..where(($HabitLogsTable t) => t.id.equals(existing.id))).getSingle();
+      }
 
-    return (await (_db.select(
-      _db.habitLogs,
-    )..where(($HabitLogsTable t) => t.id.equals(id))).getSingle());
+      final id = _uuid.v4();
+      await _db
+          .into(_db.habitLogs)
+          .insert(
+            HabitLogsCompanion.insert(
+              id: id,
+              habitId: habitId,
+              date: date,
+              status: status,
+              value: Value<int?>(value),
+              note: Value<String?>(note),
+              createdAt: timestamp,
+              updatedAt: timestamp,
+            ),
+          );
+
+      return (_db.select(
+        _db.habitLogs,
+      )..where(($HabitLogsTable t) => t.id.equals(id))).getSingle();
+    });
   }
 
   @override
