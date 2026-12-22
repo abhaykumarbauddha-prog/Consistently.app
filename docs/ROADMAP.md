@@ -357,3 +357,12 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 20 tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 21 — Study buddy pact (design only)
+**Goal:** Produce a privacy-first design document for small study accountability pacts before any backend/network work.
+
+**Tasks:**
+- [x] Write `docs/BUDDY_DESIGN.md` covering minimum-data sharing, short-lived invite codes, abuse/spam controls, RLS SQL outline, and GDPR/DPDP deletion.
+- [ ] Awaiting approval & live Phase 10 sync backend before implementation.
