@@ -1,4 +1,6 @@
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -590,7 +592,11 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                         ? 'Reminder time (optional)'
                         : 'Reminder: $_reminderTime',
                   ),
-                  subtitle: const Text('Stored for Phase 6 notifications.'),
+                  subtitle: Text(
+                    (kIsWeb || defaultTargetPlatform == TargetPlatform.linux)
+                        ? 'Scheduled reminders are not supported on this platform.'
+                        : 'Stored locally for habit reminders.',
+                  ),
                   trailing: _reminderTime == null
                       ? TextButton(
                           onPressed: _pickReminderTime,

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +14,7 @@ import '../../../core/theme/locale_provider.dart';
 import '../../../core/theme/theme_mode_provider.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../quicklog/domain/hotkey_config.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../data/backup_service.dart';
 import '../data/settings_repository.dart';
@@ -45,6 +48,15 @@ class SettingsScreen extends ConsumerWidget {
         DateTime.monday;
     final reminderDefault =
         settings[SettingKeys.reminderDefaultTime] ?? '20:00';
+    final hotkeyId = settings[SettingKeys.quickAddHotkey];
+    final currentHotkey = QuickAddHotkeyOption.fromId(hotkeyId);
+    final remindersSupported =
+        !kIsWeb && defaultTargetPlatform != TargetPlatform.linux;
+    final isDesktop =
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.macOS ||
+            defaultTargetPlatform == TargetPlatform.windows ||
+            defaultTargetPlatform == TargetPlatform.linux);
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -198,10 +210,45 @@ class SettingsScreen extends ConsumerWidget {
                     ListTile(
                       leading: const Icon(Icons.notifications_none_rounded),
                       title: const Text('Default reminder time'),
+                      subtitle: remindersSupported
+                          ? null
+                          : const Text(
+                              'Scheduled reminders are not supported on this platform.',
+                            ),
                       trailing: Text(reminderDefault),
                       onTap: () =>
                           _pickDefaultReminder(context, ref, reminderDefault),
                     ),
+                    if (isDesktop) ...<Widget>[
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.keyboard_outlined),
+                        title: const Text('Quick-add hotkey'),
+                        trailing: DropdownButton<String>(
+                          value: currentHotkey.id,
+                          items: QuickAddHotkeyOption.presets
+                              .map(
+                                (QuickAddHotkeyOption opt) =>
+                                    DropdownMenuItem<String>(
+                                      value: opt.id,
+                                      child: Text(
+                                        defaultTargetPlatform ==
+                                                TargetPlatform.macOS
+                                            ? opt.labelMac
+                                            : opt.labelOther,
+                                      ),
+                                    ),
+                              )
+                              .toList(),
+                          onChanged: (String? id) {
+                            if (id == null) return;
+                            ref
+                                .read(settingsRepositoryProvider)
+                                .setValue(SettingKeys.quickAddHotkey, id);
+                          },
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

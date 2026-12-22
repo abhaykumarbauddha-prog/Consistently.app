@@ -11,6 +11,7 @@ abstract final class SettingKeys {
   static const String locale = 'locale';
   static const String onboardingComplete = 'onboarding_complete';
   static const String aiEnabled = 'ai_enabled';
+  static const String quickAddHotkey = 'quick_add_hotkey';
 }
 
 abstract interface class SettingsRepository {

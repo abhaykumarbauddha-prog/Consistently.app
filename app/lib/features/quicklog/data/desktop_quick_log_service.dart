@@ -7,6 +7,7 @@ import 'package:window_manager/window_manager.dart';
 import '../../habits/data/log_repository.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../domain/desktop_tray_menu_builder.dart';
+import '../domain/hotkey_config.dart';
 
 /// Desktop quick-log coordinator (macOS, Windows, Linux).
 ///
@@ -30,6 +31,7 @@ class DesktopQuickLogService with TrayListener, WindowListener {
 
   bool _initialized = false;
   bool _closeToTrayEnabled = true;
+  QuickAddHotkeyOption _hotkeyOption = QuickAddHotkeyOption.defaultOption;
 
   bool get isSupportedDesktopPlatform {
     if (kIsWeb) return false;
@@ -38,13 +40,27 @@ class DesktopQuickLogService with TrayListener, WindowListener {
         defaultTargetPlatform == TargetPlatform.linux;
   }
 
+  PhysicalKeyboardKey _keyForLetter(String letter) {
+    switch (letter.toUpperCase()) {
+      case 'C':
+        return PhysicalKeyboardKey.keyC;
+      case 'H':
+        return PhysicalKeyboardKey.keyH;
+      case 'L':
+        return PhysicalKeyboardKey.keyL;
+      case 'K':
+      default:
+        return PhysicalKeyboardKey.keyK;
+    }
+  }
+
   HotKey get _quickAddHotKey => HotKey(
-    key: PhysicalKeyboardKey.keyH,
+    key: _keyForLetter(_hotkeyOption.keyLetter),
     modifiers: <HotKeyModifier>[
       defaultTargetPlatform == TargetPlatform.macOS
           ? HotKeyModifier.meta
           : HotKeyModifier.control,
-      HotKeyModifier.shift,
+      _hotkeyOption.useAlt ? HotKeyModifier.alt : HotKeyModifier.shift,
     ],
     scope: HotKeyScope.system,
   );
@@ -52,9 +68,11 @@ class DesktopQuickLogService with TrayListener, WindowListener {
   Future<void> initialize({
     bool closeToTray = true,
     String? trayIconPath,
+    QuickAddHotkeyOption? hotkeyOption,
   }) async {
     if (_initialized || !isSupportedDesktopPlatform) return;
     _closeToTrayEnabled = closeToTray;
+    if (hotkeyOption != null) _hotkeyOption = hotkeyOption;
 
     await windowManager.ensureInitialized();
     windowManager.addListener(this);
@@ -77,6 +95,20 @@ class DesktopQuickLogService with TrayListener, WindowListener {
     );
 
     _initialized = true;
+  }
+
+  Future<void> setHotkeyOption(QuickAddHotkeyOption option) async {
+    _hotkeyOption = option;
+    if (!_initialized || !isSupportedDesktopPlatform) return;
+    await hotKeyManager.unregisterAll();
+    await hotKeyManager.register(
+      _quickAddHotKey,
+      keyDownHandler: (_) async {
+        await windowManager.show();
+        await windowManager.focus();
+        onQuickAdd();
+      },
+    );
   }
 
   Future<void> setCloseToTray(bool enabled) async {
