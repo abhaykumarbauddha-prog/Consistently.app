@@ -60,7 +60,7 @@ class SettingsScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(l10n.navSettings)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
@@ -73,24 +73,27 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text('Appearance', style: textTheme.titleMedium),
+                      Text(
+                        l10n.settingsAppearance,
+                        style: textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 12),
                       SegmentedButton<ThemeMode>(
-                        segments: const <ButtonSegment<ThemeMode>>[
+                        segments: <ButtonSegment<ThemeMode>>[
                           ButtonSegment<ThemeMode>(
                             value: ThemeMode.dark,
-                            label: Text('Dark'),
-                            icon: Icon(Icons.dark_mode_outlined),
+                            label: Text(l10n.settingsThemeDark),
+                            icon: const Icon(Icons.dark_mode_outlined),
                           ),
                           ButtonSegment<ThemeMode>(
                             value: ThemeMode.light,
-                            label: Text('Light'),
-                            icon: Icon(Icons.light_mode_outlined),
+                            label: Text(l10n.settingsThemeLight),
+                            icon: const Icon(Icons.light_mode_outlined),
                           ),
                           ButtonSegment<ThemeMode>(
                             value: ThemeMode.system,
-                            label: Text('System'),
-                            icon: Icon(Icons.brightness_auto_outlined),
+                            label: Text(l10n.settingsThemeSystem),
+                            icon: const Icon(Icons.brightness_auto_outlined),
                           ),
                         ],
                         selected: <ThemeMode>{themeMode},
@@ -105,7 +108,10 @@ class SettingsScreen extends ConsumerWidget {
                         },
                       ),
                       const SizedBox(height: 16),
-                      Text('Accent color', style: textTheme.labelLarge),
+                      Text(
+                        l10n.settingsAccentColor,
+                        style: textTheme.labelLarge,
+                      ),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 10,
@@ -173,19 +179,19 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.calendar_view_week_outlined),
-                      title: const Text('Week starts on'),
+                      title: Text(l10n.settingsWeekStartsOn),
                       trailing: DropdownButton<int>(
                         value: weekStart == DateTime.sunday
                             ? DateTime.sunday
                             : DateTime.monday,
-                        items: const <DropdownMenuItem<int>>[
+                        items: <DropdownMenuItem<int>>[
                           DropdownMenuItem<int>(
                             value: DateTime.monday,
-                            child: Text('Monday'),
+                            child: Text(l10n.weekdayMonday),
                           ),
                           DropdownMenuItem<int>(
                             value: DateTime.sunday,
-                            child: Text('Sunday'),
+                            child: Text(l10n.weekdaySunday),
                           ),
                         ],
                         onChanged: (int? value) {
@@ -198,23 +204,21 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     const Divider(height: 1),
-                    const ListTile(
-                      leading: Icon(Icons.ac_unit_rounded),
-                      title: Text('Monthly freeze allowance'),
-                      subtitle: Text('Applies per habit each calendar month'),
-                      trailing: Text(
+                    ListTile(
+                      leading: const Icon(Icons.ac_unit_rounded),
+                      title: Text(l10n.settingsMonthlyFreeze),
+                      subtitle: Text(l10n.settingsMonthlyFreezeSub),
+                      trailing: const Text(
                         '${StreakEngine.maxFreezesPerMonth}/month',
                       ),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.notifications_none_rounded),
-                      title: const Text('Default reminder time'),
+                      title: Text(l10n.settingsDefaultReminder),
                       subtitle: remindersSupported
                           ? null
-                          : const Text(
-                              'Scheduled reminders are not supported on this platform.',
-                            ),
+                          : Text(l10n.remindersUnsupportedPlatform),
                       trailing: Text(reminderDefault),
                       onTap: () =>
                           _pickDefaultReminder(context, ref, reminderDefault),
@@ -223,7 +227,7 @@ class SettingsScreen extends ConsumerWidget {
                       const Divider(height: 1),
                       ListTile(
                         leading: const Icon(Icons.keyboard_outlined),
-                        title: const Text('Quick-add hotkey'),
+                        title: Text(l10n.settingsQuickAddHotkey),
                         trailing: DropdownButton<String>(
                           value: currentHotkey.id,
                           items: QuickAddHotkeyOption.presets
@@ -256,8 +260,8 @@ class SettingsScreen extends ConsumerWidget {
               Card(
                 child: ListTile(
                   leading: const Icon(Icons.archive_outlined),
-                  title: const Text('Archived habits'),
-                  subtitle: const Text('View, unarchive, or inspect history'),
+                  title: Text(l10n.settingsArchivedHabits),
+                  subtitle: Text(l10n.settingsArchivedSub),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push('/settings/archived'),
                 ),
@@ -270,28 +274,28 @@ class SettingsScreen extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                       child: Text(
-                        'Data & backup',
+                        l10n.settingsDataBackup,
                         style: textTheme.titleMedium,
                       ),
                     ),
                     ListTile(
                       leading: const Icon(Icons.download_outlined),
-                      title: const Text('Export JSON backup'),
-                      subtitle: const Text('Full versioned backup (schema v1)'),
+                      title: Text(l10n.settingsExportJson),
+                      subtitle: Text(l10n.settingsExportJsonSub),
                       onTap: () => _exportJson(context, ref),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.table_chart_outlined),
-                      title: const Text('Export CSV'),
-                      subtitle: const Text('Logs flattened with habit names'),
+                      title: Text(l10n.settingsExportCsv),
+                      subtitle: Text(l10n.settingsExportCsvSub),
                       onTap: () => _exportCsv(context, ref),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.upload_file_outlined),
-                      title: const Text('Import JSON backup'),
-                      subtitle: const Text('Validated merge or replace'),
+                      title: Text(l10n.settingsImportJson),
+                      subtitle: Text(l10n.settingsImportJsonSub),
                       onTap: () => _importJson(context, ref),
                     ),
                     const Divider(height: 1),
@@ -301,23 +305,23 @@ class SettingsScreen extends ConsumerWidget {
                         color: Theme.of(context).colorScheme.error,
                       ),
                       title: Text(
-                        'Delete all data',
+                        l10n.settingsDeleteAll,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
                       ),
-                      subtitle: const Text('Double-confirmed permanent wipe'),
+                      subtitle: Text(l10n.settingsDeleteAllSub),
                       onTap: () => _confirmDeleteAll(context, ref),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 12),
-              const Card(
+              Card(
                 child: ListTile(
-                  leading: Icon(Icons.info_outline_rounded),
-                  title: Text('About Consistently'),
-                  subtitle: Text('Offline-first habit tracker · v1.0.0'),
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: Text(l10n.settingsAboutTitle),
+                  subtitle: Text(l10n.settingsAboutSub),
                 ),
               ),
               const SizedBox(height: 8),

@@ -15,7 +15,10 @@ void main() {
       expect(QuickAddHotkeyOption.validateCustomShortcut('Cmd+Q'), isNotNull);
       expect(QuickAddHotkeyOption.validateCustomShortcut('Ctrl+C'), isNotNull);
       expect(QuickAddHotkeyOption.validateCustomShortcut('Alt+Tab'), isNotNull);
-      expect(QuickAddHotkeyOption.validateCustomShortcut('Cmd+Shift+K'), isNull);
+      expect(
+        QuickAddHotkeyOption.validateCustomShortcut('Cmd+Shift+K'),
+        isNull,
+      );
     });
   });
 }

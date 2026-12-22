@@ -31,6 +31,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap any starter habit below to add it to Today.';
 
   @override
+  String get todayNoScheduled => 'No habits scheduled for today.';
+
+  @override
+  String get todayAddHabit => 'Add habit';
+
+  @override
   String get bounceBackTitle => 'Bounce back — never miss twice';
 
   @override
@@ -38,13 +44,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'You missed your last scheduled day. One check-in today keeps the momentum.';
 
   @override
+  String get actionSkipToday => 'Skip today';
+
+  @override
+  String get actionFreezeToday => 'Freeze today';
+
+  @override
+  String get actionAddNote => 'Add note';
+
+  @override
+  String get actionEditNote => 'Edit note';
+
+  @override
+  String get actionViewDetails => 'View details / Edit';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionArchive => 'Archive';
+
+  @override
+  String get actionUnarchive => 'Unarchive';
+
+  @override
+  String get freezeLimitReached =>
+      'Monthly freeze limit reached (2/2 used this month).';
+
+  @override
+  String get freezeHelper => 'Protects your streak without adding to it.';
+
+  @override
   String get statsHeatmapTitle => '90-day heatmap';
+
+  @override
+  String get statsOverall => 'Overall';
 
   @override
   String get calendarHint => 'Tap any day to view or edit habit statuses.';
 
   @override
+  String get calendarDone => 'Done';
+
+  @override
+  String get calendarSkip => 'Skip';
+
+  @override
+  String get calendarFreeze => 'Freeze';
+
+  @override
+  String get calendarClear => 'Clear';
+
+  @override
+  String get calendarNoHabits => 'No active habits yet.';
+
+  @override
   String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAccentColor => 'Accent color';
 
   @override
   String get settingsLanguage => 'Language';
@@ -65,13 +129,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsThemeSystem => 'System';
 
   @override
+  String get settingsWeekStartsOn => 'Week starts on';
+
+  @override
+  String get weekdayMonday => 'Monday';
+
+  @override
+  String get weekdaySunday => 'Sunday';
+
+  @override
+  String get settingsMonthlyFreeze => 'Monthly freeze allowance';
+
+  @override
+  String get settingsMonthlyFreezeSub =>
+      'Applies per habit each calendar month';
+
+  @override
+  String get settingsDefaultReminder => 'Default reminder time';
+
+  @override
+  String get settingsQuickAddHotkey => 'Quick-add hotkey';
+
+  @override
+  String get remindersUnsupportedPlatform =>
+      'Scheduled reminders are not supported on this platform.';
+
+  @override
   String get settingsArchivedHabits => 'Archived habits';
+
+  @override
+  String get settingsArchivedSub => 'View, unarchive, or inspect history';
+
+  @override
+  String get archivedEmpty => 'No archived habits.';
 
   @override
   String get settingsDataBackup => 'Data & backup';
 
   @override
+  String get settingsExportJson => 'Export JSON backup';
+
+  @override
+  String get settingsExportJsonSub => 'Full versioned backup (schema v1)';
+
+  @override
+  String get settingsExportCsv => 'Export CSV';
+
+  @override
+  String get settingsExportCsvSub => 'Logs flattened with habit names';
+
+  @override
+  String get settingsImportJson => 'Import JSON backup';
+
+  @override
+  String get settingsImportJsonSub => 'Validated merge or replace';
+
+  @override
+  String get settingsDeleteAll => 'Delete all data';
+
+  @override
+  String get settingsDeleteAllSub => 'Double-confirmed permanent wipe';
+
+  @override
   String get settingsAboutTitle => 'About Consistently';
+
+  @override
+  String get settingsAboutSub => 'Offline-first habit tracker · v0.1.0';
+
+  @override
+  String get habitDetailsTitle => 'Habit details';
+
+  @override
+  String get habitNotFound => 'Habit not found.';
+
+  @override
+  String get habitRecentHistory => 'Recent history';
+
+  @override
+  String get habitNoLogsYet => 'No logs recorded yet.';
+
+  @override
+  String get habitDeleteDialogTitle => 'Delete habit?';
 
   @override
   String get onboardingSkip => 'Skip';

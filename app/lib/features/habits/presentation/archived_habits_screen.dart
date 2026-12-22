@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 final StreamProvider<List<Habit>> archivedHabitsStreamProvider =
     StreamProvider.autoDispose<List<Habit>>((Ref ref) {
@@ -22,17 +23,17 @@ class ArchivedHabitsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final archivedAsync = ref.watch(archivedHabitsStreamProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Archived habits')),
+      appBar: AppBar(title: Text(l10n.settingsArchivedHabits)),
       body: archivedAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (Object err, StackTrace _) =>
-            Center(child: Text('Could not load archived habits: $err')),
+        error: (Object err, StackTrace _) => Center(child: Text('$err')),
         data: (List<Habit> habits) {
           if (habits.isEmpty) {
-            return const Center(child: Text('No archived habits.'));
+            return Center(child: Text(l10n.archivedEmpty));
           }
 
           return ListView.separated(
@@ -55,7 +56,7 @@ class ArchivedHabitsScreen extends ConsumerWidget {
                     onPressed: () => ref
                         .read(habitRepositoryProvider)
                         .archive(habit.id, archived: false),
-                    child: const Text('Unarchive'),
+                    child: Text(l10n.actionUnarchive),
                   ),
                 ),
               );

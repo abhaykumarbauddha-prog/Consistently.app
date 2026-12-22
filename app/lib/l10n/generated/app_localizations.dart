@@ -140,6 +140,18 @@ abstract class AppLocalizations {
   /// **'Tap any starter habit below to add it to Today.'**
   String get todayEmptySubtitle;
 
+  /// No description provided for @todayNoScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits scheduled for today.'**
+  String get todayNoScheduled;
+
+  /// No description provided for @todayAddHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get todayAddHabit;
+
   /// No description provided for @bounceBackTitle.
   ///
   /// In en, this message translates to:
@@ -152,11 +164,89 @@ abstract class AppLocalizations {
   /// **'You missed your last scheduled day. One check-in today keeps the momentum.'**
   String get bounceBackSubtitle;
 
+  /// No description provided for @actionSkipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip today'**
+  String get actionSkipToday;
+
+  /// No description provided for @actionFreezeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze today'**
+  String get actionFreezeToday;
+
+  /// No description provided for @actionAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get actionAddNote;
+
+  /// No description provided for @actionEditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get actionEditNote;
+
+  /// No description provided for @actionViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details / Edit'**
+  String get actionViewDetails;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get actionArchive;
+
+  /// No description provided for @actionUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get actionUnarchive;
+
+  /// No description provided for @freezeLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly freeze limit reached (2/2 used this month).'**
+  String get freezeLimitReached;
+
+  /// No description provided for @freezeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Protects your streak without adding to it.'**
+  String get freezeHelper;
+
   /// No description provided for @statsHeatmapTitle.
   ///
   /// In en, this message translates to:
   /// **'90-day heatmap'**
   String get statsHeatmapTitle;
+
+  /// No description provided for @statsOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get statsOverall;
 
   /// No description provided for @calendarHint.
   ///
@@ -164,11 +254,47 @@ abstract class AppLocalizations {
   /// **'Tap any day to view or edit habit statuses.'**
   String get calendarHint;
 
+  /// No description provided for @calendarDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get calendarDone;
+
+  /// No description provided for @calendarSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get calendarSkip;
+
+  /// No description provided for @calendarFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get calendarFreeze;
+
+  /// No description provided for @calendarClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get calendarClear;
+
+  /// No description provided for @calendarNoHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'No active habits yet.'**
+  String get calendarNoHabits;
+
   /// No description provided for @settingsAppearance.
   ///
   /// In en, this message translates to:
   /// **'Appearance'**
   String get settingsAppearance;
+
+  /// No description provided for @settingsAccentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get settingsAccentColor;
 
   /// No description provided for @settingsLanguage.
   ///
@@ -206,11 +332,71 @@ abstract class AppLocalizations {
   /// **'System'**
   String get settingsThemeSystem;
 
+  /// No description provided for @settingsWeekStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Week starts on'**
+  String get settingsWeekStartsOn;
+
+  /// No description provided for @weekdayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get weekdayMonday;
+
+  /// No description provided for @weekdaySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get weekdaySunday;
+
+  /// No description provided for @settingsMonthlyFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly freeze allowance'**
+  String get settingsMonthlyFreeze;
+
+  /// No description provided for @settingsMonthlyFreezeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies per habit each calendar month'**
+  String get settingsMonthlyFreezeSub;
+
+  /// No description provided for @settingsDefaultReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Default reminder time'**
+  String get settingsDefaultReminder;
+
+  /// No description provided for @settingsQuickAddHotkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick-add hotkey'**
+  String get settingsQuickAddHotkey;
+
+  /// No description provided for @remindersUnsupportedPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled reminders are not supported on this platform.'**
+  String get remindersUnsupportedPlatform;
+
   /// No description provided for @settingsArchivedHabits.
   ///
   /// In en, this message translates to:
   /// **'Archived habits'**
   String get settingsArchivedHabits;
+
+  /// No description provided for @settingsArchivedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'View, unarchive, or inspect history'**
+  String get settingsArchivedSub;
+
+  /// No description provided for @archivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived habits.'**
+  String get archivedEmpty;
 
   /// No description provided for @settingsDataBackup.
   ///
@@ -218,11 +404,95 @@ abstract class AppLocalizations {
   /// **'Data & backup'**
   String get settingsDataBackup;
 
+  /// No description provided for @settingsExportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON backup'**
+  String get settingsExportJson;
+
+  /// No description provided for @settingsExportJsonSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Full versioned backup (schema v1)'**
+  String get settingsExportJsonSub;
+
+  /// No description provided for @settingsExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get settingsExportCsv;
+
+  /// No description provided for @settingsExportCsvSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs flattened with habit names'**
+  String get settingsExportCsvSub;
+
+  /// No description provided for @settingsImportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON backup'**
+  String get settingsImportJson;
+
+  /// No description provided for @settingsImportJsonSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Validated merge or replace'**
+  String get settingsImportJsonSub;
+
+  /// No description provided for @settingsDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get settingsDeleteAll;
+
+  /// No description provided for @settingsDeleteAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-confirmed permanent wipe'**
+  String get settingsDeleteAllSub;
+
   /// No description provided for @settingsAboutTitle.
   ///
   /// In en, this message translates to:
   /// **'About Consistently'**
   String get settingsAboutTitle;
+
+  /// No description provided for @settingsAboutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline-first habit tracker · v0.1.0'**
+  String get settingsAboutSub;
+
+  /// No description provided for @habitDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit details'**
+  String get habitDetailsTitle;
+
+  /// No description provided for @habitNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit not found.'**
+  String get habitNotFound;
+
+  /// No description provided for @habitRecentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent history'**
+  String get habitRecentHistory;
+
+  /// No description provided for @habitNoLogsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No logs recorded yet.'**
+  String get habitNoLogsYet;
+
+  /// No description provided for @habitDeleteDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit?'**
+  String get habitDeleteDialogTitle;
 
   /// No description provided for @onboardingSkip.
   ///

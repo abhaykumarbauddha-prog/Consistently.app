@@ -31,6 +31,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'आज में जोड़ने के लिए नीचे किसी भी शुरुआती आदत पर टैप करें।';
 
   @override
+  String get todayNoScheduled => 'आज के लिए कोई आदत निर्धारित नहीं है।';
+
+  @override
+  String get todayAddHabit => 'आदत जोड़ें';
+
+  @override
   String get bounceBackTitle => 'वापस लौटें — लगातार दो दिन न चूकें';
 
   @override
@@ -38,14 +44,72 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपने पिछला निर्धारित दिन छोड़ दिया था। आज एक चेक-इन गति बनाए रखेगा।';
 
   @override
+  String get actionSkipToday => 'आज छोड़ें';
+
+  @override
+  String get actionFreezeToday => 'आज फ़्रीज़ करें';
+
+  @override
+  String get actionAddNote => 'नोट जोड़ें';
+
+  @override
+  String get actionEditNote => 'नोट संपादित करें';
+
+  @override
+  String get actionViewDetails => 'विवरण देखें / संपादित करें';
+
+  @override
+  String get actionCancel => 'रद्द करें';
+
+  @override
+  String get actionSave => 'सहेजें';
+
+  @override
+  String get actionDelete => 'हटाएँ';
+
+  @override
+  String get actionArchive => 'संग्रहीत करें';
+
+  @override
+  String get actionUnarchive => 'संग्रह से निकालें';
+
+  @override
+  String get freezeLimitReached =>
+      'मासिक फ़्रीज़ सीमा पूरी हो गई (इस महीने 2/2 उपयोग)।';
+
+  @override
+  String get freezeHelper => 'आपकी स्ट्रीक को बिना जोड़े सुरक्षित रखता है।';
+
+  @override
   String get statsHeatmapTitle => '90-दिन हीटमैप';
+
+  @override
+  String get statsOverall => 'कुल मिलाकर';
 
   @override
   String get calendarHint =>
       'आदतों की स्थिति देखने या बदलने के लिए किसी भी दिन पर टैप करें।';
 
   @override
+  String get calendarDone => 'पूर्ण';
+
+  @override
+  String get calendarSkip => 'छोड़ें';
+
+  @override
+  String get calendarFreeze => 'फ़्रीज़';
+
+  @override
+  String get calendarClear => 'साफ़ करें';
+
+  @override
+  String get calendarNoHabits => 'अभी कोई सक्रिय आदत नहीं है।';
+
+  @override
   String get settingsAppearance => 'दिखावट';
+
+  @override
+  String get settingsAccentColor => 'एक्सेन्ट रंग';
 
   @override
   String get settingsLanguage => 'भाषा';
@@ -66,13 +130,86 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsThemeSystem => 'सिस्टम';
 
   @override
+  String get settingsWeekStartsOn => 'सप्ताह शुरू होता है';
+
+  @override
+  String get weekdayMonday => 'सोमवार';
+
+  @override
+  String get weekdaySunday => 'रविवार';
+
+  @override
+  String get settingsMonthlyFreeze => 'मासिक फ़्रीज़ सीमा';
+
+  @override
+  String get settingsMonthlyFreezeSub => 'प्रत्येक कैलेंडर माह प्रति आदत लागू';
+
+  @override
+  String get settingsDefaultReminder => 'डिफ़ॉल्ट रिमाइंडर समय';
+
+  @override
+  String get settingsQuickAddHotkey => 'त्वरित-जोड़ें शॉर्टकट';
+
+  @override
+  String get remindersUnsupportedPlatform =>
+      'इस प्लेटफ़ॉर्म पर शेड्यूल किए गए रिमाइंडर समर्थित नहीं हैं।';
+
+  @override
   String get settingsArchivedHabits => 'संग्रहीत आदतें';
+
+  @override
+  String get settingsArchivedSub => 'देखें, बाहर निकालें या इतिहास जाँचें';
+
+  @override
+  String get archivedEmpty => 'कोई संग्रहीत आदत नहीं है।';
 
   @override
   String get settingsDataBackup => 'डेटा और बैकअप';
 
   @override
+  String get settingsExportJson => 'JSON बैकअप निर्यात करें';
+
+  @override
+  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v1)';
+
+  @override
+  String get settingsExportCsv => 'CSV निर्यात करें';
+
+  @override
+  String get settingsExportCsvSub => 'आदतों के नाम सहित लॉग्स';
+
+  @override
+  String get settingsImportJson => 'JSON बैकअप आयात करें';
+
+  @override
+  String get settingsImportJsonSub => 'सत्यापित मर्ज या रिप्लेस';
+
+  @override
+  String get settingsDeleteAll => 'सारा डेटा हटाएँ';
+
+  @override
+  String get settingsDeleteAllSub => 'दोहरी पुष्टि के साथ स्थायी विलोपन';
+
+  @override
   String get settingsAboutTitle => 'कंसिस्टेंटली के बारे में';
+
+  @override
+  String get settingsAboutSub => 'ऑफ़लाइन-प्रथम आदत ट्रैकर · v0.1.0';
+
+  @override
+  String get habitDetailsTitle => 'आदत विवरण';
+
+  @override
+  String get habitNotFound => 'आदत नहीं मिली।';
+
+  @override
+  String get habitRecentHistory => 'हाल का इतिहास';
+
+  @override
+  String get habitNoLogsYet => 'अभी कोई लॉग दर्ज नहीं है।';
+
+  @override
+  String get habitDeleteDialogTitle => 'आदत हटाएँ?';
 
   @override
   String get onboardingSkip => 'छोड़ें';

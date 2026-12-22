@@ -37,3 +37,48 @@
 | `onboardingEnableReminders` | Enable reminders | रिमाइंडर चालू करें | `UNVERIFIED` |
 | `onboardingRemindersEnabled` | Reminders enabled | रिमाइंडर चालू हो गए | `UNVERIFIED` |
 | `onboardingRemindersDenied` | Permission denied — you can enable it later in system settings. | अनुमति नहीं मिली — आप बाद में सिस्टम सेटिंग्स से चालू कर सकते हैं। | `UNVERIFIED` |
+| `todayNoScheduled` | No habits scheduled for today. | आज के लिए कोई आदत निर्धारित नहीं है। | `UNVERIFIED` |
+| `todayAddHabit` | Add habit | आदत जोड़ें | `UNVERIFIED` |
+| `actionSkipToday` | Skip today | आज छोड़ें | `UNVERIFIED` |
+| `actionFreezeToday` | Freeze today | आज फ़्रीज़ करें | `UNVERIFIED` |
+| `actionAddNote` | Add note | नोट जोड़ें | `UNVERIFIED` |
+| `actionEditNote` | Edit note | नोट संपादित करें | `UNVERIFIED` |
+| `actionViewDetails` | View details / Edit | विवरण देखें / संपादित करें | `UNVERIFIED` |
+| `actionCancel` | Cancel | रद्द करें | `UNVERIFIED` |
+| `actionSave` | Save | सहेजें | `UNVERIFIED` |
+| `actionDelete` | Delete | हटाएँ | `UNVERIFIED` |
+| `actionArchive` | Archive | संग्रहीत करें | `UNVERIFIED` |
+| `actionUnarchive` | Unarchive | संग्रह से निकालें | `UNVERIFIED` |
+| `freezeLimitReached` | Monthly freeze limit reached (2/2 used this month). | मासिक फ़्रीज़ सीमा पूरी हो गई (इस महीने 2/2 उपयोग)। | `UNVERIFIED` |
+| `freezeHelper` | Protects your streak without adding to it. | आपकी स्ट्रीक को बिना जोड़े सुरक्षित रखता है। | `UNVERIFIED` |
+| `statsOverall` | Overall | कुल मिलाकर | `UNVERIFIED` |
+| `calendarDone` | Done | पूर्ण | `UNVERIFIED` |
+| `calendarSkip` | Skip | छोड़ें | `UNVERIFIED` |
+| `calendarFreeze` | Freeze | फ़्रीज़ | `UNVERIFIED` |
+| `calendarClear` | Clear | साफ़ करें | `UNVERIFIED` |
+| `calendarNoHabits` | No active habits yet. | अभी कोई सक्रिय आदत नहीं है। | `UNVERIFIED` |
+| `settingsAccentColor` | Accent color | एक्सेन्ट रंग | `UNVERIFIED` |
+| `settingsWeekStartsOn` | Week starts on | सप्ताह शुरू होता है | `UNVERIFIED` |
+| `weekdayMonday` | Monday | सोमवार | `UNVERIFIED` |
+| `weekdaySunday` | Sunday | रविवार | `UNVERIFIED` |
+| `settingsMonthlyFreeze` | Monthly freeze allowance | मासिक फ़्रीज़ सीमा | `UNVERIFIED` |
+| `settingsMonthlyFreezeSub` | Applies per habit each calendar month | प्रत्येक कैलेंडर माह प्रति आदत लागू | `UNVERIFIED` |
+| `settingsDefaultReminder` | Default reminder time | डिफ़ॉल्ट रिमाइंडर समय | `UNVERIFIED` |
+| `settingsQuickAddHotkey` | Quick-add hotkey | त्वरित-जोड़ें शॉर्टकट | `UNVERIFIED` |
+| `remindersUnsupportedPlatform` | Scheduled reminders are not supported on this platform. | इस प्लेटफ़ॉर्म पर शेड्यूल किए गए रिमाइंडर समर्थित नहीं हैं। | `UNVERIFIED` |
+| `settingsArchivedSub` | View, unarchive, or inspect history | देखें, बाहर निकालें या इतिहास जाँचें | `UNVERIFIED` |
+| `archivedEmpty` | No archived habits. | कोई संग्रहीत आदत नहीं है। | `UNVERIFIED` |
+| `settingsExportJson` | Export JSON backup | JSON बैकअप निर्यात करें | `UNVERIFIED` |
+| `settingsExportJsonSub` | Full versioned backup (schema v1) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v1) | `UNVERIFIED` |
+| `settingsExportCsv` | Export CSV | CSV निर्यात करें | `UNVERIFIED` |
+| `settingsExportCsvSub` | Logs flattened with habit names | आदतों के नाम सहित लॉग्स | `UNVERIFIED` |
+| `settingsImportJson` | Import JSON backup | JSON बैकअप आयात करें | `UNVERIFIED` |
+| `settingsImportJsonSub` | Validated merge or replace | सत्यापित मर्ज या रिप्लेस | `UNVERIFIED` |
+| `settingsDeleteAll` | Delete all data | सारा डेटा हटाएँ | `UNVERIFIED` |
+| `settingsDeleteAllSub` | Double-confirmed permanent wipe | दोहरी पुष्टि के साथ स्थायी विलोपन | `UNVERIFIED` |
+| `settingsAboutSub` | Offline-first habit tracker · v0.1.0 | ऑफ़लाइन-प्रथम आदत ट्रैकर · v0.1.0 | `UNVERIFIED` |
+| `habitDetailsTitle` | Habit details | आदत विवरण | `UNVERIFIED` |
+| `habitNotFound` | Habit not found. | आदत नहीं मिली। | `UNVERIFIED` |
+| `habitRecentHistory` | Recent history | हाल का इतिहास | `UNVERIFIED` |
+| `habitNoLogsYet` | No logs recorded yet. | अभी कोई लॉग दर्ज नहीं है। | `UNVERIFIED` |
+| `habitDeleteDialogTitle` | Delete habit? | आदत हटाएँ? | `UNVERIFIED` |

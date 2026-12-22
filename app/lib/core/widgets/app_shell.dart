@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/generated/app_localizations.dart';
+
 /// Responsive app shell: bottom NavigationBar below 800px, NavigationRail at/above 800px.
 class AppShell extends StatelessWidget {
   const AppShell({required this.navigationShell, super.key});
@@ -8,29 +10,6 @@ class AppShell extends StatelessWidget {
   static const double wideBreakpoint = 800;
 
   final StatefulNavigationShell navigationShell;
-
-  static const List<_Destination> _destinations = <_Destination>[
-    _Destination(
-      label: 'Today',
-      icon: Icons.check_circle_outline,
-      selectedIcon: Icons.check_circle,
-    ),
-    _Destination(
-      label: 'Stats',
-      icon: Icons.grid_view_outlined,
-      selectedIcon: Icons.grid_view_rounded,
-    ),
-    _Destination(
-      label: 'Calendar',
-      icon: Icons.calendar_today_outlined,
-      selectedIcon: Icons.calendar_today,
-    ),
-    _Destination(
-      label: 'Settings',
-      icon: Icons.settings_outlined,
-      selectedIcon: Icons.settings,
-    ),
-  ];
 
   void _onSelect(int index) {
     navigationShell.goBranch(
@@ -41,6 +20,30 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final localizedDestinations = <_Destination>[
+      _Destination(
+        label: l10n.navToday,
+        icon: Icons.check_circle_outline,
+        selectedIcon: Icons.check_circle,
+      ),
+      _Destination(
+        label: l10n.navStats,
+        icon: Icons.grid_view_outlined,
+        selectedIcon: Icons.grid_view_rounded,
+      ),
+      _Destination(
+        label: l10n.navCalendar,
+        icon: Icons.calendar_today_outlined,
+        selectedIcon: Icons.calendar_today,
+      ),
+      _Destination(
+        label: l10n.navSettings,
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings,
+      ),
+    ];
+
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final isWide = constraints.maxWidth >= wideBreakpoint;
@@ -60,7 +63,7 @@ class AppShell extends StatelessWidget {
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
-                  destinations: _destinations
+                  destinations: localizedDestinations
                       .map(
                         (d) => NavigationRailDestination(
                           icon: Icon(d.icon),
@@ -82,7 +85,7 @@ class AppShell extends StatelessWidget {
           bottomNavigationBar: NavigationBar(
             selectedIndex: navigationShell.currentIndex,
             onDestinationSelected: _onSelect,
-            destinations: _destinations
+            destinations: localizedDestinations
                 .map(
                   (d) => NavigationDestination(
                     icon: Icon(d.icon),

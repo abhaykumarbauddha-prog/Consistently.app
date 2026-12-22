@@ -184,9 +184,6 @@ abstract final class ReminderPlanner {
       }
     }
 
-    return ReminderPlan(
-      toSchedule: cappedSchedule,
-      toCancelIds: toCancelIds,
-    );
+    return ReminderPlan(toSchedule: cappedSchedule, toCancelIds: toCancelIds);
   }
 }
