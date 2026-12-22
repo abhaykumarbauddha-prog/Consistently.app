@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/focus/data/focus_repository.dart';
+import '../../features/goals/data/goal_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/data/log_repository.dart';
 import '../../features/settings/data/backup_service.dart';
@@ -39,4 +40,9 @@ final Provider<FocusRepository> focusRepositoryProvider =
         ref.watch(appDatabaseProvider),
         logRepository: ref.watch(logRepositoryProvider),
       ),
+    );
+
+final Provider<GoalRepository> goalRepositoryProvider =
+    Provider<GoalRepository>(
+      (Ref ref) => DriftGoalRepository(ref.watch(appDatabaseProvider)),
     );

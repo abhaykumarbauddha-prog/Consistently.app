@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/focus/presentation/focus_screen.dart';
+import '../../features/goals/presentation/goal_detail_screen.dart';
+import '../../features/goals/presentation/goals_screen.dart';
 import '../../features/habits/presentation/archived_habits_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -67,6 +69,16 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: '/focus',
         builder: (BuildContext context, GoRouterState state) =>
             const FocusScreen(),
+      ),
+      GoRoute(
+        path: '/goals',
+        builder: (BuildContext context, GoRouterState state) =>
+            const GoalsScreen(),
+      ),
+      GoRoute(
+        path: '/goals/:id',
+        builder: (BuildContext context, GoRouterState state) =>
+            GoalDetailScreen(goalId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/onboarding',

@@ -159,3 +159,9 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - Only one running session at a time; overdue running sessions auto-complete on launch.
 - Sessions `>= 60` seconds credit `round(actual/60)` minutes to the linked timed habit's `local_date` (the day it started, even across midnight) and mark `done` if `value >= target`.
 - Stats screen shows today's focus minutes, last 7 days total, and session count.
+
+## 9. Goals with Deadline Countdown (Phase 14)
+- Goals with title (`1–60` chars), optional notes, target date (`"YYYY-MM-DD"`, past dates rejected on creation), archive, and completion toggle.
+- Many-to-many link to habits (`goal_habits`, unique on non-deleted `(goal_id, habit_id)`).
+- Factual progress only (no "on track" / "behind" labels or predictions): `daysLeft`, `elapsedFraction` clamped `0..1`, mean 30-day completion rate from the Phase 2 engine across linked non-archived/non-deleted habits, and each linked habit's current streak.
+- Today shows ONE compact card for the active goal with the nearest deadline (hidden if none).

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../habits/presentation/habit_form_modal.dart';
 import '../../stats/domain/streak_engine.dart';
@@ -22,6 +23,11 @@ class TodayScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Today'),
         actions: <Widget>[
+          IconButton(
+            tooltip: 'Goals',
+            icon: const Icon(Icons.flag_outlined),
+            onPressed: () => context.push('/goals'),
+          ),
           IconButton(
             tooltip: 'Focus session',
             icon: const Icon(Icons.timer_outlined),
@@ -46,6 +52,7 @@ class TodayScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 children: <Widget>[
                   _TodayHeaderCard(state: state),
+                  const NearestGoalCard(),
                   if (state.showBounceBack) ...<Widget>[
                     const SizedBox(height: 12),
                     const _BounceBackBanner(),

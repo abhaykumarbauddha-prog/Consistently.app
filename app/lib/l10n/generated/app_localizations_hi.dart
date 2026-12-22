@@ -303,4 +303,79 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get focusSessionCount => 'सत्र';
+
+  @override
+  String get goalsTitle => 'लक्ष्य';
+
+  @override
+  String get goalsEmpty =>
+      'अभी कोई लक्ष्य नहीं है। जुड़ी हुई आदतों को ट्रैक करने के लिए समय-सीमा के साथ एक लक्ष्य जोड़ें।';
+
+  @override
+  String get goalsAdd => 'लक्ष्य जोड़ें';
+
+  @override
+  String get goalsEdit => 'लक्ष्य संपादित करें';
+
+  @override
+  String get goalsFieldTitle => 'लक्ष्य का नाम';
+
+  @override
+  String get goalsFieldNotes => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get goalsFieldTargetDate => 'लक्ष्य तिथि';
+
+  @override
+  String get goalsFieldLinkedHabits => 'जुड़ी हुई आदतें';
+
+  @override
+  String goalsDaysLeft(int count) {
+    return '$count दिन शेष';
+  }
+
+  @override
+  String get goalsDueToday => 'आज अंतिम दिन';
+
+  @override
+  String goalsOverdueBy(int count) {
+    return '$count दिन विलंबित';
+  }
+
+  @override
+  String get goalsConsistencyLabel => '30-दिन की निरंतरता';
+
+  @override
+  String get goalsNoActiveLinks => 'कोई सक्रिय जुड़ी आदत नहीं';
+
+  @override
+  String get goalsMarkCompleted => 'पूर्ण चिह्नित करें';
+
+  @override
+  String get goalsMarkIncomplete => 'लक्ष्य पुनः खोलें';
+
+  @override
+  String get goalsCompletedBadge => 'पूर्ण';
+
+  @override
+  String get goalsArchivedBadge => 'संग्रहीत';
+
+  @override
+  String get goalsArchive => 'संग्रहित करें';
+
+  @override
+  String get goalsUnarchive => 'पुनर्स्थापित करें';
+
+  @override
+  String get goalsDeleteTitle => 'लक्ष्य हटाएँ?';
+
+  @override
+  String get goalsDeleteBody =>
+      'यह लक्ष्य और इसके आदत लिंक हटा देगा। आपकी आदतें और लॉग सुरक्षित रहेंगे।';
+
+  @override
+  String get goalsShowArchived => 'संग्रहीत दिखाएँ';
+
+  @override
+  String get goalsNextDeadline => 'अगला लक्ष्य';
 }

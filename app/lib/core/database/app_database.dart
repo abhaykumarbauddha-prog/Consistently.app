@@ -17,22 +17,36 @@ part 'app_database.g.dart';
 /// - Preserve soft-delete (`deleted_at`) and UUID primary keys across migrations
 ///   so Phase 10 sync remains backwards-compatible.
 /// - Add a migration test in `test/core/database/` for each new schema version.
-@DriftDatabase(tables: <Type>[Habits, HabitLogs, Settings, FocusSessions])
+@DriftDatabase(
+  tables: <Type>[Habits, HabitLogs, Settings, FocusSessions, Goals, GoalHabits],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_goal_habits_active_unique '
+        'ON goal_habits (goal_id, habit_id) WHERE deleted_at IS NULL',
+      );
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
         await m.createTable(focusSessions);
+      }
+      if (from < 3) {
+        await m.createTable(goals);
+        await m.createTable(goalHabits);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_goal_habits_active_unique '
+          'ON goal_habits (goal_id, habit_id) WHERE deleted_at IS NULL',
+        );
       }
     },
     beforeOpen: (OpeningDetails details) async {

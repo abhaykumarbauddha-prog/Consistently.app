@@ -236,3 +236,20 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 13 unit, repository, migration, and backup tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 14 — Goals with deadline countdown
+**Goal:** Deadline-driven goals linked to habits with factual countdown and 30-day consistency from the Phase 2 engine.
+
+**Tasks:**
+- [x] Add `goals` and `goal_habits` tables (Drift `schemaVersion = 3`, partial unique index on non-deleted links, v2→v3 migration).
+- [x] Implement pure-Dart `GoalProgressCalculator` and `GoalValidator`.
+- [x] Build Goals screen, Add/Edit modal, Goal detail screen, and compact Today nearest-deadline card.
+- [x] Bump backup export/import to `schemaVersion = 3` (imports v1, v2, v3) and wipe new tables in `deleteAllData()`.
+- [x] Localize Goals strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add unit, widget, migration v2→v3, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 14 unit, widget, migration, and backup tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

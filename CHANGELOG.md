@@ -5,6 +5,10 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 14 — Goals with deadline countdown:** Goals screen, Add/Edit modal (rejects past dates on creation), Goal detail screen, and compact Today nearest-deadline card. Pure-Dart `GoalProgressCalculator` computes factual `daysLeft`, `elapsedFraction`, and mean 30-day consistency from the Phase 2 streak engine (archived/deleted habits excluded from consistency, link history kept).
+- Drift `schemaVersion` bumped from `2` to `3` (`goals`, `goal_habits` + partial unique index on non-deleted links + v2→v3 migration).
+- JSON backup export/import bumped to `schemaVersion: 3` (continues importing v1 and v2 backups) and `deleteAllData()` clears `goal_habits` and `goals`.
+- English/Hindi Goals localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
 - **Phase 13 — Focus Sessions:** Pomodoro timer (`25/5`, `50/10`, custom `5–180` min) opened from Today AppBar, linked to timed habits or Free focus. Wall-clock remaining timer, distraction counter, overdue auto-complete on launch, midnight-safe `local_date` crediting (`>= 60s` credits `round(actual/60)` minutes), and Stats Focus summary card.
 - Drift `schemaVersion` bumped from `1` to `2` (`focus_sessions` table + v1→v2 migration).
 - JSON backup export/import bumped to `schemaVersion: 2` (continues importing v1 backups) and `deleteAllData()` clears `focus_sessions`.

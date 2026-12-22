@@ -99,3 +99,26 @@
 | `focusTodayMinutes` | Today | आज | `UNVERIFIED` |
 | `focusLast7Minutes` | Last 7 days | पिछले 7 दिन | `UNVERIFIED` |
 | `focusSessionCount` | Sessions | सत्र | `UNVERIFIED` |
+| `goalsTitle` | Goals | लक्ष्य | `UNVERIFIED` |
+| `goalsEmpty` | No goals yet. Add one with a deadline to track your linked habits. | अभी कोई लक्ष्य नहीं है। जुड़ी हुई आदतों को ट्रैक करने के लिए समय-सीमा के साथ एक लक्ष्य जोड़ें। | `UNVERIFIED` |
+| `goalsAdd` | Add goal | लक्ष्य जोड़ें | `UNVERIFIED` |
+| `goalsEdit` | Edit goal | लक्ष्य संपादित करें | `UNVERIFIED` |
+| `goalsFieldTitle` | Goal title | लक्ष्य का नाम | `UNVERIFIED` |
+| `goalsFieldNotes` | Notes (optional) | नोट्स (वैकल्पिक) | `UNVERIFIED` |
+| `goalsFieldTargetDate` | Target date | लक्ष्य तिथि | `UNVERIFIED` |
+| `goalsFieldLinkedHabits` | Linked habits | जुड़ी हुई आदतें | `UNVERIFIED` |
+| `goalsDaysLeft` | `{count} days left` | `{count} दिन शेष` | `UNVERIFIED` |
+| `goalsDueToday` | Due today | आज अंतिम दिन | `UNVERIFIED` |
+| `goalsOverdueBy` | `Overdue by {count} days` | `{count} दिन विलंबित` | `UNVERIFIED` |
+| `goalsConsistencyLabel` | 30-day consistency | 30-दिन की निरंतरता | `UNVERIFIED` |
+| `goalsNoActiveLinks` | No active linked habits | कोई सक्रिय जुड़ी आदत नहीं | `UNVERIFIED` |
+| `goalsMarkCompleted` | Mark completed | पूर्ण चिह्नित करें | `UNVERIFIED` |
+| `goalsMarkIncomplete` | Reopen goal | लक्ष्य पुनः खोलें | `UNVERIFIED` |
+| `goalsCompletedBadge` | Completed | पूर्ण | `UNVERIFIED` |
+| `goalsArchivedBadge` | Archived | संग्रहीत | `UNVERIFIED` |
+| `goalsArchive` | Archive | संग्रहित करें | `UNVERIFIED` |
+| `goalsUnarchive` | Unarchive | पुनर्स्थापित करें | `UNVERIFIED` |
+| `goalsDeleteTitle` | Delete goal? | लक्ष्य हटाएँ? | `UNVERIFIED` |
+| `goalsDeleteBody` | This removes the goal and its habit links. Your habits and logs stay intact. | यह लक्ष्य और इसके आदत लिंक हटा देगा। आपकी आदतें और लॉग सुरक्षित रहेंगे। | `UNVERIFIED` |
+| `goalsShowArchived` | Show archived | संग्रहीत दिखाएँ | `UNVERIFIED` |
+| `goalsNextDeadline` | Next goal | अगला लक्ष्य | `UNVERIFIED` |

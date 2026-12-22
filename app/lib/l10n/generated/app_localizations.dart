@@ -667,6 +667,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sessions'**
   String get focusSessionCount;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet. Add one with a deadline to track your linked habits.'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get goalsAdd;
+
+  /// No description provided for @goalsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get goalsEdit;
+
+  /// No description provided for @goalsFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal title'**
+  String get goalsFieldTitle;
+
+  /// No description provided for @goalsFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get goalsFieldNotes;
+
+  /// No description provided for @goalsFieldTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get goalsFieldTargetDate;
+
+  /// No description provided for @goalsFieldLinkedHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked habits'**
+  String get goalsFieldLinkedHabits;
+
+  /// No description provided for @goalsDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days left'**
+  String goalsDaysLeft(int count);
+
+  /// No description provided for @goalsDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get goalsDueToday;
+
+  /// No description provided for @goalsOverdueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue by {count} days'**
+  String goalsOverdueBy(int count);
+
+  /// No description provided for @goalsConsistencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day consistency'**
+  String get goalsConsistencyLabel;
+
+  /// No description provided for @goalsNoActiveLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'No active linked habits'**
+  String get goalsNoActiveLinks;
+
+  /// No description provided for @goalsMarkCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get goalsMarkCompleted;
+
+  /// No description provided for @goalsMarkIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen goal'**
+  String get goalsMarkIncomplete;
+
+  /// No description provided for @goalsCompletedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get goalsCompletedBadge;
+
+  /// No description provided for @goalsArchivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get goalsArchivedBadge;
+
+  /// No description provided for @goalsArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get goalsArchive;
+
+  /// No description provided for @goalsUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get goalsUnarchive;
+
+  /// No description provided for @goalsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal?'**
+  String get goalsDeleteTitle;
+
+  /// No description provided for @goalsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the goal and its habit links. Your habits and logs stay intact.'**
+  String get goalsDeleteBody;
+
+  /// No description provided for @goalsShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get goalsShowArchived;
+
+  /// No description provided for @goalsNextDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Next goal'**
+  String get goalsNextDeadline;
 }
 
 class _AppLocalizationsDelegate

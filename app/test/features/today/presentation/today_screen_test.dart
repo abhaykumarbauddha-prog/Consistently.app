@@ -6,6 +6,7 @@ import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
 import 'package:consistently/features/today/presentation/today_controller.dart';
 import 'package:consistently/features/today/presentation/today_screen.dart';
+import 'package:consistently/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,6 +34,8 @@ void main() {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.dark,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: const TodayScreen(),
       ),
     );

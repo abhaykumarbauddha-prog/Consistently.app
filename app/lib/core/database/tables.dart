@@ -92,3 +92,37 @@ class FocusSessions extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
+
+/// Goals with deadline countdown (Phase 14).
+class Goals extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text().withLength(min: 1, max: 60)();
+  TextColumn get notes => text().nullable()();
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  TextColumn get targetDate => text().withLength(min: 10, max: 10)();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Join table linking goals and habits.
+///
+/// Uniqueness on non-deleted `(goal_id, habit_id)` is enforced via a partial
+/// SQLite unique index created in `AppDatabase.migration`.
+class GoalHabits extends Table {
+  TextColumn get id => text()();
+  TextColumn get goalId => text().references(Goals, #id)();
+  TextColumn get habitId => text().references(Habits, #id)();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

@@ -94,5 +94,34 @@
   "focusStatsTitle": "Focus sessions",
   "focusTodayMinutes": "Today",
   "focusLast7Minutes": "Last 7 days",
-  "focusSessionCount": "Sessions"
+  "focusSessionCount": "Sessions",
+  "goalsTitle": "Goals",
+  "goalsEmpty": "No goals yet. Add one with a deadline to track your linked habits.",
+  "goalsAdd": "Add goal",
+  "goalsEdit": "Edit goal",
+  "goalsFieldTitle": "Goal title",
+  "goalsFieldNotes": "Notes (optional)",
+  "goalsFieldTargetDate": "Target date",
+  "goalsFieldLinkedHabits": "Linked habits",
+  "goalsDaysLeft": "{count} days left",
+  "@goalsDaysLeft": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "goalsDueToday": "Due today",
+  "goalsOverdueBy": "Overdue by {count} days",
+  "@goalsOverdueBy": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "goalsConsistencyLabel": "30-day consistency",
+  "goalsNoActiveLinks": "No active linked habits",
+  "goalsMarkCompleted": "Mark completed",
+  "goalsMarkIncomplete": "Reopen goal",
+  "goalsCompletedBadge": "Completed",
+  "goalsArchivedBadge": "Archived",
+  "goalsArchive": "Archive",
+  "goalsUnarchive": "Unarchive",
+  "goalsDeleteTitle": "Delete goal?",
+  "goalsDeleteBody": "This removes the goal and its habit links. Your habits and logs stay intact.",
+  "goalsShowArchived": "Show archived",
+  "goalsNextDeadline": "Next goal"
 }

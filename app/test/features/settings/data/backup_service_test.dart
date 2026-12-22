@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:consistently/core/database/app_database.dart';
 import 'package:consistently/features/focus/data/focus_repository.dart';
 import 'package:consistently/features/focus/domain/focus_enums.dart';
+import 'package:consistently/features/goals/data/goal_repository.dart';
 import 'package:consistently/features/habits/data/habit_repository.dart';
 import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
@@ -67,6 +68,14 @@ void main() {
       actualSeconds: 1500,
       nowUtc: DateTime.utc(2026, 12, 19, 10, 25),
     );
+    final goalRepo = DriftGoalRepository(db);
+    final goal = await goalRepo.create(
+      title: 'Finish Semester',
+      notes: 'Steady daily effort',
+      targetDate: '2027-01-31',
+      habitIds: <String>[habit.id],
+      now: DateTime.utc(2026, 12, 20),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -78,12 +87,20 @@ void main() {
     expect(await db.select(db.habitLogs).get(), isEmpty);
     expect(await db.select(db.settings).get(), isEmpty);
     expect(await db.select(db.focusSessions).get(), isEmpty);
+    expect(await db.select(db.goals).get(), isEmpty);
+    expect(await db.select(db.goalHabits).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
     expect(summary.logsImported, 2);
     expect(summary.settingsImported, 1);
     expect(summary.focusSessionsImported, 1);
+    expect(summary.goalsImported, 1);
+    expect(summary.goalHabitsImported, 1);
+
+    final restoredGoal = await goalRepo.getById(goal.id);
+    expect(restoredGoal?.title, 'Finish Semester');
+    expect(await goalRepo.getLinkedHabitIds(goal.id), <String>[habit.id]);
 
     final restoredSessions = await db.select(db.focusSessions).get();
     expect(restoredSessions.single.id, session.id);

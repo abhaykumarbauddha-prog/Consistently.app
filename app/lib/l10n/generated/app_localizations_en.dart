@@ -303,4 +303,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusSessionCount => 'Sessions';
+
+  @override
+  String get goalsTitle => 'Goals';
+
+  @override
+  String get goalsEmpty =>
+      'No goals yet. Add one with a deadline to track your linked habits.';
+
+  @override
+  String get goalsAdd => 'Add goal';
+
+  @override
+  String get goalsEdit => 'Edit goal';
+
+  @override
+  String get goalsFieldTitle => 'Goal title';
+
+  @override
+  String get goalsFieldNotes => 'Notes (optional)';
+
+  @override
+  String get goalsFieldTargetDate => 'Target date';
+
+  @override
+  String get goalsFieldLinkedHabits => 'Linked habits';
+
+  @override
+  String goalsDaysLeft(int count) {
+    return '$count days left';
+  }
+
+  @override
+  String get goalsDueToday => 'Due today';
+
+  @override
+  String goalsOverdueBy(int count) {
+    return 'Overdue by $count days';
+  }
+
+  @override
+  String get goalsConsistencyLabel => '30-day consistency';
+
+  @override
+  String get goalsNoActiveLinks => 'No active linked habits';
+
+  @override
+  String get goalsMarkCompleted => 'Mark completed';
+
+  @override
+  String get goalsMarkIncomplete => 'Reopen goal';
+
+  @override
+  String get goalsCompletedBadge => 'Completed';
+
+  @override
+  String get goalsArchivedBadge => 'Archived';
+
+  @override
+  String get goalsArchive => 'Archive';
+
+  @override
+  String get goalsUnarchive => 'Unarchive';
+
+  @override
+  String get goalsDeleteTitle => 'Delete goal?';
+
+  @override
+  String get goalsDeleteBody =>
+      'This removes the goal and its habit links. Your habits and logs stay intact.';
+
+  @override
+  String get goalsShowArchived => 'Show archived';
+
+  @override
+  String get goalsNextDeadline => 'Next goal';
 }
