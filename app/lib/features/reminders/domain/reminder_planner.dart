@@ -72,6 +72,11 @@ class ReminderPlan {
 abstract final class ReminderPlanner {
   static const int defaultHorizonDays = 7;
 
+  /// iOS retains at most 64 pending local notifications (`UNUserNotificationCenter`).
+  /// Scheduling the nearest 64 across all habits keeps all platforms safe and
+  /// avoids silently dropping near-term reminders.
+  static const int maxPendingNotifications = 64;
+
   static final RegExp _timePattern = RegExp(r'^([01]\d|2[0-3]):([0-5]\d)$');
 
   /// Stable positive 31-bit integer ID derived from `habitId + dateKey`.
@@ -107,6 +112,7 @@ abstract final class ReminderPlanner {
     required int nowHour,
     required int nowMinute,
     int horizonDays = defaultHorizonDays,
+    int maxScheduled = maxPendingNotifications,
   }) {
     final loggedKeys = <String>{
       for (final log in existingLogs) '${log.habitId}|${log.date}',
@@ -157,6 +163,30 @@ abstract final class ReminderPlanner {
       }
     }
 
-    return ReminderPlan(toSchedule: toSchedule, toCancelIds: toCancelIds);
+    // Sort chronologically (nearest upcoming notification first) and enforce
+    // the platform cap (64 on iOS) so soonest reminders always win.
+    toSchedule.sort((PlannedNotification a, PlannedNotification b) {
+      final dateCmp = a.date.compareTo(b.date);
+      if (dateCmp != 0) return dateCmp;
+      final hourCmp = a.hour.compareTo(b.hour);
+      if (hourCmp != 0) return hourCmp;
+      final minCmp = a.minute.compareTo(b.minute);
+      if (minCmp != 0) return minCmp;
+      return a.habitId.compareTo(b.habitId);
+    });
+
+    final cappedSchedule = toSchedule.length > maxScheduled
+        ? toSchedule.sublist(0, maxScheduled)
+        : toSchedule;
+    if (toSchedule.length > maxScheduled) {
+      for (final overflow in toSchedule.sublist(maxScheduled)) {
+        toCancelIds.add(overflow.id);
+      }
+    }
+
+    return ReminderPlan(
+      toSchedule: cappedSchedule,
+      toCancelIds: toCancelIds,
+    );
   }
 }

@@ -124,5 +124,45 @@ void main() {
       expect(ReminderPlanner.parseTime('invalid'), isNull);
       expect(ReminderPlanner.parseTime('08:05'), (hour: 8, minute: 5));
     });
+
+    test(
+      'caps scheduled notifications at 64 nearest upcoming slots across 15+ habits',
+      () {
+        final habits = List<ReminderHabitInput>.generate(
+          16,
+          (int i) => ReminderHabitInput(
+            id: 'h-${i.toString().padLeft(2, '0')}',
+            name: 'Habit $i',
+            scheduleType: ScheduleType.daily,
+            createdDate: '2026-12-01',
+            reminderTime: '${(6 + (i % 12)).toString().padLeft(2, '0')}:00',
+          ),
+        );
+
+        final plan = ReminderPlanner.plan(
+          habits: habits,
+          existingLogs: const <ReminderLogRef>[],
+          today: '2026-12-20',
+          nowHour: 0,
+          nowMinute: 0,
+        );
+
+        // 16 habits * 7 days = 112 candidates -> capped at 64 nearest.
+        expect(plan.toSchedule, hasLength(64));
+        expect(plan.toCancelIds, hasLength(112 - 64));
+
+        // Verify chronological ordering (every slot <= next slot).
+        for (var i = 0; i < plan.toSchedule.length - 1; i++) {
+          final a = plan.toSchedule[i];
+          final b = plan.toSchedule[i + 1];
+          final aKey =
+              '${a.date} ${a.hour.toString().padLeft(2, '0')}:${a.minute.toString().padLeft(2, '0')}';
+          final bKey =
+              '${b.date} ${b.hour.toString().padLeft(2, '0')}:${b.minute.toString().padLeft(2, '0')}';
+          expect(aKey.compareTo(bKey), lessThanOrEqualTo(0));
+        }
+        expect(plan.toSchedule.first.date, '2026-12-20');
+      },
+    );
   });
 }
