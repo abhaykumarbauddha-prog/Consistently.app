@@ -109,6 +109,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
   late final TextEditingController _targetController;
   late final TextEditingController _tinyTargetController;
   late final TextEditingController _whyController;
+  late final TextEditingController _cueController;
 
   late String _icon;
   late String _color;
@@ -140,6 +141,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
     _whyController = TextEditingController(
       text: e?.whyNote ?? p?.whyNote ?? '',
     );
+    _cueController = TextEditingController(text: e?.cueText ?? '');
 
     _icon = e?.icon ?? p?.icon ?? 'code';
     _color = e?.color ?? p?.color ?? '#34D399';
@@ -158,6 +160,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
     _targetController.dispose();
     _tinyTargetController.dispose();
     _whyController.dispose();
+    _cueController.dispose();
     super.dispose();
   }
 
@@ -229,6 +232,9 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
       final why = _whyController.text.trim().isEmpty
           ? null
           : _whyController.text.trim();
+      final cue = _cueController.text.trim().isEmpty
+          ? null
+          : _cueController.text.trim();
 
       if (_isEditing) {
         final existing = widget.existing!;
@@ -246,6 +252,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             timesPerWeek: Value<int?>(timesPerWeek),
             reminderTime: Value<String?>(_reminderTime),
             whyNote: Value<String?>(why),
+            cueText: Value<String?>(cue),
           ),
         );
       } else {
@@ -263,6 +270,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             timesPerWeek: timesPerWeek,
             reminderTime: _reminderTime,
             whyNote: why,
+            cueText: cue,
           ),
         );
       }
@@ -635,6 +643,16 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                           onPressed: () => setState(() => _reminderTime = null),
                         ),
                   onTap: _pickReminderTime,
+                ),
+
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _cueController,
+                  maxLength: 80,
+                  decoration: const InputDecoration(
+                    labelText: 'When & where (cue, optional)',
+                    hintText: 'After dinner, at my desk',
+                  ),
                 ),
 
                 const SizedBox(height: 12),

@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportJson => 'Export JSON backup';
 
   @override
-  String get settingsExportJsonSub => 'Full versioned backup (schema v7)';
+  String get settingsExportJsonSub => 'Full versioned backup (schema v8)';
 
   @override
   String get settingsExportCsv => 'Export CSV';
@@ -561,4 +561,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get examModePausedBadge => 'Paused';
+
+  @override
+  String get habitCueLabel => 'When & where (cue, optional)';
+
+  @override
+  String get habitCueHint => 'After dinner, at my desk';
+
+  @override
+  String get skipWhyTitle => 'Before you skip';
+
+  @override
+  String get skipWhyDoIt => 'I\'ll do it';
+
+  @override
+  String get skipWhySkipAnyway => 'Skip anyway';
 }

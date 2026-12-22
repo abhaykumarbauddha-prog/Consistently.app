@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExportJsonSub.
   ///
   /// In en, this message translates to:
-  /// **'Full versioned backup (schema v7)'**
+  /// **'Full versioned backup (schema v8)'**
   String get settingsExportJsonSub;
 
   /// No description provided for @settingsExportCsv.
@@ -1129,6 +1129,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paused'**
   String get examModePausedBadge;
+
+  /// No description provided for @habitCueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'When & where (cue, optional)'**
+  String get habitCueLabel;
+
+  /// No description provided for @habitCueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After dinner, at my desk'**
+  String get habitCueHint;
+
+  /// No description provided for @skipWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you skip'**
+  String get skipWhyTitle;
+
+  /// No description provided for @skipWhyDoIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do it'**
+  String get skipWhyDoIt;
+
+  /// No description provided for @skipWhySkipAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip anyway'**
+  String get skipWhySkipAnyway;
 }
 
 class _AppLocalizationsDelegate

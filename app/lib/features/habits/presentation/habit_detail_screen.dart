@@ -113,6 +113,16 @@ class HabitDetailScreen extends ConsumerWidget {
                                         .withValues(alpha: 0.65),
                                   ),
                                 ),
+                                if (habit.cueText != null &&
+                                    habit.cueText!.isNotEmpty) ...<Widget>[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    habit.cueText!,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ),
+                                ],
                                 if (habit.whyNote != null &&
                                     habit.whyNote!.isNotEmpty) ...<Widget>[
                                   const SizedBox(height: 8),

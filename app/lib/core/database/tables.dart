@@ -23,6 +23,9 @@ class Habits extends Table {
   /// Local time stored as "HH:mm", or null if no reminder is set.
   TextColumn get reminderTime => text().nullable()();
   TextColumn get whyNote => text().nullable()();
+
+  /// Optional implementation-intention cue (max 80 chars, e.g. "After dinner, at my desk").
+  TextColumn get cueText => text().nullable()();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime()();

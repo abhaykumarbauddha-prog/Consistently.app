@@ -52,7 +52,7 @@
   "archivedEmpty": "No archived habits.",
   "settingsDataBackup": "Data & backup",
   "settingsExportJson": "Export JSON backup",
-  "settingsExportJsonSub": "Full versioned backup (schema v7)",
+  "settingsExportJsonSub": "Full versioned backup (schema v8)",
   "settingsExportCsv": "Export CSV",
   "settingsExportCsvSub": "Logs flattened with habit names",
   "settingsImportJson": "Import JSON backup",
@@ -217,5 +217,10 @@
   "@examModePausedSection": {
     "placeholders": { "count": { "type": "int" } }
   },
-  "examModePausedBadge": "Paused"
+  "examModePausedBadge": "Paused",
+  "habitCueLabel": "When & where (cue, optional)",
+  "habitCueHint": "After dinner, at my desk",
+  "skipWhyTitle": "Before you skip",
+  "skipWhyDoIt": "I'll do it",
+  "skipWhySkipAnyway": "Skip anyway"
 }

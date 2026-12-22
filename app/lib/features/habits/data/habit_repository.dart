@@ -19,6 +19,7 @@ class NewHabitInput {
     this.timesPerWeek,
     this.reminderTime,
     this.whyNote,
+    this.cueText,
     this.sortOrder = 0,
   });
 
@@ -34,6 +35,7 @@ class NewHabitInput {
   final int? timesPerWeek;
   final String? reminderTime;
   final String? whyNote;
+  final String? cueText;
   final int sortOrder;
 }
 
@@ -79,6 +81,7 @@ class DriftHabitRepository implements HabitRepository {
       timesPerWeek: Value<int?>(input.timesPerWeek),
       reminderTime: Value<String?>(input.reminderTime),
       whyNote: Value<String?>(input.whyNote),
+      cueText: Value<String?>(input.cueText),
       sortOrder: Value<int>(input.sortOrder),
       archived: const Value<bool>(false),
       createdAt: timestamp,
@@ -108,6 +111,7 @@ class DriftHabitRepository implements HabitRepository {
         timesPerWeek: Value<int?>(habit.timesPerWeek),
         reminderTime: Value<String?>(habit.reminderTime),
         whyNote: Value<String?>(habit.whyNote),
+        cueText: Value<String?>(habit.cueText),
         sortOrder: Value<int>(habit.sortOrder),
         archived: Value<bool>(habit.archived),
         updatedAt: Value<DateTime>(timestamp),

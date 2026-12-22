@@ -391,6 +391,25 @@ class TodayActions {
   }
 }
 
+/// Tracks `"habitId:YYYY-MM-DD"` keys where the Skip "why" prompt has already
+/// been shown today, ensuring it appears at most once per habit per day.
+class WhyPromptShownNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const <String>{};
+
+  bool hasShown(String habitId, String date) =>
+      state.contains('$habitId:$date');
+
+  void markShown(String habitId, String date) {
+    state = <String>{...state, '$habitId:$date'};
+  }
+}
+
+final whyPromptShownProvider =
+    NotifierProvider<WhyPromptShownNotifier, Set<String>>(
+      WhyPromptShownNotifier.new,
+    );
+
 final Provider<TodayActions> todayActionsProvider = Provider<TodayActions>(
   (Ref ref) => TodayActions(ref),
 );

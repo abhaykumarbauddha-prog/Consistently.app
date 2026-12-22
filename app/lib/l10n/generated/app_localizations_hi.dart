@@ -170,7 +170,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsExportJson => 'JSON बैकअप निर्यात करें';
 
   @override
-  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7)';
+  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v8)';
 
   @override
   String get settingsExportCsv => 'CSV निर्यात करें';
@@ -562,4 +562,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get examModePausedBadge => 'विराम';
+
+  @override
+  String get habitCueLabel => 'कब और कहाँ (संकेत, वैकल्पिक)';
+
+  @override
+  String get habitCueHint => 'रात के खाने के बाद, मेरी मेज़ पर';
+
+  @override
+  String get skipWhyTitle => 'छोड़ने से पहले';
+
+  @override
+  String get skipWhyDoIt => 'मैं इसे करूँगा';
+
+  @override
+  String get skipWhySkipAnyway => 'फिर भी छोड़ें';
 }

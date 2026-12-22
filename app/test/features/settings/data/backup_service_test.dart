@@ -49,6 +49,7 @@ void main() {
         scheduleType: ScheduleType.weekdays,
         scheduleDays: <int>[1, 2, 3, 4, 5],
         whyNote: 'Build daily skill',
+        cueText: 'After dinner, at my desk',
       ),
       now: DateTime.utc(2026, 12, 1),
     );
@@ -174,6 +175,7 @@ void main() {
     expect(restoredHabit?.name, 'Code practice');
     expect(restoredHabit?.scheduleDays, <int>[1, 2, 3, 4, 5]);
     expect(restoredHabit?.whyNote, 'Build daily skill');
+    expect(restoredHabit?.cueText, 'After dinner, at my desk');
 
     final restoredLogs = await logRepo.getLogsInRange(
       startDate: '2026-12-20',

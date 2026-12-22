@@ -69,7 +69,7 @@
 | `settingsArchivedSub` | View, unarchive, or inspect history | देखें, बाहर निकालें या इतिहास जाँचें | `UNVERIFIED` |
 | `archivedEmpty` | No archived habits. | कोई संग्रहीत आदत नहीं है। | `UNVERIFIED` |
 | `settingsExportJson` | Export JSON backup | JSON बैकअप निर्यात करें | `UNVERIFIED` |
-| `settingsExportJsonSub` | Full versioned backup (schema v7) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7) | `UNVERIFIED` |
+| `settingsExportJsonSub` | Full versioned backup (schema v8) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v8) | `UNVERIFIED` |
 | `settingsExportCsv` | Export CSV | CSV निर्यात करें | `UNVERIFIED` |
 | `settingsExportCsvSub` | Logs flattened with habit names | आदतों के नाम सहित लॉग्स | `UNVERIFIED` |
 | `settingsImportJson` | Import JSON backup | JSON बैकअप आयात करें | `UNVERIFIED` |
@@ -176,3 +176,8 @@
 | `examModeTodayBanner` | `{name} is today` | `आज {name} है` | `UNVERIFIED` |
 | `examModePausedSection` | `Paused for exams ({count})` | `परीक्षा के लिए विराम ({count})` | `UNVERIFIED` |
 | `examModePausedBadge` | Paused | विराम | `UNVERIFIED` |
+| `habitCueLabel` | When & where (cue, optional) | कब और कहाँ (संकेत, वैकल्पिक) | `UNVERIFIED` |
+| `habitCueHint` | After dinner, at my desk | रात के खाने के बाद, मेरी मेज़ पर | `UNVERIFIED` |
+| `skipWhyTitle` | Before you skip | छोड़ने से पहले | `UNVERIFIED` |
+| `skipWhyDoIt` | I'll do it | मैं इसे करूँगा | `UNVERIFIED` |
+| `skipWhySkipAnyway` | Skip anyway | फिर भी छोड़ें | `UNVERIFIED` |

@@ -56,7 +56,7 @@ class ImportSummary {
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 7;
+  static const int currentSchemaVersion = 8;
 
   final AppDatabase _db;
 
@@ -94,6 +94,7 @@ class BackupService {
               'timesPerWeek': h.timesPerWeek,
               'reminderTime': h.reminderTime,
               'whyNote': h.whyNote,
+              'cueText': h.cueText,
               'sortOrder': h.sortOrder,
               'archived': h.archived,
               'createdAt': h.createdAt.toUtc().toIso8601String(),
@@ -449,6 +450,7 @@ class BackupService {
                 timesPerWeek: Value<int?>(m['timesPerWeek'] as int?),
                 reminderTime: Value<String?>(m['reminderTime'] as String?),
                 whyNote: Value<String?>(m['whyNote'] as String?),
+                cueText: Value<String?>(m['cueText'] as String?),
                 sortOrder: Value<int>(m['sortOrder'] as int? ?? 0),
                 archived: Value<bool>(m['archived'] as bool? ?? false),
                 createdAt: _requireDateTime(m, 'createdAt'),

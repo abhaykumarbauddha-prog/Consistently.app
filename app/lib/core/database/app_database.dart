@@ -40,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -102,6 +102,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 7) {
         await m.createTable(examModes);
         await m.createTable(habitPauses);
+      }
+      if (from < 8) {
+        await m.addColumn(habits, habits.cueText);
       }
     },
     beforeOpen: (OpeningDetails details) async {

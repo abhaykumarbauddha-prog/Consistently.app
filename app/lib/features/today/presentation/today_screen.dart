@@ -521,6 +521,18 @@ class _HabitCard extends ConsumerWidget {
                             : null,
                       ),
                     ),
+                    if (item.habit.cueText != null &&
+                        item.habit.cueText!.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 2),
+                      Text(
+                        item.habit.cueText!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.primary,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 2),
                     Text(
                       item.note != null && item.note!.isNotEmpty
@@ -587,6 +599,51 @@ class _HabitCard extends ConsumerWidget {
                 title: const Text('Skip today'),
                 onTap: () async {
                   Navigator.pop(sheetContext);
+                  final why = item.habit.whyNote?.trim();
+                  final today = ref.read(todayDateProvider);
+                  final shownNotifier = ref.read(
+                    whyPromptShownProvider.notifier,
+                  );
+                  if (why != null &&
+                      why.isNotEmpty &&
+                      !shownNotifier.hasShown(item.habit.id, today) &&
+                      context.mounted) {
+                    shownNotifier.markShown(item.habit.id, today);
+                    final l10n = AppLocalizations.of(context);
+                    final skipAnyway = await showModalBottomSheet<bool>(
+                      context: context,
+                      useSafeArea: true,
+                      builder: (BuildContext whyCtx) => Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            Text(
+                              l10n.skipWhyTitle,
+                              style: Theme.of(whyCtx).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              why,
+                              style: Theme.of(whyCtx).textTheme.bodyLarge,
+                            ),
+                            const SizedBox(height: 20),
+                            FilledButton(
+                              onPressed: () => Navigator.pop(whyCtx, false),
+                              child: Text(l10n.skipWhyDoIt),
+                            ),
+                            const SizedBox(height: 8),
+                            TextButton(
+                              onPressed: () => Navigator.pop(whyCtx, true),
+                              child: Text(l10n.skipWhySkipAnyway),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                    if (skipAnyway != true) return;
+                  }
                   await actions.skip(item);
                 },
               ),

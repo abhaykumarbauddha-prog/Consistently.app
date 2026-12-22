@@ -143,6 +143,17 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _cueTextMeta = const VerificationMeta(
+    'cueText',
+  );
+  @override
+  late final GeneratedColumn<String> cueText = GeneratedColumn<String>(
+    'cue_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sortOrderMeta = const VerificationMeta(
     'sortOrder',
   );
@@ -218,6 +229,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     timesPerWeek,
     reminderTime,
     whyNote,
+    cueText,
     sortOrder,
     archived,
     createdAt,
@@ -308,6 +320,12 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
       context.handle(
         _whyNoteMeta,
         whyNote.isAcceptableOrUnknown(data['why_note']!, _whyNoteMeta),
+      );
+    }
+    if (data.containsKey('cue_text')) {
+      context.handle(
+        _cueTextMeta,
+        cueText.isAcceptableOrUnknown(data['cue_text']!, _cueTextMeta),
       );
     }
     if (data.containsKey('sort_order')) {
@@ -411,6 +429,10 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
         DriftSqlType.string,
         data['${effectivePrefix}why_note'],
       ),
+      cueText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cue_text'],
+      ),
       sortOrder: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
@@ -465,6 +487,9 @@ class Habit extends DataClass implements Insertable<Habit> {
   /// Local time stored as "HH:mm", or null if no reminder is set.
   final String? reminderTime;
   final String? whyNote;
+
+  /// Optional implementation-intention cue (max 80 chars, e.g. "After dinner, at my desk").
+  final String? cueText;
   final int sortOrder;
   final bool archived;
   final DateTime createdAt;
@@ -484,6 +509,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     this.timesPerWeek,
     this.reminderTime,
     this.whyNote,
+    this.cueText,
     required this.sortOrder,
     required this.archived,
     required this.createdAt,
@@ -526,6 +552,9 @@ class Habit extends DataClass implements Insertable<Habit> {
     if (!nullToAbsent || whyNote != null) {
       map['why_note'] = Variable<String>(whyNote);
     }
+    if (!nullToAbsent || cueText != null) {
+      map['cue_text'] = Variable<String>(cueText);
+    }
     map['sort_order'] = Variable<int>(sortOrder);
     map['archived'] = Variable<bool>(archived);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -561,6 +590,9 @@ class Habit extends DataClass implements Insertable<Habit> {
       whyNote: whyNote == null && nullToAbsent
           ? const Value.absent()
           : Value(whyNote),
+      cueText: cueText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cueText),
       sortOrder: Value(sortOrder),
       archived: Value(archived),
       createdAt: Value(createdAt),
@@ -590,6 +622,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       timesPerWeek: serializer.fromJson<int?>(json['timesPerWeek']),
       reminderTime: serializer.fromJson<String?>(json['reminderTime']),
       whyNote: serializer.fromJson<String?>(json['whyNote']),
+      cueText: serializer.fromJson<String?>(json['cueText']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       archived: serializer.fromJson<bool>(json['archived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -614,6 +647,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       'timesPerWeek': serializer.toJson<int?>(timesPerWeek),
       'reminderTime': serializer.toJson<String?>(reminderTime),
       'whyNote': serializer.toJson<String?>(whyNote),
+      'cueText': serializer.toJson<String?>(cueText),
       'sortOrder': serializer.toJson<int>(sortOrder),
       'archived': serializer.toJson<bool>(archived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -636,6 +670,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     Value<int?> timesPerWeek = const Value.absent(),
     Value<String?> reminderTime = const Value.absent(),
     Value<String?> whyNote = const Value.absent(),
+    Value<String?> cueText = const Value.absent(),
     int? sortOrder,
     bool? archived,
     DateTime? createdAt,
@@ -655,6 +690,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     timesPerWeek: timesPerWeek.present ? timesPerWeek.value : this.timesPerWeek,
     reminderTime: reminderTime.present ? reminderTime.value : this.reminderTime,
     whyNote: whyNote.present ? whyNote.value : this.whyNote,
+    cueText: cueText.present ? cueText.value : this.cueText,
     sortOrder: sortOrder ?? this.sortOrder,
     archived: archived ?? this.archived,
     createdAt: createdAt ?? this.createdAt,
@@ -688,6 +724,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           ? data.reminderTime.value
           : this.reminderTime,
       whyNote: data.whyNote.present ? data.whyNote.value : this.whyNote,
+      cueText: data.cueText.present ? data.cueText.value : this.cueText,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       archived: data.archived.present ? data.archived.value : this.archived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -712,6 +749,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           ..write('timesPerWeek: $timesPerWeek, ')
           ..write('reminderTime: $reminderTime, ')
           ..write('whyNote: $whyNote, ')
+          ..write('cueText: $cueText, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
@@ -736,6 +774,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     timesPerWeek,
     reminderTime,
     whyNote,
+    cueText,
     sortOrder,
     archived,
     createdAt,
@@ -759,6 +798,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           other.timesPerWeek == this.timesPerWeek &&
           other.reminderTime == this.reminderTime &&
           other.whyNote == this.whyNote &&
+          other.cueText == this.cueText &&
           other.sortOrder == this.sortOrder &&
           other.archived == this.archived &&
           other.createdAt == this.createdAt &&
@@ -780,6 +820,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
   final Value<int?> timesPerWeek;
   final Value<String?> reminderTime;
   final Value<String?> whyNote;
+  final Value<String?> cueText;
   final Value<int> sortOrder;
   final Value<bool> archived;
   final Value<DateTime> createdAt;
@@ -800,6 +841,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.timesPerWeek = const Value.absent(),
     this.reminderTime = const Value.absent(),
     this.whyNote = const Value.absent(),
+    this.cueText = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -821,6 +863,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.timesPerWeek = const Value.absent(),
     this.reminderTime = const Value.absent(),
     this.whyNote = const Value.absent(),
+    this.cueText = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     required DateTime createdAt,
@@ -849,6 +892,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Expression<int>? timesPerWeek,
     Expression<String>? reminderTime,
     Expression<String>? whyNote,
+    Expression<String>? cueText,
     Expression<int>? sortOrder,
     Expression<bool>? archived,
     Expression<DateTime>? createdAt,
@@ -870,6 +914,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       if (timesPerWeek != null) 'times_per_week': timesPerWeek,
       if (reminderTime != null) 'reminder_time': reminderTime,
       if (whyNote != null) 'why_note': whyNote,
+      if (cueText != null) 'cue_text': cueText,
       if (sortOrder != null) 'sort_order': sortOrder,
       if (archived != null) 'archived': archived,
       if (createdAt != null) 'created_at': createdAt,
@@ -893,6 +938,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Value<int?>? timesPerWeek,
     Value<String?>? reminderTime,
     Value<String?>? whyNote,
+    Value<String?>? cueText,
     Value<int>? sortOrder,
     Value<bool>? archived,
     Value<DateTime>? createdAt,
@@ -914,6 +960,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       timesPerWeek: timesPerWeek ?? this.timesPerWeek,
       reminderTime: reminderTime ?? this.reminderTime,
       whyNote: whyNote ?? this.whyNote,
+      cueText: cueText ?? this.cueText,
       sortOrder: sortOrder ?? this.sortOrder,
       archived: archived ?? this.archived,
       createdAt: createdAt ?? this.createdAt,
@@ -971,6 +1018,9 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     if (whyNote.present) {
       map['why_note'] = Variable<String>(whyNote.value);
     }
+    if (cueText.present) {
+      map['cue_text'] = Variable<String>(cueText.value);
+    }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
@@ -1008,6 +1058,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
           ..write('timesPerWeek: $timesPerWeek, ')
           ..write('reminderTime: $reminderTime, ')
           ..write('whyNote: $whyNote, ')
+          ..write('cueText: $cueText, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
@@ -6662,6 +6713,7 @@ typedef $$HabitsTableCreateCompanionBuilder =
       Value<int?> timesPerWeek,
       Value<String?> reminderTime,
       Value<String?> whyNote,
+      Value<String?> cueText,
       Value<int> sortOrder,
       Value<bool> archived,
       required DateTime createdAt,
@@ -6684,6 +6736,7 @@ typedef $$HabitsTableUpdateCompanionBuilder =
       Value<int?> timesPerWeek,
       Value<String?> reminderTime,
       Value<String?> whyNote,
+      Value<String?> cueText,
       Value<int> sortOrder,
       Value<bool> archived,
       Value<DateTime> createdAt,
@@ -6863,6 +6916,11 @@ class $$HabitsTableFilterComposer
 
   ColumnFilters<String> get whyNote => $composableBuilder(
     column: $table.whyNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cueText => $composableBuilder(
+    column: $table.cueText,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7091,6 +7149,11 @@ class $$HabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get cueText => $composableBuilder(
+    column: $table.cueText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
@@ -7178,6 +7241,9 @@ class $$HabitsTableAnnotationComposer
 
   GeneratedColumn<String> get whyNote =>
       $composableBuilder(column: $table.whyNote, builder: (column) => column);
+
+  GeneratedColumn<String> get cueText =>
+      $composableBuilder(column: $table.cueText, builder: (column) => column);
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
@@ -7367,6 +7433,7 @@ class $$HabitsTableTableManager
                 Value<int?> timesPerWeek = const Value.absent(),
                 Value<String?> reminderTime = const Value.absent(),
                 Value<String?> whyNote = const Value.absent(),
+                Value<String?> cueText = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -7387,6 +7454,7 @@ class $$HabitsTableTableManager
                 timesPerWeek: timesPerWeek,
                 reminderTime: reminderTime,
                 whyNote: whyNote,
+                cueText: cueText,
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,
@@ -7409,6 +7477,7 @@ class $$HabitsTableTableManager
                 Value<int?> timesPerWeek = const Value.absent(),
                 Value<String?> reminderTime = const Value.absent(),
                 Value<String?> whyNote = const Value.absent(),
+                Value<String?> cueText = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 required DateTime createdAt,
@@ -7429,6 +7498,7 @@ class $$HabitsTableTableManager
                 timesPerWeek: timesPerWeek,
                 reminderTime: reminderTime,
                 whyNote: whyNote,
+                cueText: cueText,
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,

@@ -322,3 +322,21 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 18 tests and all unchanged existing engine tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 19 — Cue ("when and where") and "why" prompts
+**Goal:** Help students anchor habits to a concrete cue and gently recall their "why" before skipping.
+
+**Tasks:**
+- [x] Add `habits.cue_text` (Drift `schemaVersion = 8`, v7→v8 migration).
+- [x] Add cue field to habit form and show cue subtitle on habit card and Habit Detail.
+- [x] Add once-per-day skip "why" sheet (`"I'll do it"` / `"Skip anyway"`); leave freeze flow and notification text unchanged.
+- [x] Bump backup export/import to `schemaVersion = 8` (imports v1–v8).
+- [x] Note global bounce-back banner in `docs/IDEAS.md`.
+- [x] Localize Phase 19 strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add widget, migration v7→v8, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 19 tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

@@ -188,3 +188,7 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - `StreakEngine` accepts optional `pausedDates` (default empty). Paused days without a `done` log preserve streaks, do not trigger `bounceBack`, are excluded from completion-rate denominators, and show `DayOutcome.paused` (`"Paused"`).
 - Today shows a countdown banner (`"N days to <name>"`) and a collapsed `"Paused for exams"` section. Logging a paused habit still counts as a normal `done` log.
 - Generic exam presets only: `"Revise syllabus"`, `"Solve previous-year papers"`, `"Mock test"`.
+
+## 14. Cue ("when and where") & Why Prompts (Phase 19)
+- Optional `cue_text` (max 80 chars, e.g. `"After dinner, at my desk"`) shown as a subtitle on habit cards and Habit Detail.
+- Skip flow: when skipping a habit that has a `why_note`, show a sheet with their why and `"I'll do it"` / `"Skip anyway"` at most once per habit per day. Freeze flow and notification text unchanged.

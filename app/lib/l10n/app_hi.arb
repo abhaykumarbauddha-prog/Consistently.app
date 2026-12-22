@@ -52,7 +52,7 @@
   "archivedEmpty": "कोई संग्रहीत आदत नहीं है।",
   "settingsDataBackup": "डेटा और बैकअप",
   "settingsExportJson": "JSON बैकअप निर्यात करें",
-  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7)",
+  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v8)",
   "settingsExportCsv": "CSV निर्यात करें",
   "settingsExportCsvSub": "आदतों के नाम सहित लॉग्स",
   "settingsImportJson": "JSON बैकअप आयात करें",
@@ -171,5 +171,10 @@
   "examModeCountdown": "{name} में {days} दिन शेष",
   "examModeTodayBanner": "आज {name} है",
   "examModePausedSection": "परीक्षा के लिए विराम ({count})",
-  "examModePausedBadge": "विराम"
+  "examModePausedBadge": "विराम",
+  "habitCueLabel": "कब और कहाँ (संकेत, वैकल्पिक)",
+  "habitCueHint": "रात के खाने के बाद, मेरी मेज़ पर",
+  "skipWhyTitle": "छोड़ने से पहले",
+  "skipWhyDoIt": "मैं इसे करूँगा",
+  "skipWhySkipAnyway": "फिर भी छोड़ें"
 }

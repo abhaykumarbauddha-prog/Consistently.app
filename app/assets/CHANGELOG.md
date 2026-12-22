@@ -5,6 +5,9 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 19 — Cue & why prompts:** Optional `habits.cue_text` (max 80 chars, e.g. `"After dinner, at my desk"`) displayed on habit cards and Habit Detail, plus a once-per-day skip sheet showing `why_note` (`"I'll do it"` / `"Skip anyway"`). Freeze flow and notification text unchanged.
+- Drift `schemaVersion` bumped from `7` to `8` (`habits.cue_text` + v7→v8 migration).
+- JSON backup export/import bumped to `schemaVersion: 8` (continues importing v1–v7).
 - **Phase 18 — Exam Mode:** Optional `pausedDates` in `StreakEngine` (`DayOutcome.paused`, all existing engine tests unchanged), `exam_modes` & `habit_pauses` tables, Today countdown banner, collapsed `"Paused for exams"` section, end-early support, and 3 generic exam presets (`Revise syllabus`, `Solve previous-year papers`, `Mock test`).
 - Drift `schemaVersion` bumped from `6` to `7` (`exam_modes`, `habit_pauses` + v6→v7 migration).
 - JSON backup export/import bumped to `schemaVersion: 7` (continues importing v1–v6) and `deleteAllData()` clears both tables.
