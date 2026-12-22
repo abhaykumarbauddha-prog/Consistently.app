@@ -76,3 +76,18 @@ test/
     - Risks
     - Next recommended phase
 11. After finishing every phase, **cross-check all completed phases** (`dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`, and code scan), fix any errors found, report the real results, and **wait for user approval before starting the next phase**.
+
+---
+
+## Feature-phase rules (apply to every phase from 13 onward)
+
+1. Read the existing code first. Reuse existing repositories, providers, theme and patterns. Never duplicate streak or stats logic: call the Phase 2 engine.
+2. Database changes: bump Drift `schemaVersion`, write a migration, never edit old migrations, and add a migration test that upgrades a seeded previous-version database without data loss.
+3. Every new table has: `id` (client-generated UUID string), `created_at`, `updated_at`, nullable `deleted_at`. This keeps sync possible later. Add no network code.
+4. Export/import: bump the export `schemaVersion`, include new tables, keep importing older versions, and extend the round-trip test. Delete-all-data must wipe the new tables (add a test).
+5. Localization: every user-facing string goes in the ARB files for English and Hindi. Add new Hindi strings to `docs/L10N_REVIEW.md` as machine-drafted.
+6. Accessibility: semantics labels, correct behavior at 200% text scale, never rely on color alone, and respect the platform's reduce-motion setting for animations.
+7. No new packages unless truly needed. Add them with `flutter pub add`, read their documentation first, and justify each one. Prefer built-in Flutter.
+8. Update `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `CHANGELOG.md`. Put out-of-scope ideas in `docs/IDEAS.md`.
+9. If a requirement is ambiguous or conflicts with existing behavior, STOP and ask.
+10. Finish with a DONE REPORT: files changed, real command output (format, analyze, test), each acceptance criterion marked PASS, FAIL or UNVERIFIED, and what remains.
