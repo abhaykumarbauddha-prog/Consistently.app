@@ -18,14 +18,22 @@ part 'app_database.g.dart';
 ///   so Phase 10 sync remains backwards-compatible.
 /// - Add a migration test in `test/core/database/` for each new schema version.
 @DriftDatabase(
-  tables: <Type>[Habits, HabitLogs, Settings, FocusSessions, Goals, GoalHabits],
+  tables: <Type>[
+    Habits,
+    HabitLogs,
+    Settings,
+    FocusSessions,
+    Goals,
+    GoalHabits,
+    HardDays,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -34,6 +42,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_goal_habits_active_unique '
         'ON goal_habits (goal_id, habit_id) WHERE deleted_at IS NULL',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_hard_days_active_date '
+        'ON hard_days (date) WHERE deleted_at IS NULL',
       );
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -46,6 +58,15 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_goal_habits_active_unique '
           'ON goal_habits (goal_id, habit_id) WHERE deleted_at IS NULL',
+        );
+      }
+      if (from < 4) {
+        await m.addColumn(habits, habits.tinyTarget);
+        await m.addColumn(habitLogs, habitLogs.tiny);
+        await m.createTable(hardDays);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_hard_days_active_date '
+          'ON hard_days (date) WHERE deleted_at IS NULL',
         );
       }
     },

@@ -122,3 +122,16 @@
 | `goalsDeleteBody` | This removes the goal and its habit links. Your habits and logs stay intact. | यह लक्ष्य और इसके आदत लिंक हटा देगा। आपकी आदतें और लॉग सुरक्षित रहेंगे। | `UNVERIFIED` |
 | `goalsShowArchived` | Show archived | संग्रहीत दिखाएँ | `UNVERIFIED` |
 | `goalsNextDeadline` | Next goal | अगला लक्ष्य | `UNVERIFIED` |
+| `hardDayTitle` | Hard day | कठिन दिन | `UNVERIFIED` |
+| `hardDayToggleLabel` | Hard day mode | कठिन दिन मोड | `UNVERIFIED` |
+| `hardDayUsage` | `{used}/{max} hard days used this month` | `इस महीने {used}/{max} कठिन दिन उपयोग किए गए` | `UNVERIFIED` |
+| `hardDayLimitReached` | `Monthly hard day limit reached ({used}/{max} used this month).` | `मासिक कठिन दिन सीमा पूरी हो गई ({used}/{max} उपयोग किए गए)।` | `UNVERIFIED` |
+| `hardDayActiveBanner` | Hard day active — reduced targets shown for today. | कठिन दिन सक्रिय — आज के लिए कम लक्ष्य दिखाए गए हैं। | `UNVERIFIED` |
+| `hardDayReducedTarget` | `Hard day target: {target}` | `कठिन दिन लक्ष्य: {target}` | `UNVERIFIED` |
+| `hardDayDoneLabel` | Done (hard day) | पूर्ण (कठिन दिन) | `UNVERIFIED` |
+| `hardDayCompletionsStat` | Hard-day completions | कठिन दिन पूर्णताएँ | `UNVERIFIED` |
+| `hardDayIntroTitle` | What is Hard Day mode? | कठिन दिन मोड क्या है? | `UNVERIFIED` |
+| `hardDayIntroBody` | Some days are rough... | कुछ दिन मुश्किल होते हैं... | `UNVERIFIED` |
+| `hardDayIntroGotIt` | Got it | समझ गया | `UNVERIFIED` |
+| `habitTinyTargetLabel` | Tiny target (Hard day, optional) | छोटा लक्ष्य (कठिन दिन, वैकल्पिक) | `UNVERIFIED` |
+| `habitTinyTargetHint` | Leave blank to use 1/3 of target (min 1) | लक्ष्य का 1/3 (न्यूनतम 1) उपयोग करने के लिए खाली छोड़ें | `UNVERIFIED` |

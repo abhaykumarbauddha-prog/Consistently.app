@@ -13,6 +13,7 @@ class NewHabitInput {
     this.category = 'general',
     required this.type,
     this.targetValue,
+    this.tinyTarget,
     required this.scheduleType,
     this.scheduleDays = const <int>[],
     this.timesPerWeek,
@@ -27,6 +28,7 @@ class NewHabitInput {
   final String category;
   final HabitType type;
   final int? targetValue;
+  final int? tinyTarget;
   final ScheduleType scheduleType;
   final List<int> scheduleDays;
   final int? timesPerWeek;
@@ -71,6 +73,7 @@ class DriftHabitRepository implements HabitRepository {
       category: Value<String>(input.category),
       type: input.type,
       targetValue: Value<int?>(input.targetValue),
+      tinyTarget: Value<int?>(input.tinyTarget),
       scheduleType: input.scheduleType,
       scheduleDays: Value<List<int>>(input.scheduleDays),
       timesPerWeek: Value<int?>(input.timesPerWeek),
@@ -99,6 +102,7 @@ class DriftHabitRepository implements HabitRepository {
         category: Value<String>(habit.category),
         type: Value<HabitType>(habit.type),
         targetValue: Value<int?>(habit.targetValue),
+        tinyTarget: Value<int?>(habit.tinyTarget),
         scheduleType: Value<ScheduleType>(habit.scheduleType),
         scheduleDays: Value<List<int>>(habit.scheduleDays),
         timesPerWeek: Value<int?>(habit.timesPerWeek),

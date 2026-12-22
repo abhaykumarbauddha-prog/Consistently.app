@@ -253,3 +253,20 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 14 unit, widget, migration, and backup tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 15 — Hard Day mode (anti-guilt)
+**Goal:** Opt-in reduced targets for rough days (max 4/month) while keeping streaks and history completely honest.
+
+**Tasks:**
+- [x] Add `habits.tiny_target`, `habit_logs.tiny`, and `hard_days` table (Drift `schemaVersion = 4`, v3→v4 migration).
+- [x] Implement pure-Dart `HardDayPolicy` (effective target, monthly cap, tiny flagging) without altering `StreakEngine`.
+- [x] Add Hard Day toggle + first-time intro sheet on Today header, optional tiny target field on habit form, `"Done (hard day)"` labels in heatmap/calendar, and `"Hard-day completions"` stat.
+- [x] Bump backup export/import to `schemaVersion = 4` (imports v1–v4) and wipe `hard_days` in `deleteAllData()`.
+- [x] Localize Hard Day strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add policy, unchanged-engine proof, repository, heatmap label, migration v3→v4, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 15 tests pass; `StreakEngine` unchanged.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

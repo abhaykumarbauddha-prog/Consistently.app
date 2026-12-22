@@ -5,6 +5,10 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 15 — Hard Day mode (anti-guilt):** Toggle on Today header (max 4/month, first-time explanation sheet) lowers count/timed targets to custom `tiny_target` or `max(1, ceil(target / 3))`. Logs meeting the reduced target set `status = done, tiny = true` while `StreakEngine` remains unchanged. Heatmap tooltips, calendar day sheet, and screen-reader labels honestly show `"Done (hard day)"`; Stats tracks `"Hard-day completions"`.
+- Drift `schemaVersion` bumped from `3` to `4` (`habits.tiny_target`, `habit_logs.tiny`, `hard_days` + v3→v4 migration).
+- JSON backup export/import bumped to `schemaVersion: 4` (continues importing v1–v3 backups) and `deleteAllData()` clears `hard_days`.
+- English/Hindi Hard Day localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
 - **Phase 14 — Goals with deadline countdown:** Goals screen, Add/Edit modal (rejects past dates on creation), Goal detail screen, and compact Today nearest-deadline card. Pure-Dart `GoalProgressCalculator` computes factual `daysLeft`, `elapsedFraction`, and mean 30-day consistency from the Phase 2 streak engine (archived/deleted habits excluded from consistency, link history kept).
 - Drift `schemaVersion` bumped from `2` to `3` (`goals`, `goal_habits` + partial unique index on non-deleted links + v2→v3 migration).
 - JSON backup export/import bumped to `schemaVersion: 3` (continues importing v1 and v2 backups) and `deleteAllData()` clears `goal_habits` and `goals`.

@@ -805,6 +805,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next goal'**
   String get goalsNextDeadline;
+
+  /// No description provided for @hardDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard day'**
+  String get hardDayTitle;
+
+  /// No description provided for @hardDayToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard day mode'**
+  String get hardDayToggleLabel;
+
+  /// No description provided for @hardDayUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used}/{max} hard days used this month'**
+  String hardDayUsage(int used, int max);
+
+  /// No description provided for @hardDayLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly hard day limit reached ({used}/{max} used this month).'**
+  String hardDayLimitReached(int used, int max);
+
+  /// No description provided for @hardDayActiveBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard day active — reduced targets shown for today.'**
+  String get hardDayActiveBanner;
+
+  /// No description provided for @hardDayReducedTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard day target: {target}'**
+  String hardDayReducedTarget(int target);
+
+  /// No description provided for @hardDayDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done (hard day)'**
+  String get hardDayDoneLabel;
+
+  /// No description provided for @hardDayCompletionsStat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard-day completions'**
+  String get hardDayCompletionsStat;
+
+  /// No description provided for @hardDayIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is Hard Day mode?'**
+  String get hardDayIntroTitle;
+
+  /// No description provided for @hardDayIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some days are rough. Turning on Hard Day lowers count and timed targets for today (your custom tiny target, or 1/3 rounded up, minimum 1). Your streak stays honest and these completions are clearly labeled as hard-day completions. Max 4 per month.'**
+  String get hardDayIntroBody;
+
+  /// No description provided for @hardDayIntroGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get hardDayIntroGotIt;
+
+  /// No description provided for @habitTinyTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiny target (Hard day, optional)'**
+  String get habitTinyTargetLabel;
+
+  /// No description provided for @habitTinyTargetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank to use 1/3 of target (min 1)'**
+  String get habitTinyTargetHint;
 }
 
 class _AppLocalizationsDelegate

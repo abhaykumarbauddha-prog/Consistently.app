@@ -378,4 +378,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalsNextDeadline => 'Next goal';
+
+  @override
+  String get hardDayTitle => 'Hard day';
+
+  @override
+  String get hardDayToggleLabel => 'Hard day mode';
+
+  @override
+  String hardDayUsage(int used, int max) {
+    return '$used/$max hard days used this month';
+  }
+
+  @override
+  String hardDayLimitReached(int used, int max) {
+    return 'Monthly hard day limit reached ($used/$max used this month).';
+  }
+
+  @override
+  String get hardDayActiveBanner =>
+      'Hard day active — reduced targets shown for today.';
+
+  @override
+  String hardDayReducedTarget(int target) {
+    return 'Hard day target: $target';
+  }
+
+  @override
+  String get hardDayDoneLabel => 'Done (hard day)';
+
+  @override
+  String get hardDayCompletionsStat => 'Hard-day completions';
+
+  @override
+  String get hardDayIntroTitle => 'What is Hard Day mode?';
+
+  @override
+  String get hardDayIntroBody =>
+      'Some days are rough. Turning on Hard Day lowers count and timed targets for today (your custom tiny target, or 1/3 rounded up, minimum 1). Your streak stays honest and these completions are clearly labeled as hard-day completions. Max 4 per month.';
+
+  @override
+  String get hardDayIntroGotIt => 'Got it';
+
+  @override
+  String get habitTinyTargetLabel => 'Tiny target (Hard day, optional)';
+
+  @override
+  String get habitTinyTargetHint => 'Leave blank to use 1/3 of target (min 1)';
 }

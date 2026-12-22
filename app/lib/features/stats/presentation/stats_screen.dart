@@ -47,13 +47,19 @@ class StatsScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           HeatmapGrid(
                             days: state.heatmap90,
+                            tinyDates: state.tinyDates,
                             onDayTap: (HeatmapDay day) {
+                              final label =
+                                  day.outcome == DayOutcome.done &&
+                                      state.tinyDates.contains(day.date)
+                                  ? l10n.hardDayDoneLabel
+                                  : day.outcome.name;
                               ScaffoldMessenger.of(context)
                                 ..hideCurrentSnackBar()
                                 ..showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      '${day.date}: ${day.outcome.name}${day.outcome == DayOutcome.done ? ' (level ${day.level}/4)' : ''}',
+                                      '${day.date}: $label${day.outcome == DayOutcome.done ? ' (level ${day.level}/4)' : ''}',
                                     ),
                                   ),
                                 );
@@ -72,6 +78,10 @@ class StatsScreen extends ConsumerWidget {
                       _MetricItem('Current streak', '${state.currentStreak}d'),
                       _MetricItem('Best streak', '${state.bestStreak}d'),
                       _MetricItem('Total done', '${state.totalCompletions}'),
+                      _MetricItem(
+                        l10n.hardDayCompletionsStat,
+                        '${state.hardDayCompletions}',
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),

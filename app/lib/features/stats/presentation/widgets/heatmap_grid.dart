@@ -8,9 +8,15 @@ import '../../domain/streak_models.dart';
 /// Uses the theme's color-blind-safe 5-level [HeatmapColors] extension and
 /// keeps `missed` days visually distinct from `unscheduled` days.
 class HeatmapGrid extends StatelessWidget {
-  const HeatmapGrid({required this.days, this.onDayTap, super.key});
+  const HeatmapGrid({
+    required this.days,
+    this.tinyDates = const <String>{},
+    this.onDayTap,
+    super.key,
+  });
 
   final List<HeatmapDay> days;
+  final Set<String> tinyDates;
   final void Function(HeatmapDay day)? onDayTap;
 
   @override
@@ -154,7 +160,10 @@ class HeatmapGrid extends StatelessWidget {
   String _labelForDay(HeatmapDay day) {
     switch (day.outcome) {
       case DayOutcome.done:
-        return 'Done (level ${day.level}/4)';
+        final prefix = tinyDates.contains(day.date)
+            ? 'Done (hard day)'
+            : 'Done';
+        return '$prefix (level ${day.level}/4)';
       case DayOutcome.missed:
         return 'Missed';
       case DayOutcome.skipped:

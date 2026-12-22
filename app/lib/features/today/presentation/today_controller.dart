@@ -4,9 +4,11 @@ import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../habits/data/habit_repository.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../settings/data/settings_repository.dart';
 import '../../stats/domain/local_date.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../../stats/domain/streak_models.dart';
+import '../domain/hard_day_policy.dart';
 import '../domain/today_models.dart';
 
 /// Current local calendar day (`YYYY-MM-DD`). Overridable in tests.
@@ -27,12 +29,34 @@ final StreamProvider<List<HabitLog>> todayLogsStreamProvider =
       return ref.watch(logRepositoryProvider).watchLogsForDate(today);
     });
 
+/// Reactive stream of whether today is marked as a Hard Day.
+final StreamProvider<bool> isHardDayTodayProvider = StreamProvider<bool>((
+  Ref ref,
+) {
+  final today = ref.watch(todayDateProvider);
+  return ref.watch(hardDayRepositoryProvider).watchIsHardDay(today);
+});
+
+/// Reactive count of Hard Days used in the current calendar month.
+final StreamProvider<int> hardDaysMonthCountProvider = StreamProvider<int>((
+  Ref ref,
+) {
+  final monthKey = LocalDate.monthKey(ref.watch(todayDateProvider));
+  return ref.watch(hardDayRepositoryProvider).watchCountForMonth(monthKey);
+});
+
 /// Combines repositories + Phase 2 [StreakEngine] into [TodayViewState].
 final FutureProvider<TodayViewState>
 todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
   final today = ref.watch(todayDateProvider);
   final habits = await ref.watch(todayHabitsStreamProvider.future);
   final todayLogs = await ref.watch(todayLogsStreamProvider.future);
+  final isHardDay = await ref.watch(isHardDayTodayProvider.future);
+  final hardDaysUsed = await ref.watch(hardDaysMonthCountProvider.future);
+  final canEnableHardDay = HardDayPolicy.canEnableHardDay(
+    usedThisMonth: hardDaysUsed,
+    alreadyActiveToday: isHardDay,
+  );
   final logRepo = ref.watch(logRepositoryProvider);
 
   if (habits.isEmpty) {
@@ -44,6 +68,9 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
       bestActiveStreak: 0,
       showBounceBack: false,
       hasAnyHabits: false,
+      isHardDay: isHardDay,
+      hardDaysUsedThisMonth: hardDaysUsed,
+      canEnableHardDay: canEnableHardDay,
     );
   }
 
@@ -117,6 +144,13 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
         stats: stats,
         freezesUsedThisMonth: freezesUsed,
         canFreeze: canFreeze,
+        effectiveTarget: HardDayPolicy.effectiveTarget(
+          type: habit.type,
+          targetValue: habit.targetValue,
+          tinyTarget: habit.tinyTarget,
+          isHardDay: isHardDay,
+        ),
+        isHardDay: isHardDay,
       ),
     );
   }
@@ -133,6 +167,9 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
     bestActiveStreak: bestActiveStreak,
     showBounceBack: showBounceBack,
     hasAnyHabits: true,
+    isHardDay: isHardDay,
+    hardDaysUsedThisMonth: hardDaysUsed,
+    canEnableHardDay: canEnableHardDay,
   );
 });
 
@@ -167,13 +204,48 @@ class TodayActions {
       return;
     }
 
+    final isHardDay = await _ref
+        .read(hardDayRepositoryProvider)
+        .isHardDay(_today);
+    final evaluated = HardDayPolicy.evaluateNumericLog(
+      type: item.habit.type,
+      value: value,
+      targetValue: item.habit.targetValue,
+      tinyTarget: item.habit.tinyTarget,
+      isHardDay: isHardDay,
+    );
+
     await logRepo.setLog(
       habitId: item.habit.id,
       date: _today,
-      status: HabitLogStatus.done,
+      status: evaluated.status,
+      tiny: evaluated.tiny,
       value: value,
       note: item.note,
     );
+  }
+
+  /// Toggles Hard Day for today. Returns `false` if blocked by the monthly cap.
+  Future<bool> toggleHardDay(bool enable) async {
+    final repo = _ref.read(hardDayRepositoryProvider);
+    if (!enable) {
+      await repo.disable(_today);
+      return true;
+    }
+    return repo.enable(_today);
+  }
+
+  Future<bool> hasSeenHardDayIntro() async {
+    final val = await _ref
+        .read(settingsRepositoryProvider)
+        .getValue(SettingKeys.hardDayIntroSeen);
+    return val == 'true';
+  }
+
+  Future<void> markHardDayIntroSeen() {
+    return _ref
+        .read(settingsRepositoryProvider)
+        .setValue(SettingKeys.hardDayIntroSeen, 'true');
   }
 
   Future<void> skip(TodayHabitItem item) async {

@@ -35,10 +35,20 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.dark,
-          home: const Scaffold(body: HeatmapGrid(days: days)),
+          home: const Scaffold(
+            body: HeatmapGrid(days: days, tinyDates: <String>{'2026-12-18'}),
+          ),
         ),
       );
       await tester.pumpAndSettle();
+
+      final tooltip = tester.widget<Tooltip>(
+        find.ancestor(
+          of: find.byKey(const ValueKey<String>('heatmap-2026-12-18')),
+          matching: find.byType(Tooltip),
+        ),
+      );
+      expect(tooltip.message, contains('Done (hard day)'));
 
       final doneBox = tester.widget<Container>(
         find.byKey(const ValueKey<String>('heatmap-2026-12-18')),

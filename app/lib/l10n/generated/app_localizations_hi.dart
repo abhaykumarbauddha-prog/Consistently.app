@@ -378,4 +378,52 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get goalsNextDeadline => 'अगला लक्ष्य';
+
+  @override
+  String get hardDayTitle => 'कठिन दिन';
+
+  @override
+  String get hardDayToggleLabel => 'कठिन दिन मोड';
+
+  @override
+  String hardDayUsage(int used, int max) {
+    return 'इस महीने $used/$max कठिन दिन उपयोग किए गए';
+  }
+
+  @override
+  String hardDayLimitReached(int used, int max) {
+    return 'मासिक कठिन दिन सीमा पूरी हो गई ($used/$max उपयोग किए गए)।';
+  }
+
+  @override
+  String get hardDayActiveBanner =>
+      'कठिन दिन सक्रिय — आज के लिए कम लक्ष्य दिखाए गए हैं।';
+
+  @override
+  String hardDayReducedTarget(int target) {
+    return 'कठिन दिन लक्ष्य: $target';
+  }
+
+  @override
+  String get hardDayDoneLabel => 'पूर्ण (कठिन दिन)';
+
+  @override
+  String get hardDayCompletionsStat => 'कठिन दिन पूर्णताएँ';
+
+  @override
+  String get hardDayIntroTitle => 'कठिन दिन मोड क्या है?';
+
+  @override
+  String get hardDayIntroBody =>
+      'कुछ दिन मुश्किल होते हैं। कठिन दिन चालू करने से आज के लिए संख्या और समय वाले लक्ष्य कम हो जाते हैं (आपका कस्टम छोटा लक्ष्य, या 1/3 ऊपर की ओर पूर्णांकित, न्यूनतम 1)। आपकी स्ट्रीक ईमानदार रहती है और ये पूर्णताएँ स्पष्ट रूप से कठिन-दिन के रूप में चिह्नित होती हैं। प्रति माह अधिकतम 4।';
+
+  @override
+  String get hardDayIntroGotIt => 'समझ गया';
+
+  @override
+  String get habitTinyTargetLabel => 'छोटा लक्ष्य (कठिन दिन, वैकल्पिक)';
+
+  @override
+  String get habitTinyTargetHint =>
+      'लक्ष्य का 1/3 (न्यूनतम 1) उपयोग करने के लिए खाली छोड़ें';
 }

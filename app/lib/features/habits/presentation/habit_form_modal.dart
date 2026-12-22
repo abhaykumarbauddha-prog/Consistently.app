@@ -107,6 +107,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
 
   late final TextEditingController _nameController;
   late final TextEditingController _targetController;
+  late final TextEditingController _tinyTargetController;
   late final TextEditingController _whyController;
 
   late String _icon;
@@ -133,6 +134,9 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
     _targetController = TextEditingController(
       text: (e?.targetValue ?? p?.targetValue)?.toString() ?? '',
     );
+    _tinyTargetController = TextEditingController(
+      text: e?.tinyTarget?.toString() ?? '',
+    );
     _whyController = TextEditingController(
       text: e?.whyNote ?? p?.whyNote ?? '',
     );
@@ -152,6 +156,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
   void dispose() {
     _nameController.dispose();
     _targetController.dispose();
+    _tinyTargetController.dispose();
     _whyController.dispose();
     super.dispose();
   }
@@ -211,6 +216,10 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
       final target = _type == HabitType.yesNo
           ? null
           : int.parse(_targetController.text.trim());
+      final tinyRaw = _tinyTargetController.text.trim();
+      final tinyTarget = _type == HabitType.yesNo || tinyRaw.isEmpty
+          ? null
+          : int.tryParse(tinyRaw);
       final days = _scheduleType == ScheduleType.weekdays
           ? (_scheduleDays.toList()..sort())
           : const <int>[];
@@ -231,6 +240,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             category: _category,
             type: _type,
             targetValue: Value<int?>(target),
+            tinyTarget: Value<int?>(tinyTarget),
             scheduleType: _scheduleType,
             scheduleDays: days,
             timesPerWeek: Value<int?>(timesPerWeek),
@@ -247,6 +257,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             category: _category,
             type: _type,
             targetValue: target,
+            tinyTarget: tinyTarget,
             scheduleType: _scheduleType,
             scheduleDays: days,
             timesPerWeek: timesPerWeek,
@@ -490,6 +501,18 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                           type: _type,
                           raw: val,
                         ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _tinyTargetController,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                    decoration: const InputDecoration(
+                      labelText: 'Tiny target (Hard day, optional)',
+                      hintText: 'Leave blank for 1/3 of target (min 1)',
+                    ),
                   ),
                 ],
 

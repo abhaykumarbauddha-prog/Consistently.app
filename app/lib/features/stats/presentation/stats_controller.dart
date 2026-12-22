@@ -61,6 +61,8 @@ class StatsViewState {
     required this.monthlyDone,
     required this.bestWeekday,
     required this.worstWeekday,
+    this.tinyDates = const <String>{},
+    this.hardDayCompletions = 0,
   });
 
   final String today;
@@ -77,6 +79,8 @@ class StatsViewState {
   final int monthlyDone;
   final int? bestWeekday;
   final int? worstWeekday;
+  final Set<String> tinyDates;
+  final int hardDayCompletions;
 }
 
 /// Day-level row displayed inside the Calendar day detail sheet.
@@ -156,12 +160,20 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
   );
 
   final logsByHabit = <String, List<HabitLogEntry>>{};
+  final tinyDatesAll = <String>{};
+  final tinyCountByHabit = <String, int>{};
+  final tinyDatesByHabit = <String, Set<String>>{};
   for (final log in historyLogs) {
     logsByHabit
         .putIfAbsent(log.habitId, () => <HabitLogEntry>[])
         .add(
           HabitLogEntry(date: log.date, status: log.status, value: log.value),
         );
+    if (log.status == HabitLogStatus.done && log.tiny) {
+      tinyDatesAll.add(log.date);
+      tinyDatesByHabit.putIfAbsent(log.habitId, () => <String>{}).add(log.date);
+      tinyCountByHabit[log.habitId] = (tinyCountByHabit[log.habitId] ?? 0) + 1;
+    }
   }
 
   final weekStart = LocalDate.addDays(today, -6);
@@ -207,6 +219,8 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
       monthlyDone: monthlyDone,
       bestWeekday: stats.bestWeekday,
       worstWeekday: stats.worstWeekday,
+      tinyDates: tinyDatesByHabit[selectedHabit.id] ?? const <String>{},
+      hardDayCompletions: tinyCountByHabit[selectedHabit.id] ?? 0,
     );
   }
 
@@ -280,6 +294,11 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
     monthlyDone: monthlyDone,
     bestWeekday: _topVotedDay(bestWeekdayVotes),
     worstWeekday: _topVotedDay(worstWeekdayVotes),
+    tinyDates: tinyDatesAll,
+    hardDayCompletions: tinyCountByHabit.values.fold<int>(
+      0,
+      (int a, int b) => a + b,
+    ),
   );
 });
 

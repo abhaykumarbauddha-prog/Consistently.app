@@ -80,6 +80,17 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _tinyTargetMeta = const VerificationMeta(
+    'tinyTarget',
+  );
+  @override
+  late final GeneratedColumn<int> tinyTarget = GeneratedColumn<int>(
+    'tiny_target',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   late final GeneratedColumnWithTypeConverter<ScheduleType, String>
   scheduleType = GeneratedColumn<String>(
@@ -201,6 +212,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     category,
     type,
     targetValue,
+    tinyTarget,
     scheduleType,
     scheduleDays,
     timesPerWeek,
@@ -266,6 +278,12 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
           data['target_value']!,
           _targetValueMeta,
         ),
+      );
+    }
+    if (data.containsKey('tiny_target')) {
+      context.handle(
+        _tinyTargetMeta,
+        tinyTarget.isAcceptableOrUnknown(data['tiny_target']!, _tinyTargetMeta),
       );
     }
     if (data.containsKey('times_per_week')) {
@@ -365,6 +383,10 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
         DriftSqlType.int,
         data['${effectivePrefix}target_value'],
       ),
+      tinyTarget: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tiny_target'],
+      ),
       scheduleType: $HabitsTable.$converterscheduleType.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
@@ -433,6 +455,9 @@ class Habit extends DataClass implements Insertable<Habit> {
   final String category;
   final HabitType type;
   final int? targetValue;
+
+  /// Optional custom reduced target used on Hard Days (count & timed only).
+  final int? tinyTarget;
   final ScheduleType scheduleType;
   final List<int> scheduleDays;
   final int? timesPerWeek;
@@ -453,6 +478,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     required this.category,
     required this.type,
     this.targetValue,
+    this.tinyTarget,
     required this.scheduleType,
     required this.scheduleDays,
     this.timesPerWeek,
@@ -477,6 +503,9 @@ class Habit extends DataClass implements Insertable<Habit> {
     }
     if (!nullToAbsent || targetValue != null) {
       map['target_value'] = Variable<int>(targetValue);
+    }
+    if (!nullToAbsent || tinyTarget != null) {
+      map['tiny_target'] = Variable<int>(tinyTarget);
     }
     {
       map['schedule_type'] = Variable<String>(
@@ -518,6 +547,9 @@ class Habit extends DataClass implements Insertable<Habit> {
       targetValue: targetValue == null && nullToAbsent
           ? const Value.absent()
           : Value(targetValue),
+      tinyTarget: tinyTarget == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tinyTarget),
       scheduleType: Value(scheduleType),
       scheduleDays: Value(scheduleDays),
       timesPerWeek: timesPerWeek == null && nullToAbsent
@@ -552,6 +584,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       category: serializer.fromJson<String>(json['category']),
       type: serializer.fromJson<HabitType>(json['type']),
       targetValue: serializer.fromJson<int?>(json['targetValue']),
+      tinyTarget: serializer.fromJson<int?>(json['tinyTarget']),
       scheduleType: serializer.fromJson<ScheduleType>(json['scheduleType']),
       scheduleDays: serializer.fromJson<List<int>>(json['scheduleDays']),
       timesPerWeek: serializer.fromJson<int?>(json['timesPerWeek']),
@@ -575,6 +608,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       'category': serializer.toJson<String>(category),
       'type': serializer.toJson<HabitType>(type),
       'targetValue': serializer.toJson<int?>(targetValue),
+      'tinyTarget': serializer.toJson<int?>(tinyTarget),
       'scheduleType': serializer.toJson<ScheduleType>(scheduleType),
       'scheduleDays': serializer.toJson<List<int>>(scheduleDays),
       'timesPerWeek': serializer.toJson<int?>(timesPerWeek),
@@ -596,6 +630,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     String? category,
     HabitType? type,
     Value<int?> targetValue = const Value.absent(),
+    Value<int?> tinyTarget = const Value.absent(),
     ScheduleType? scheduleType,
     List<int>? scheduleDays,
     Value<int?> timesPerWeek = const Value.absent(),
@@ -614,6 +649,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     category: category ?? this.category,
     type: type ?? this.type,
     targetValue: targetValue.present ? targetValue.value : this.targetValue,
+    tinyTarget: tinyTarget.present ? tinyTarget.value : this.tinyTarget,
     scheduleType: scheduleType ?? this.scheduleType,
     scheduleDays: scheduleDays ?? this.scheduleDays,
     timesPerWeek: timesPerWeek.present ? timesPerWeek.value : this.timesPerWeek,
@@ -636,6 +672,9 @@ class Habit extends DataClass implements Insertable<Habit> {
       targetValue: data.targetValue.present
           ? data.targetValue.value
           : this.targetValue,
+      tinyTarget: data.tinyTarget.present
+          ? data.tinyTarget.value
+          : this.tinyTarget,
       scheduleType: data.scheduleType.present
           ? data.scheduleType.value
           : this.scheduleType,
@@ -667,6 +706,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           ..write('category: $category, ')
           ..write('type: $type, ')
           ..write('targetValue: $targetValue, ')
+          ..write('tinyTarget: $tinyTarget, ')
           ..write('scheduleType: $scheduleType, ')
           ..write('scheduleDays: $scheduleDays, ')
           ..write('timesPerWeek: $timesPerWeek, ')
@@ -690,6 +730,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     category,
     type,
     targetValue,
+    tinyTarget,
     scheduleType,
     scheduleDays,
     timesPerWeek,
@@ -712,6 +753,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           other.category == this.category &&
           other.type == this.type &&
           other.targetValue == this.targetValue &&
+          other.tinyTarget == this.tinyTarget &&
           other.scheduleType == this.scheduleType &&
           other.scheduleDays == this.scheduleDays &&
           other.timesPerWeek == this.timesPerWeek &&
@@ -732,6 +774,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
   final Value<String> category;
   final Value<HabitType> type;
   final Value<int?> targetValue;
+  final Value<int?> tinyTarget;
   final Value<ScheduleType> scheduleType;
   final Value<List<int>> scheduleDays;
   final Value<int?> timesPerWeek;
@@ -751,6 +794,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.category = const Value.absent(),
     this.type = const Value.absent(),
     this.targetValue = const Value.absent(),
+    this.tinyTarget = const Value.absent(),
     this.scheduleType = const Value.absent(),
     this.scheduleDays = const Value.absent(),
     this.timesPerWeek = const Value.absent(),
@@ -771,6 +815,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.category = const Value.absent(),
     required HabitType type,
     this.targetValue = const Value.absent(),
+    this.tinyTarget = const Value.absent(),
     required ScheduleType scheduleType,
     this.scheduleDays = const Value.absent(),
     this.timesPerWeek = const Value.absent(),
@@ -798,6 +843,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Expression<String>? category,
     Expression<String>? type,
     Expression<int>? targetValue,
+    Expression<int>? tinyTarget,
     Expression<String>? scheduleType,
     Expression<String>? scheduleDays,
     Expression<int>? timesPerWeek,
@@ -818,6 +864,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       if (category != null) 'category': category,
       if (type != null) 'type': type,
       if (targetValue != null) 'target_value': targetValue,
+      if (tinyTarget != null) 'tiny_target': tinyTarget,
       if (scheduleType != null) 'schedule_type': scheduleType,
       if (scheduleDays != null) 'schedule_days': scheduleDays,
       if (timesPerWeek != null) 'times_per_week': timesPerWeek,
@@ -840,6 +887,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Value<String>? category,
     Value<HabitType>? type,
     Value<int?>? targetValue,
+    Value<int?>? tinyTarget,
     Value<ScheduleType>? scheduleType,
     Value<List<int>>? scheduleDays,
     Value<int?>? timesPerWeek,
@@ -860,6 +908,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       category: category ?? this.category,
       type: type ?? this.type,
       targetValue: targetValue ?? this.targetValue,
+      tinyTarget: tinyTarget ?? this.tinyTarget,
       scheduleType: scheduleType ?? this.scheduleType,
       scheduleDays: scheduleDays ?? this.scheduleDays,
       timesPerWeek: timesPerWeek ?? this.timesPerWeek,
@@ -899,6 +948,9 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     }
     if (targetValue.present) {
       map['target_value'] = Variable<int>(targetValue.value);
+    }
+    if (tinyTarget.present) {
+      map['tiny_target'] = Variable<int>(tinyTarget.value);
     }
     if (scheduleType.present) {
       map['schedule_type'] = Variable<String>(
@@ -950,6 +1002,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
           ..write('category: $category, ')
           ..write('type: $type, ')
           ..write('targetValue: $targetValue, ')
+          ..write('tinyTarget: $tinyTarget, ')
           ..write('scheduleType: $scheduleType, ')
           ..write('scheduleDays: $scheduleDays, ')
           ..write('timesPerWeek: $timesPerWeek, ')
@@ -1026,6 +1079,19 @@ class $HabitLogsTable extends HabitLogs
         type: DriftSqlType.string,
         requiredDuringInsert: true,
       ).withConverter<HabitLogStatus>($HabitLogsTable.$converterstatus);
+  static const VerificationMeta _tinyMeta = const VerificationMeta('tiny');
+  @override
+  late final GeneratedColumn<bool> tiny = GeneratedColumn<bool>(
+    'tiny',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("tiny" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _noteMeta = const VerificationMeta('note');
   @override
   late final GeneratedColumn<String> note = GeneratedColumn<String>(
@@ -1075,6 +1141,7 @@ class $HabitLogsTable extends HabitLogs
     date,
     value,
     status,
+    tiny,
     note,
     createdAt,
     updatedAt,
@@ -1117,6 +1184,12 @@ class $HabitLogsTable extends HabitLogs
       context.handle(
         _valueMeta,
         value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    }
+    if (data.containsKey('tiny')) {
+      context.handle(
+        _tinyMeta,
+        tiny.isAcceptableOrUnknown(data['tiny']!, _tinyMeta),
       );
     }
     if (data.containsKey('note')) {
@@ -1182,6 +1255,10 @@ class $HabitLogsTable extends HabitLogs
           data['${effectivePrefix}status'],
         )!,
       ),
+      tiny: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}tiny'],
+      )!,
       note: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}note'],
@@ -1218,6 +1295,9 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
   final String date;
   final int? value;
   final HabitLogStatus status;
+
+  /// True when completed via the reduced Hard Day target (never hidden).
+  final bool tiny;
   final String? note;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -1228,6 +1308,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
     required this.date,
     this.value,
     required this.status,
+    required this.tiny,
     this.note,
     required this.createdAt,
     required this.updatedAt,
@@ -1247,6 +1328,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
         $HabitLogsTable.$converterstatus.toSql(status),
       );
     }
+    map['tiny'] = Variable<bool>(tiny);
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
@@ -1267,6 +1349,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
           ? const Value.absent()
           : Value(value),
       status: Value(status),
+      tiny: Value(tiny),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -1287,6 +1370,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
       date: serializer.fromJson<String>(json['date']),
       value: serializer.fromJson<int?>(json['value']),
       status: serializer.fromJson<HabitLogStatus>(json['status']),
+      tiny: serializer.fromJson<bool>(json['tiny']),
       note: serializer.fromJson<String?>(json['note']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -1302,6 +1386,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
       'date': serializer.toJson<String>(date),
       'value': serializer.toJson<int?>(value),
       'status': serializer.toJson<HabitLogStatus>(status),
+      'tiny': serializer.toJson<bool>(tiny),
       'note': serializer.toJson<String?>(note),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -1315,6 +1400,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
     String? date,
     Value<int?> value = const Value.absent(),
     HabitLogStatus? status,
+    bool? tiny,
     Value<String?> note = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -1325,6 +1411,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
     date: date ?? this.date,
     value: value.present ? value.value : this.value,
     status: status ?? this.status,
+    tiny: tiny ?? this.tiny,
     note: note.present ? note.value : this.note,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1337,6 +1424,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
       date: data.date.present ? data.date.value : this.date,
       value: data.value.present ? data.value.value : this.value,
       status: data.status.present ? data.status.value : this.status,
+      tiny: data.tiny.present ? data.tiny.value : this.tiny,
       note: data.note.present ? data.note.value : this.note,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -1352,6 +1440,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
           ..write('date: $date, ')
           ..write('value: $value, ')
           ..write('status: $status, ')
+          ..write('tiny: $tiny, ')
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -1367,6 +1456,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
     date,
     value,
     status,
+    tiny,
     note,
     createdAt,
     updatedAt,
@@ -1381,6 +1471,7 @@ class HabitLog extends DataClass implements Insertable<HabitLog> {
           other.date == this.date &&
           other.value == this.value &&
           other.status == this.status &&
+          other.tiny == this.tiny &&
           other.note == this.note &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -1393,6 +1484,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
   final Value<String> date;
   final Value<int?> value;
   final Value<HabitLogStatus> status;
+  final Value<bool> tiny;
   final Value<String?> note;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -1404,6 +1496,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
     this.date = const Value.absent(),
     this.value = const Value.absent(),
     this.status = const Value.absent(),
+    this.tiny = const Value.absent(),
     this.note = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -1416,6 +1509,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
     required String date,
     this.value = const Value.absent(),
     required HabitLogStatus status,
+    this.tiny = const Value.absent(),
     this.note = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -1433,6 +1527,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
     Expression<String>? date,
     Expression<int>? value,
     Expression<String>? status,
+    Expression<bool>? tiny,
     Expression<String>? note,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -1445,6 +1540,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
       if (date != null) 'date': date,
       if (value != null) 'value': value,
       if (status != null) 'status': status,
+      if (tiny != null) 'tiny': tiny,
       if (note != null) 'note': note,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -1459,6 +1555,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
     Value<String>? date,
     Value<int?>? value,
     Value<HabitLogStatus>? status,
+    Value<bool>? tiny,
     Value<String?>? note,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -1471,6 +1568,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
       date: date ?? this.date,
       value: value ?? this.value,
       status: status ?? this.status,
+      tiny: tiny ?? this.tiny,
       note: note ?? this.note,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -1499,6 +1597,9 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
         $HabitLogsTable.$converterstatus.toSql(status.value),
       );
     }
+    if (tiny.present) {
+      map['tiny'] = Variable<bool>(tiny.value);
+    }
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
@@ -1525,6 +1626,7 @@ class HabitLogsCompanion extends UpdateCompanion<HabitLog> {
           ..write('date: $date, ')
           ..write('value: $value, ')
           ..write('status: $status, ')
+          ..write('tiny: $tiny, ')
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -3575,6 +3677,372 @@ class GoalHabitsCompanion extends UpdateCompanion<GoalHabit> {
   }
 }
 
+class $HardDaysTable extends HardDays with TableInfo<$HardDaysTable, HardDay> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HardDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 10,
+      maxTextLength: 10,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    date,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hard_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HardDay> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HardDay map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HardDay(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $HardDaysTable createAlias(String alias) {
+    return $HardDaysTable(attachedDatabase, alias);
+  }
+}
+
+class HardDay extends DataClass implements Insertable<HardDay> {
+  final String id;
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  final String date;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const HardDay({
+    required this.id,
+    required this.date,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['date'] = Variable<String>(date);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  HardDaysCompanion toCompanion(bool nullToAbsent) {
+    return HardDaysCompanion(
+      id: Value(id),
+      date: Value(date),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory HardDay.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HardDay(
+      id: serializer.fromJson<String>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'date': serializer.toJson<String>(date),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  HardDay copyWith({
+    String? id,
+    String? date,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => HardDay(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  HardDay copyWithCompanion(HardDaysCompanion data) {
+    return HardDay(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HardDay(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, createdAt, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HardDay &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class HardDaysCompanion extends UpdateCompanion<HardDay> {
+  final Value<String> id;
+  final Value<String> date;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const HardDaysCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HardDaysCompanion.insert({
+    required String id,
+    required String date,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       date = Value(date),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<HardDay> custom({
+    Expression<String>? id,
+    Expression<String>? date,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HardDaysCompanion copyWith({
+    Value<String>? id,
+    Value<String>? date,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return HardDaysCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HardDaysCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3584,6 +4052,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FocusSessionsTable focusSessions = $FocusSessionsTable(this);
   late final $GoalsTable goals = $GoalsTable(this);
   late final $GoalHabitsTable goalHabits = $GoalHabitsTable(this);
+  late final $HardDaysTable hardDays = $HardDaysTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3595,6 +4064,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     focusSessions,
     goals,
     goalHabits,
+    hardDays,
   ];
 }
 
@@ -3607,6 +4077,7 @@ typedef $$HabitsTableCreateCompanionBuilder =
       Value<String> category,
       required HabitType type,
       Value<int?> targetValue,
+      Value<int?> tinyTarget,
       required ScheduleType scheduleType,
       Value<List<int>> scheduleDays,
       Value<int?> timesPerWeek,
@@ -3628,6 +4099,7 @@ typedef $$HabitsTableUpdateCompanionBuilder =
       Value<String> category,
       Value<HabitType> type,
       Value<int?> targetValue,
+      Value<int?> tinyTarget,
       Value<ScheduleType> scheduleType,
       Value<List<int>> scheduleDays,
       Value<int?> timesPerWeek,
@@ -3742,6 +4214,11 @@ class $$HabitsTableFilterComposer
 
   ColumnFilters<int> get targetValue => $composableBuilder(
     column: $table.targetValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tinyTarget => $composableBuilder(
+    column: $table.tinyTarget,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3917,6 +4394,11 @@ class $$HabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get tinyTarget => $composableBuilder(
+    column: $table.tinyTarget,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get scheduleType => $composableBuilder(
     column: $table.scheduleType,
     builder: (column) => ColumnOrderings(column),
@@ -3997,6 +4479,11 @@ class $$HabitsTableAnnotationComposer
 
   GeneratedColumn<int> get targetValue => $composableBuilder(
     column: $table.targetValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get tinyTarget => $composableBuilder(
+    column: $table.tinyTarget,
     builder: (column) => column,
   );
 
@@ -4155,6 +4642,7 @@ class $$HabitsTableTableManager
                 Value<String> category = const Value.absent(),
                 Value<HabitType> type = const Value.absent(),
                 Value<int?> targetValue = const Value.absent(),
+                Value<int?> tinyTarget = const Value.absent(),
                 Value<ScheduleType> scheduleType = const Value.absent(),
                 Value<List<int>> scheduleDays = const Value.absent(),
                 Value<int?> timesPerWeek = const Value.absent(),
@@ -4174,6 +4662,7 @@ class $$HabitsTableTableManager
                 category: category,
                 type: type,
                 targetValue: targetValue,
+                tinyTarget: tinyTarget,
                 scheduleType: scheduleType,
                 scheduleDays: scheduleDays,
                 timesPerWeek: timesPerWeek,
@@ -4195,6 +4684,7 @@ class $$HabitsTableTableManager
                 Value<String> category = const Value.absent(),
                 required HabitType type,
                 Value<int?> targetValue = const Value.absent(),
+                Value<int?> tinyTarget = const Value.absent(),
                 required ScheduleType scheduleType,
                 Value<List<int>> scheduleDays = const Value.absent(),
                 Value<int?> timesPerWeek = const Value.absent(),
@@ -4214,6 +4704,7 @@ class $$HabitsTableTableManager
                 category: category,
                 type: type,
                 targetValue: targetValue,
+                tinyTarget: tinyTarget,
                 scheduleType: scheduleType,
                 scheduleDays: scheduleDays,
                 timesPerWeek: timesPerWeek,
@@ -4344,6 +4835,7 @@ typedef $$HabitLogsTableCreateCompanionBuilder =
       required String date,
       Value<int?> value,
       required HabitLogStatus status,
+      Value<bool> tiny,
       Value<String?> note,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -4357,6 +4849,7 @@ typedef $$HabitLogsTableUpdateCompanionBuilder =
       Value<String> date,
       Value<int?> value,
       Value<HabitLogStatus> status,
+      Value<bool> tiny,
       Value<String?> note,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -4415,6 +4908,11 @@ class $$HabitLogsTableFilterComposer
   get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get tiny => $composableBuilder(
+    column: $table.tiny,
+    builder: (column) => ColumnFilters(column),
   );
 
   ColumnFilters<String> get note => $composableBuilder(
@@ -4490,6 +4988,11 @@ class $$HabitLogsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get tiny => $composableBuilder(
+    column: $table.tiny,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get note => $composableBuilder(
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
@@ -4554,6 +5057,9 @@ class $$HabitLogsTableAnnotationComposer
 
   GeneratedColumnWithTypeConverter<HabitLogStatus, String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<bool> get tiny =>
+      $composableBuilder(column: $table.tiny, builder: (column) => column);
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
@@ -4624,6 +5130,7 @@ class $$HabitLogsTableTableManager
                 Value<String> date = const Value.absent(),
                 Value<int?> value = const Value.absent(),
                 Value<HabitLogStatus> status = const Value.absent(),
+                Value<bool> tiny = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -4635,6 +5142,7 @@ class $$HabitLogsTableTableManager
                 date: date,
                 value: value,
                 status: status,
+                tiny: tiny,
                 note: note,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -4648,6 +5156,7 @@ class $$HabitLogsTableTableManager
                 required String date,
                 Value<int?> value = const Value.absent(),
                 required HabitLogStatus status,
+                Value<bool> tiny = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -4659,6 +5168,7 @@ class $$HabitLogsTableTableManager
                 date: date,
                 value: value,
                 status: status,
+                tiny: tiny,
                 note: note,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -6163,6 +6673,200 @@ typedef $$GoalHabitsTableProcessedTableManager =
       GoalHabit,
       PrefetchHooks Function({bool goalId, bool habitId})
     >;
+typedef $$HardDaysTableCreateCompanionBuilder =
+    HardDaysCompanion Function({
+      required String id,
+      required String date,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$HardDaysTableUpdateCompanionBuilder =
+    HardDaysCompanion Function({
+      Value<String> id,
+      Value<String> date,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
+
+class $$HardDaysTableFilterComposer
+    extends Composer<_$AppDatabase, $HardDaysTable> {
+  $$HardDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HardDaysTableOrderingComposer
+    extends Composer<_$AppDatabase, $HardDaysTable> {
+  $$HardDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HardDaysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HardDaysTable> {
+  $$HardDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$HardDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HardDaysTable,
+          HardDay,
+          $$HardDaysTableFilterComposer,
+          $$HardDaysTableOrderingComposer,
+          $$HardDaysTableAnnotationComposer,
+          $$HardDaysTableCreateCompanionBuilder,
+          $$HardDaysTableUpdateCompanionBuilder,
+          (HardDay, BaseReferences<_$AppDatabase, $HardDaysTable, HardDay>),
+          HardDay,
+          PrefetchHooks Function()
+        > {
+  $$HardDaysTableTableManager(_$AppDatabase db, $HardDaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HardDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HardDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HardDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HardDaysCompanion(
+                id: id,
+                date: date,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String date,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HardDaysCompanion.insert(
+                id: id,
+                date: date,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HardDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HardDaysTable,
+      HardDay,
+      $$HardDaysTableFilterComposer,
+      $$HardDaysTableOrderingComposer,
+      $$HardDaysTableAnnotationComposer,
+      $$HardDaysTableCreateCompanionBuilder,
+      $$HardDaysTableUpdateCompanionBuilder,
+      (HardDay, BaseReferences<_$AppDatabase, $HardDaysTable, HardDay>),
+      HardDay,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6179,4 +6883,6 @@ class $AppDatabaseManager {
       $$GoalsTableTableManager(_db, _db.goals);
   $$GoalHabitsTableTableManager get goalHabits =>
       $$GoalHabitsTableTableManager(_db, _db.goalHabits);
+  $$HardDaysTableTableManager get hardDays =>
+      $$HardDaysTableTableManager(_db, _db.hardDays);
 }

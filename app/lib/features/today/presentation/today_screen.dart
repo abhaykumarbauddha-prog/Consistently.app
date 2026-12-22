@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../habits/presentation/habit_form_modal.dart';
 import '../../stats/domain/streak_engine.dart';
+import '../domain/hard_day_policy.dart';
 import '../domain/today_models.dart';
 import 'today_controller.dart';
 
@@ -93,15 +95,55 @@ class TodayScreen extends ConsumerWidget {
   }
 }
 
-class _TodayHeaderCard extends StatelessWidget {
+class _TodayHeaderCard extends ConsumerWidget {
   const _TodayHeaderCard({required this.state});
 
   final TodayViewState state;
 
+  Future<void> _onToggleHardDay(
+    BuildContext context,
+    WidgetRef ref,
+    bool enable,
+  ) async {
+    final actions = ref.read(todayActionsProvider);
+    final l10n = AppLocalizations.of(context);
+    if (enable && !(await actions.hasSeenHardDayIntro()) && context.mounted) {
+      await showModalBottomSheet<void>(
+        context: context,
+        builder: (BuildContext ctx) => Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                l10n.hardDayIntroTitle,
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              Text(l10n.hardDayIntroBody),
+              const SizedBox(height: 20),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(l10n.hardDayIntroGotIt),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      await actions.markHardDayIntroSeen();
+    }
+    await actions.toggleHardDay(enable);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
     final fraction = state.items.isEmpty
         ? 0.0
         : state.completedCount / state.items.length;
@@ -175,6 +217,54 @@ class _TodayHeaderCard extends StatelessWidget {
                 backgroundColor: colors.outlineVariant,
               ),
             ),
+            const SizedBox(height: 12),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.hardDayToggleLabel,
+                        style: theme.textTheme.labelLarge,
+                      ),
+                      Text(
+                        state.canEnableHardDay
+                            ? l10n.hardDayUsage(
+                                state.hardDaysUsedThisMonth,
+                                HardDayPolicy.maxHardDaysPerMonth,
+                              )
+                            : l10n.hardDayLimitReached(
+                                state.hardDaysUsedThisMonth,
+                                HardDayPolicy.maxHardDaysPerMonth,
+                              ),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurface.withValues(alpha: 0.65),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Semantics(
+                  label: l10n.hardDayToggleLabel,
+                  child: Switch(
+                    value: state.isHardDay,
+                    onChanged: state.canEnableHardDay
+                        ? (bool v) => _onToggleHardDay(context, ref, v)
+                        : null,
+                  ),
+                ),
+              ],
+            ),
+            if (state.isHardDay) ...<Widget>[
+              const SizedBox(height: 6),
+              Text(
+                l10n.hardDayActiveBanner,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.primary,
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -336,11 +426,20 @@ class _HabitCard extends ConsumerWidget {
     final accent = habitColorFromHex(item.habit.color);
     final actions = ref.read(todayActionsProvider);
 
-    final statusLabel = item.isSkipped
+    final l10n = AppLocalizations.of(context);
+    final baseStatus = item.isSkipped
         ? 'Skipped today'
         : item.isFrozen
         ? 'Frozen today'
+        : item.isTinyDone
+        ? '${l10n.hardDayDoneLabel} · ${item.stats.currentStreak}d streak'
         : '${item.stats.currentStreak}d streak';
+    final statusLabel =
+        item.isHardDay &&
+            item.habit.type != HabitType.yesNo &&
+            item.effectiveTarget != null
+        ? '$baseStatus · ${l10n.hardDayReducedTarget(item.effectiveTarget!)}'
+        : baseStatus;
 
     return Card(
       child: InkWell(

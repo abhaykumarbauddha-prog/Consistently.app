@@ -165,3 +165,9 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - Many-to-many link to habits (`goal_habits`, unique on non-deleted `(goal_id, habit_id)`).
 - Factual progress only (no "on track" / "behind" labels or predictions): `daysLeft`, `elapsedFraction` clamped `0..1`, mean 30-day completion rate from the Phase 2 engine across linked non-archived/non-deleted habits, and each linked habit's current streak.
 - Today shows ONE compact card for the active goal with the nearest deadline (hidden if none).
+
+## 10. Hard Day Mode (Phase 15)
+- Anti-guilt mode with max **4 hard days per calendar month**.
+- Effective target on a hard day: `tiny_target` if set, else `max(1, ceil(target_value / 3))` for count & timed habits (`yes_no` unchanged).
+- Reaches reduced target but not full target → `status = done, tiny = true`. Streak engine is **unchanged**.
+- Honesty: heatmap tooltip, calendar day sheet, and screen-reader labels explicitly say `"Done (hard day)"`. Stats display `"Hard-day completions"`.

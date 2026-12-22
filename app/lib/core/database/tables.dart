@@ -11,6 +11,9 @@ class Habits extends Table {
   TextColumn get category => text().withDefault(const Constant('general'))();
   TextColumn get type => text().map(const HabitTypeConverter())();
   IntColumn get targetValue => integer().nullable()();
+
+  /// Optional custom reduced target used on Hard Days (count & timed only).
+  IntColumn get tinyTarget => integer().nullable()();
   TextColumn get scheduleType => text().map(const ScheduleTypeConverter())();
   TextColumn get scheduleDays => text()
       .map(const WeekdayListConverter())
@@ -42,6 +45,9 @@ class HabitLogs extends Table {
   TextColumn get date => text().withLength(min: 10, max: 10)();
   IntColumn get value => integer().nullable()();
   TextColumn get status => text().map(const HabitLogStatusConverter())();
+
+  /// True when completed via the reduced Hard Day target (never hidden).
+  BoolColumn get tiny => boolean().withDefault(const Constant(false))();
   TextColumn get note => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -119,6 +125,23 @@ class GoalHabits extends Table {
   TextColumn get id => text()();
   TextColumn get goalId => text().references(Goals, #id)();
   TextColumn get habitId => text().references(Habits, #id)();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Hard Day opt-in dates (Phase 15, max 4 per calendar month).
+///
+/// Uniqueness on non-deleted `date` is enforced via partial SQLite unique index
+/// `idx_hard_days_active_date`.
+class HardDays extends Table {
+  TextColumn get id => text()();
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  TextColumn get date => text().withLength(min: 10, max: 10)();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
   DateTimeColumn get deletedAt => dateTime().nullable()();

@@ -60,6 +60,8 @@ class TodayHabitItem {
     required this.stats,
     required this.freezesUsedThisMonth,
     required this.canFreeze,
+    this.effectiveTarget,
+    this.isHardDay = false,
   });
 
   final Habit habit;
@@ -67,8 +69,11 @@ class TodayHabitItem {
   final HabitStats stats;
   final int freezesUsedThisMonth;
   final bool canFreeze;
+  final int? effectiveTarget;
+  final bool isHardDay;
 
   bool get isDone => todayLog?.status == HabitLogStatus.done;
+  bool get isTinyDone => isDone && (todayLog?.tiny ?? false);
   bool get isSkipped => todayLog?.status == HabitLogStatus.skipped;
   bool get isFrozen => todayLog?.status == HabitLogStatus.frozen;
   int get loggedValue => todayLog?.value ?? 0;
@@ -85,6 +90,9 @@ class TodayViewState {
     required this.bestActiveStreak,
     required this.showBounceBack,
     required this.hasAnyHabits,
+    this.isHardDay = false,
+    this.hardDaysUsedThisMonth = 0,
+    this.canEnableHardDay = true,
   });
 
   final String todayDate;
@@ -94,4 +102,7 @@ class TodayViewState {
   final int bestActiveStreak;
   final bool showBounceBack;
   final bool hasAnyHabits;
+  final bool isHardDay;
+  final int hardDaysUsedThisMonth;
+  final bool canEnableHardDay;
 }

@@ -18,6 +18,7 @@ abstract interface class LogRepository {
     required HabitLogStatus status,
     int? value,
     String? note,
+    bool tiny = false,
     DateTime? now,
   });
 
@@ -51,6 +52,7 @@ class DriftLogRepository implements LogRepository {
     required HabitLogStatus status,
     int? value,
     String? note,
+    bool tiny = false,
     DateTime? now,
   }) async {
     _validateDateKey(date);
@@ -72,6 +74,7 @@ class DriftLogRepository implements LogRepository {
             status: Value<HabitLogStatus>(status),
             value: Value<int?>(value),
             note: Value<String?>(note),
+            tiny: Value<bool>(tiny),
             deletedAt: const Value<DateTime?>(null),
             updatedAt: Value<DateTime>(timestamp),
           ),
@@ -92,6 +95,7 @@ class DriftLogRepository implements LogRepository {
               status: status,
               value: Value<int?>(value),
               note: Value<String?>(note),
+              tiny: Value<bool>(tiny),
               createdAt: timestamp,
               updatedAt: timestamp,
             ),

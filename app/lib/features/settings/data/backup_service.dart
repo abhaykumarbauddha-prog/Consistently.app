@@ -28,6 +28,7 @@ class ImportSummary {
     this.focusSessionsImported = 0,
     this.goalsImported = 0,
     this.goalHabitsImported = 0,
+    this.hardDaysImported = 0,
   });
 
   final int habitsImported;
@@ -36,17 +37,18 @@ class ImportSummary {
   final int focusSessionsImported;
   final int goalsImported;
   final int goalHabitsImported;
+  final int hardDaysImported;
 }
 
 /// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   final AppDatabase _db;
 
-  /// Exports all habits, logs, settings, focus sessions, and goals as JSON.
+  /// Exports all habits, logs, settings, focus sessions, goals, and hard days.
   Future<String> exportJson({DateTime? now}) async {
     final habits = await _db.select(_db.habits).get();
     final logs = await _db.select(_db.habitLogs).get();
@@ -54,6 +56,7 @@ class BackupService {
     final focusSessions = await _db.select(_db.focusSessions).get();
     final goals = await _db.select(_db.goals).get();
     final goalHabits = await _db.select(_db.goalHabits).get();
+    final hardDays = await _db.select(_db.hardDays).get();
 
     final payload = <String, Object?>{
       'schemaVersion': currentSchemaVersion,
@@ -68,6 +71,7 @@ class BackupService {
               'category': h.category,
               'type': h.type.wireValue,
               'targetValue': h.targetValue,
+              'tinyTarget': h.tinyTarget,
               'scheduleType': h.scheduleType.wireValue,
               'scheduleDays': h.scheduleDays,
               'timesPerWeek': h.timesPerWeek,
@@ -89,6 +93,7 @@ class BackupService {
               'date': l.date,
               'value': l.value,
               'status': l.status.wireValue,
+              'tiny': l.tiny,
               'note': l.note,
               'createdAt': l.createdAt.toUtc().toIso8601String(),
               'updatedAt': l.updatedAt.toUtc().toIso8601String(),
@@ -151,6 +156,17 @@ class BackupService {
             },
           )
           .toList(),
+      'hardDays': hardDays
+          .map(
+            (HardDay hd) => <String, Object?>{
+              'id': hd.id,
+              'date': hd.date,
+              'createdAt': hd.createdAt.toUtc().toIso8601String(),
+              'updatedAt': hd.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': hd.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
     };
 
     return const JsonEncoder.withIndent('  ').convert(payload);
@@ -206,9 +222,12 @@ class BackupService {
     }
 
     final version = decoded['schemaVersion'];
-    if (version != 1 && version != 2 && version != currentSchemaVersion) {
+    if (version != 1 &&
+        version != 2 &&
+        version != 3 &&
+        version != currentSchemaVersion) {
       throw BackupValidationException(
-        'Unsupported backup schema version: $version (expected 1, 2, or $currentSchemaVersion).',
+        'Unsupported backup schema version: $version (expected 1, 2, 3, or $currentSchemaVersion).',
       );
     }
 
@@ -218,6 +237,7 @@ class BackupService {
     final rawFocusSessions = decoded['focusSessions'];
     final rawGoals = decoded['goals'];
     final rawGoalHabits = decoded['goalHabits'];
+    final rawHardDays = decoded['hardDays'];
 
     if (rawHabits is! List<dynamic> ||
         rawLogs is! List<dynamic> ||
@@ -241,6 +261,11 @@ class BackupService {
         'goalHabits must be an array when present.',
       );
     }
+    if (rawHardDays != null && rawHardDays is! List<dynamic>) {
+      throw const BackupValidationException(
+        'hardDays must be an array when present.',
+      );
+    }
     final focusList = rawFocusSessions is List<dynamic>
         ? rawFocusSessions
         : const <dynamic>[];
@@ -248,9 +273,13 @@ class BackupService {
     final goalHabitsList = rawGoalHabits is List<dynamic>
         ? rawGoalHabits
         : const <dynamic>[];
+    final hardDaysList = rawHardDays is List<dynamic>
+        ? rawHardDays
+        : const <dynamic>[];
 
     return _db.transaction(() async {
       if (mode == ImportMode.replace) {
+        await _db.delete(_db.hardDays).go();
         await _db.delete(_db.goalHabits).go();
         await _db.delete(_db.goals).go();
         await _db.delete(_db.focusSessions).go();
@@ -281,6 +310,7 @@ class BackupService {
                 category: Value<String>(m['category'] as String? ?? 'general'),
                 type: type,
                 targetValue: Value<int?>(m['targetValue'] as int?),
+                tinyTarget: Value<int?>(m['tinyTarget'] as int?),
                 scheduleType: scheduleType,
                 scheduleDays: Value<List<int>>(days),
                 timesPerWeek: Value<int?>(m['timesPerWeek'] as int?),
@@ -307,6 +337,7 @@ class BackupService {
                 date: _requireString(m, 'date'),
                 value: Value<int?>(m['value'] as int?),
                 status: status,
+                tiny: Value<bool>(m['tiny'] as bool? ?? false),
                 note: Value<String?>(m['note'] as String?),
                 createdAt: _requireDateTime(m, 'createdAt'),
                 updatedAt: _requireDateTime(m, 'updatedAt'),
@@ -391,6 +422,21 @@ class BackupService {
             );
       }
 
+      for (final raw in hardDaysList) {
+        final m = _requireMap(raw, 'hardDay');
+        await _db
+            .into(_db.hardDays)
+            .insertOnConflictUpdate(
+              HardDaysCompanion.insert(
+                id: _requireString(m, 'id'),
+                date: _requireString(m, 'date'),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
       return ImportSummary(
         habitsImported: rawHabits.length,
         logsImported: rawLogs.length,
@@ -398,13 +444,15 @@ class BackupService {
         focusSessionsImported: focusList.length,
         goalsImported: goalsList.length,
         goalHabitsImported: goalHabitsList.length,
+        hardDaysImported: hardDaysList.length,
       );
     });
   }
 
-  /// Permanently deletes all local habits, logs, settings, focus sessions, and goals.
+  /// Permanently deletes all local data across all tables.
   Future<void> deleteAllData() {
     return _db.transaction(() async {
+      await _db.delete(_db.hardDays).go();
       await _db.delete(_db.goalHabits).go();
       await _db.delete(_db.goals).go();
       await _db.delete(_db.focusSessions).go();

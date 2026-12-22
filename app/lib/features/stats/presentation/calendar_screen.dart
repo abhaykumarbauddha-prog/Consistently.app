@@ -325,7 +325,11 @@ class _CalendarDayDetailSheet extends ConsumerWidget {
                               runSpacing: 6,
                               children: <Widget>[
                                 ChoiceChip(
-                                  label: const Text('Done'),
+                                  label: Text(
+                                    row.log?.tiny == true
+                                        ? 'Done (hard day)'
+                                        : 'Done',
+                                  ),
                                   selected: status == HabitLogStatus.done,
                                   onSelected: (_) => actions.setDayStatus(
                                     habitId: row.habit.id,

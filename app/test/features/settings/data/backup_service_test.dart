@@ -9,6 +9,7 @@ import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
 import 'package:consistently/features/settings/data/backup_service.dart';
 import 'package:consistently/features/settings/data/settings_repository.dart';
+import 'package:consistently/features/today/data/hard_day_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,6 +41,7 @@ void main() {
         category: 'coding',
         type: HabitType.timed,
         targetValue: 60,
+        tinyTarget: 15,
         scheduleType: ScheduleType.weekdays,
         scheduleDays: <int>[1, 2, 3, 4, 5],
         whyNote: 'Build daily skill',
@@ -51,6 +53,7 @@ void main() {
       date: '2026-12-20',
       status: HabitLogStatus.done,
       value: 75,
+      tiny: true,
       note: 'Finished Phase 7, "cleanly"',
       now: DateTime.utc(2026, 12, 20),
     );
@@ -76,6 +79,8 @@ void main() {
       habitIds: <String>[habit.id],
       now: DateTime.utc(2026, 12, 20),
     );
+    final hardDayRepo = DriftHardDayRepository(db);
+    await hardDayRepo.enable('2026-12-20', now: DateTime.utc(2026, 12, 20));
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -89,6 +94,7 @@ void main() {
     expect(await db.select(db.focusSessions).get(), isEmpty);
     expect(await db.select(db.goals).get(), isEmpty);
     expect(await db.select(db.goalHabits).get(), isEmpty);
+    expect(await db.select(db.hardDays).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
@@ -97,6 +103,8 @@ void main() {
     expect(summary.focusSessionsImported, 1);
     expect(summary.goalsImported, 1);
     expect(summary.goalHabitsImported, 1);
+    expect(summary.hardDaysImported, 1);
+    expect(await hardDayRepo.isHardDay('2026-12-20'), isTrue);
 
     final restoredGoal = await goalRepo.getById(goal.id);
     expect(restoredGoal?.title, 'Finish Semester');
@@ -117,6 +125,8 @@ void main() {
       endDate: '2026-12-20',
     );
     expect(restoredLogs.single.value, 75);
+    expect(restoredLogs.single.tiny, isTrue);
+    expect(restoredHabit?.tinyTarget, 15);
     expect(restoredLogs.single.note, 'Finished Phase 7, "cleanly"');
     expect(await settingsRepo.getValue(SettingKeys.weekStartDay), '7');
   });
