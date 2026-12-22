@@ -37,4 +37,7 @@ Verified against `flutter_local_notifications` documentation on `pub.dev` before
 - [ ] **iOS:** Verify permission prompt, 64-notification ceiling respect, and Darwin action categories. (`UNVERIFIED`)
 - [ ] **macOS:** Run `cd app && flutter run -d macos`, grant notification permission, and verify scheduled reminder + action buttons. (`UNVERIFIED`)
 - [ ] **Windows:** Verify toast scheduling on a Windows device. (`UNVERIFIED`)
+- [ ] **Android:** Check battery optimization exemption note if OEM kills background alarms. (`UNVERIFIED`)
+- [ ] **Android:** Reboot device with a scheduled reminder and confirm `ScheduledNotificationBootReceiver` restores it. (`UNVERIFIED`)
+- [ ] **iOS:** Verify 64-notification cap holds when 15+ daily habits have reminders. (`UNVERIFIED` on device; unit-tested in `reminder_planner_test.dart`)
 - [ ] **Linux:** Confirm planner safely no-ops without crashing. (`UNVERIFIED`)
