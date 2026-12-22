@@ -170,7 +170,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportJson => 'Export JSON backup';
 
   @override
-  String get settingsExportJsonSub => 'Full versioned backup (schema v8)';
+  String get settingsExportJsonSub =>
+      'Full versioned backup (schema v9, includes mood logs)';
 
   @override
   String get settingsExportCsv => 'Export CSV';
@@ -576,4 +577,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skipWhySkipAnyway => 'Skip anyway';
+
+  @override
+  String get moodChipLabel => 'How are you today?';
+
+  @override
+  String moodLoggedLabel(int mood, int energy) {
+    return 'Mood $mood/5 · Energy $energy/5';
+  }
+
+  @override
+  String get moodSheetTitle => 'Mood & energy';
+
+  @override
+  String get moodLabel => 'Mood';
+
+  @override
+  String get energyLabel => 'Energy';
+
+  @override
+  String get moodSaveButton => 'Save';
+
+  @override
+  String get moodScale1 => 'Very low';
+
+  @override
+  String get moodScale2 => 'Low';
+
+  @override
+  String get moodScale3 => 'Okay';
+
+  @override
+  String get moodScale4 => 'Good';
+
+  @override
+  String get moodScale5 => 'Great';
+
+  @override
+  String get moodInsightsTitle => 'Mood & energy';
+
+  @override
+  String moodInsightsNeedMore(int count) {
+    return 'Log $count/14 days to view mood & energy summaries.';
+  }
+
+  @override
+  String get moodEnergyByWeekday => 'Average energy by weekday';
+
+  @override
+  String moodHighCompletionBucket(int days, String avg) {
+    return '>=80% habit days (${days}d): $avg';
+  }
+
+  @override
+  String moodLowCompletionBucket(int days, String avg) {
+    return '<80% habit days (${days}d): $avg';
+  }
+
+  @override
+  String get moodPrivacyNote =>
+      'Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data.';
 }

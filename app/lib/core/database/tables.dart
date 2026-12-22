@@ -244,3 +244,22 @@ class HabitPauses extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
+
+/// On-device-only mood & energy check-in logs (Phase 20).
+///
+/// Uniqueness on non-deleted `date` is enforced via partial SQLite unique index
+/// `idx_mood_logs_active_date`. Never sent to any server or AI feature.
+class MoodLogs extends Table {
+  TextColumn get id => text()();
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  TextColumn get date => text().withLength(min: 10, max: 10)();
+  IntColumn get mood => integer()();
+  IntColumn get energy => integer()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

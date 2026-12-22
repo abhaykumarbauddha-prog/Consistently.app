@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../focus/presentation/focus_stats_provider.dart';
+import '../../mood/presentation/widgets/mood_insights_card.dart';
 import '../domain/streak_models.dart';
 import 'stats_controller.dart';
 import 'widgets/heatmap_grid.dart';
@@ -134,6 +135,7 @@ class StatsScreen extends ConsumerWidget {
                     ),
                     orElse: () => const SizedBox.shrink(),
                   ),
+                  const MoodInsightsCard(),
                 ],
               ),
             ),

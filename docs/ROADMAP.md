@@ -340,3 +340,20 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 19 tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 20 — Energy and mood check-in
+**Goal:** Private, on-device mood & energy logging with factual Stats summaries (`>= 14` entries).
+
+**Tasks:**
+- [x] Add `mood_logs` table (Drift `schemaVersion = 9`, v8→v9 migration, partial unique index).
+- [x] Implement pure-Dart `MoodInsightsCalculator` (`>= 14` entry threshold, avg energy by weekday, `>=80%` vs `<80%` mood buckets).
+- [x] Add `"How are you today?"` chip, accessible 5-step sheet (icons + labels + semantics), Calendar day edit row, and Stats insights card.
+- [x] Bump backup export/import to `schemaVersion = 9` (imports v1–v9) and update `docs/PRIVACY.md`.
+- [x] Localize Phase 20 strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add insights, migration v8→v9, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 20 tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

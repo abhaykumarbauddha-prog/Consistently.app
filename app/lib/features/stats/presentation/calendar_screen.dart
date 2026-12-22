@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../mood/presentation/mood_providers.dart';
+import '../../mood/presentation/mood_sheet.dart';
 import '../../today/presentation/today_controller.dart';
 import '../domain/local_date.dart';
 import '../domain/streak_engine.dart';
@@ -236,6 +238,7 @@ class _CalendarDayDetailSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rowsAsync = ref.watch(calendarDayRowsProvider(dateKey));
+    final moodAsync = ref.watch(moodForDateStreamProvider(dateKey));
     final actions = ref.read(calendarActionsProvider);
 
     return ConstrainedBox(
@@ -261,6 +264,26 @@ class _CalendarDayDetailSheet extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+          const Divider(height: 1),
+          moodAsync.maybeWhen(
+            data: (mood) => ListTile(
+              dense: true,
+              leading: const Icon(Icons.sentiment_satisfied_outlined, size: 20),
+              title: Text(
+                mood == null
+                    ? 'Log mood & energy'
+                    : 'Mood ${mood.mood}/5 · Energy ${mood.energy}/5',
+              ),
+              trailing: const Icon(Icons.edit_outlined, size: 18),
+              onTap: () => showMoodEnergySheet(
+                context,
+                date: dateKey,
+                initialMood: mood?.mood ?? 3,
+                initialEnergy: mood?.energy ?? 3,
+              ),
+            ),
+            orElse: () => const SizedBox.shrink(),
           ),
           const Divider(height: 1),
           Flexible(

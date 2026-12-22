@@ -52,7 +52,7 @@
   "archivedEmpty": "No archived habits.",
   "settingsDataBackup": "Data & backup",
   "settingsExportJson": "Export JSON backup",
-  "settingsExportJsonSub": "Full versioned backup (schema v8)",
+  "settingsExportJsonSub": "Full versioned backup (schema v9, includes mood logs)",
   "settingsExportCsv": "Export CSV",
   "settingsExportCsvSub": "Logs flattened with habit names",
   "settingsImportJson": "Import JSON backup",
@@ -222,5 +222,43 @@
   "habitCueHint": "After dinner, at my desk",
   "skipWhyTitle": "Before you skip",
   "skipWhyDoIt": "I'll do it",
-  "skipWhySkipAnyway": "Skip anyway"
+  "skipWhySkipAnyway": "Skip anyway",
+  "moodChipLabel": "How are you today?",
+  "moodLoggedLabel": "Mood {mood}/5 · Energy {energy}/5",
+  "@moodLoggedLabel": {
+    "placeholders": {
+      "mood": { "type": "int" },
+      "energy": { "type": "int" }
+    }
+  },
+  "moodSheetTitle": "Mood & energy",
+  "moodLabel": "Mood",
+  "energyLabel": "Energy",
+  "moodSaveButton": "Save",
+  "moodScale1": "Very low",
+  "moodScale2": "Low",
+  "moodScale3": "Okay",
+  "moodScale4": "Good",
+  "moodScale5": "Great",
+  "moodInsightsTitle": "Mood & energy",
+  "moodInsightsNeedMore": "Log {count}/14 days to view mood & energy summaries.",
+  "@moodInsightsNeedMore": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "moodEnergyByWeekday": "Average energy by weekday",
+  "moodHighCompletionBucket": ">=80% habit days ({days}d): {avg}",
+  "@moodHighCompletionBucket": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "avg": { "type": "String" }
+    }
+  },
+  "moodLowCompletionBucket": "<80% habit days ({days}d): {avg}",
+  "@moodLowCompletionBucket": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "avg": { "type": "String" }
+    }
+  },
+  "moodPrivacyNote": "Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data."
 }

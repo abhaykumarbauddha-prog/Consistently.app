@@ -7,6 +7,7 @@ import '../../features/goals/data/goal_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/data/log_repository.dart';
 import '../../features/milestones/data/milestone_repository.dart';
+import '../../features/mood/data/mood_repository.dart';
 import '../../features/settings/data/backup_service.dart';
 import '../../features/settings/data/settings_repository.dart';
 import '../../features/today/data/hard_day_repository.dart';
@@ -70,4 +71,9 @@ final Provider<CheckinRepository> checkinRepositoryProvider =
 final Provider<ExamModeRepository> examModeRepositoryProvider =
     Provider<ExamModeRepository>(
       (Ref ref) => DriftExamModeRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<MoodRepository> moodRepositoryProvider =
+    Provider<MoodRepository>(
+      (Ref ref) => DriftMoodRepository(ref.watch(appDatabaseProvider)),
     );

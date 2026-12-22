@@ -36,6 +36,7 @@ class ImportSummary {
     this.eveningCheckinsImported = 0,
     this.examModesImported = 0,
     this.habitPausesImported = 0,
+    this.moodLogsImported = 0,
   });
 
   final int habitsImported;
@@ -50,17 +51,18 @@ class ImportSummary {
   final int eveningCheckinsImported;
   final int examModesImported;
   final int habitPausesImported;
+  final int moodLogsImported;
 }
 
 /// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 8;
+  static const int currentSchemaVersion = 9;
 
   final AppDatabase _db;
 
-  /// Exports all local tables as versioned JSON.
+  /// Exports all local tables (including personal `moodLogs`) as versioned JSON.
   Future<String> exportJson({DateTime? now}) async {
     final habits = await _db.select(_db.habits).get();
     final logs = await _db.select(_db.habitLogs).get();
@@ -74,6 +76,7 @@ class BackupService {
     final checkins = await _db.select(_db.eveningCheckins).get();
     final examModes = await _db.select(_db.examModes).get();
     final habitPauses = await _db.select(_db.habitPauses).get();
+    final moodLogs = await _db.select(_db.moodLogs).get();
 
     final payload = <String, Object?>{
       'schemaVersion': currentSchemaVersion,
@@ -254,6 +257,19 @@ class BackupService {
             },
           )
           .toList(),
+      'moodLogs': moodLogs
+          .map(
+            (MoodLog ml) => <String, Object?>{
+              'id': ml.id,
+              'date': ml.date,
+              'mood': ml.mood,
+              'energy': ml.energy,
+              'createdAt': ml.createdAt.toUtc().toIso8601String(),
+              'updatedAt': ml.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': ml.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
     };
 
     return const JsonEncoder.withIndent('  ').convert(payload);
@@ -327,6 +343,7 @@ class BackupService {
     final rawCheckins = decoded['eveningCheckins'];
     final rawExamModes = decoded['examModes'];
     final rawHabitPauses = decoded['habitPauses'];
+    final rawMoodLogs = decoded['moodLogs'];
 
     if (rawHabits is! List<dynamic> ||
         rawLogs is! List<dynamic> ||
@@ -380,6 +397,11 @@ class BackupService {
         'habitPauses must be an array when present.',
       );
     }
+    if (rawMoodLogs != null && rawMoodLogs is! List<dynamic>) {
+      throw const BackupValidationException(
+        'moodLogs must be an array when present.',
+      );
+    }
     final focusList = rawFocusSessions is List<dynamic>
         ? rawFocusSessions
         : const <dynamic>[];
@@ -405,9 +427,13 @@ class BackupService {
     final habitPausesList = rawHabitPauses is List<dynamic>
         ? rawHabitPauses
         : const <dynamic>[];
+    final moodLogsList = rawMoodLogs is List<dynamic>
+        ? rawMoodLogs
+        : const <dynamic>[];
 
     return _db.transaction(() async {
       if (mode == ImportMode.replace) {
+        await _db.delete(_db.moodLogs).go();
         await _db.delete(_db.habitPauses).go();
         await _db.delete(_db.examModes).go();
         await _db.delete(_db.eveningCheckins).go();
@@ -667,6 +693,23 @@ class BackupService {
             );
       }
 
+      for (final raw in moodLogsList) {
+        final m = _requireMap(raw, 'moodLog');
+        await _db
+            .into(_db.moodLogs)
+            .insertOnConflictUpdate(
+              MoodLogsCompanion.insert(
+                id: _requireString(m, 'id'),
+                date: _requireString(m, 'date'),
+                mood: m['mood'] as int,
+                energy: m['energy'] as int,
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
       return ImportSummary(
         habitsImported: rawHabits.length,
         logsImported: rawLogs.length,
@@ -680,6 +723,7 @@ class BackupService {
         eveningCheckinsImported: checkinsList.length,
         examModesImported: examModesList.length,
         habitPausesImported: habitPausesList.length,
+        moodLogsImported: moodLogsList.length,
       );
     });
   }
@@ -687,6 +731,7 @@ class BackupService {
   /// Permanently deletes all local data across all tables.
   Future<void> deleteAllData() {
     return _db.transaction(() async {
+      await _db.delete(_db.moodLogs).go();
       await _db.delete(_db.habitPauses).go();
       await _db.delete(_db.examModes).go();
       await _db.delete(_db.eveningCheckins).go();

@@ -69,7 +69,7 @@
 | `settingsArchivedSub` | View, unarchive, or inspect history | देखें, बाहर निकालें या इतिहास जाँचें | `UNVERIFIED` |
 | `archivedEmpty` | No archived habits. | कोई संग्रहीत आदत नहीं है। | `UNVERIFIED` |
 | `settingsExportJson` | Export JSON backup | JSON बैकअप निर्यात करें | `UNVERIFIED` |
-| `settingsExportJsonSub` | Full versioned backup (schema v8) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v8) | `UNVERIFIED` |
+| `settingsExportJsonSub` | Full versioned backup (schema v9, includes mood logs) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v9, मूड लॉग सहित) | `UNVERIFIED` |
 | `settingsExportCsv` | Export CSV | CSV निर्यात करें | `UNVERIFIED` |
 | `settingsExportCsvSub` | Logs flattened with habit names | आदतों के नाम सहित लॉग्स | `UNVERIFIED` |
 | `settingsImportJson` | Import JSON backup | JSON बैकअप आयात करें | `UNVERIFIED` |
@@ -181,3 +181,20 @@
 | `skipWhyTitle` | Before you skip | छोड़ने से पहले | `UNVERIFIED` |
 | `skipWhyDoIt` | I'll do it | मैं इसे करूँगा | `UNVERIFIED` |
 | `skipWhySkipAnyway` | Skip anyway | फिर भी छोड़ें | `UNVERIFIED` |
+| `moodChipLabel` | How are you today? | आज आप कैसा महसूस कर रहे हैं? | `UNVERIFIED` |
+| `moodLoggedLabel` | `Mood {mood}/5 · Energy {energy}/5` | `मूड {mood}/5 · ऊर्जा {energy}/5` | `UNVERIFIED` |
+| `moodSheetTitle` | Mood & energy | मूड और ऊर्जा | `UNVERIFIED` |
+| `moodLabel` | Mood | मूड | `UNVERIFIED` |
+| `energyLabel` | Energy | ऊर्जा | `UNVERIFIED` |
+| `moodSaveButton` | Save | सहेजें | `UNVERIFIED` |
+| `moodScale1` | Very low | बहुत कम | `UNVERIFIED` |
+| `moodScale2` | Low | कम | `UNVERIFIED` |
+| `moodScale3` | Okay | ठीक | `UNVERIFIED` |
+| `moodScale4` | Good | अच्छा | `UNVERIFIED` |
+| `moodScale5` | Great | बहुत अच्छा | `UNVERIFIED` |
+| `moodInsightsTitle` | Mood & energy | मूड और ऊर्जा | `UNVERIFIED` |
+| `moodInsightsNeedMore` | `Log {count}/14 days to view mood & energy summaries.` | `सारांश देखने के लिए {count}/14 दिन दर्ज करें।` | `UNVERIFIED` |
+| `moodEnergyByWeekday` | Average energy by weekday | सप्ताह के दिन अनुसार औसत ऊर्जा | `UNVERIFIED` |
+| `moodHighCompletionBucket` | `>=80% habit days ({days}d): {avg}` | `>=80% आदत दिन ({days} दिन): {avg}` | `UNVERIFIED` |
+| `moodLowCompletionBucket` | `<80% habit days ({days}d): {avg}` | `<80% आदत दिन ({days} दिन): {avg}` | `UNVERIFIED` |
+| `moodPrivacyNote` | Mood and energy logs stay strictly on-device... | मूड और ऊर्जा लॉग केवल डिवाइस पर रहते हैं... | `UNVERIFIED` |

@@ -192,3 +192,8 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 ## 14. Cue ("when and where") & Why Prompts (Phase 19)
 - Optional `cue_text` (max 80 chars, e.g. `"After dinner, at my desk"`) shown as a subtitle on habit cards and Habit Detail.
 - Skip flow: when skipping a habit that has a `why_note`, show a sheet with their why and `"I'll do it"` / `"Skip anyway"` at most once per habit per day. Freeze flow and notification text unchanged.
+
+## 15. Energy & Mood Check-in (Phase 20)
+- Private, on-device-only `mood_logs` (mood `1–5`, energy `1–5`, unique per active date). Included in JSON exports with visible notice; removed by Delete all data; never sent to servers or AI.
+- `"How are you today?"` chip on Today (today only) and editable row in Calendar day detail sheet. Icons + text labels + semantics.
+- Pure-Dart insights card on Stats (requires `>= 14` entries): average energy by weekday, and average mood on `>=80%` vs `<80%` habit completion days with day counts (no causal wording).

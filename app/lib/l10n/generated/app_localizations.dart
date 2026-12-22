@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExportJsonSub.
   ///
   /// In en, this message translates to:
-  /// **'Full versioned backup (schema v8)'**
+  /// **'Full versioned backup (schema v9, includes mood logs)'**
   String get settingsExportJsonSub;
 
   /// No description provided for @settingsExportCsv.
@@ -1159,6 +1159,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip anyway'**
   String get skipWhySkipAnyway;
+
+  /// No description provided for @moodChipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you today?'**
+  String get moodChipLabel;
+
+  /// No description provided for @moodLoggedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood {mood}/5 · Energy {energy}/5'**
+  String moodLoggedLabel(int mood, int energy);
+
+  /// No description provided for @moodSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood & energy'**
+  String get moodSheetTitle;
+
+  /// No description provided for @moodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get moodLabel;
+
+  /// No description provided for @energyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get energyLabel;
+
+  /// No description provided for @moodSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get moodSaveButton;
+
+  /// No description provided for @moodScale1.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get moodScale1;
+
+  /// No description provided for @moodScale2.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get moodScale2;
+
+  /// No description provided for @moodScale3.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodScale3;
+
+  /// No description provided for @moodScale4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodScale4;
+
+  /// No description provided for @moodScale5.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodScale5;
+
+  /// No description provided for @moodInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood & energy'**
+  String get moodInsightsTitle;
+
+  /// No description provided for @moodInsightsNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {count}/14 days to view mood & energy summaries.'**
+  String moodInsightsNeedMore(int count);
+
+  /// No description provided for @moodEnergyByWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'Average energy by weekday'**
+  String get moodEnergyByWeekday;
+
+  /// No description provided for @moodHighCompletionBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'>=80% habit days ({days}d): {avg}'**
+  String moodHighCompletionBucket(int days, String avg);
+
+  /// No description provided for @moodLowCompletionBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'<80% habit days ({days}d): {avg}'**
+  String moodLowCompletionBucket(int days, String avg);
+
+  /// No description provided for @moodPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data.'**
+  String get moodPrivacyNote;
 }
 
 class _AppLocalizationsDelegate

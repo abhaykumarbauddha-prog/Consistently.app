@@ -33,6 +33,7 @@ part 'app_database.g.dart';
     EveningCheckins,
     ExamModes,
     HabitPauses,
+    MoodLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -40,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +62,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_evening_checkins_active_date '
         'ON evening_checkins (date) WHERE deleted_at IS NULL',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_mood_logs_active_date '
+        'ON mood_logs (date) WHERE deleted_at IS NULL',
       );
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -105,6 +110,13 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 8) {
         await m.addColumn(habits, habits.cueText);
+      }
+      if (from < 9) {
+        await m.createTable(moodLogs);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_mood_logs_active_date '
+          'ON mood_logs (date) WHERE deleted_at IS NULL',
+        );
       }
     },
     beforeOpen: (OpeningDetails details) async {

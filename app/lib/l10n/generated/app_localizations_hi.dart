@@ -170,7 +170,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsExportJson => 'JSON बैकअप निर्यात करें';
 
   @override
-  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v8)';
+  String get settingsExportJsonSub =>
+      'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v9, मूड लॉग सहित)';
 
   @override
   String get settingsExportCsv => 'CSV निर्यात करें';
@@ -577,4 +578,64 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get skipWhySkipAnyway => 'फिर भी छोड़ें';
+
+  @override
+  String get moodChipLabel => 'आज आप कैसा महसूस कर रहे हैं?';
+
+  @override
+  String moodLoggedLabel(int mood, int energy) {
+    return 'मूड $mood/5 · ऊर्जा $energy/5';
+  }
+
+  @override
+  String get moodSheetTitle => 'मूड और ऊर्जा';
+
+  @override
+  String get moodLabel => 'मूड';
+
+  @override
+  String get energyLabel => 'ऊर्जा';
+
+  @override
+  String get moodSaveButton => 'सहेजें';
+
+  @override
+  String get moodScale1 => 'बहुत कम';
+
+  @override
+  String get moodScale2 => 'कम';
+
+  @override
+  String get moodScale3 => 'ठीक';
+
+  @override
+  String get moodScale4 => 'अच्छा';
+
+  @override
+  String get moodScale5 => 'बहुत अच्छा';
+
+  @override
+  String get moodInsightsTitle => 'मूड और ऊर्जा';
+
+  @override
+  String moodInsightsNeedMore(int count) {
+    return 'सारांश देखने के लिए $count/14 दिन दर्ज करें।';
+  }
+
+  @override
+  String get moodEnergyByWeekday => 'सप्ताह के दिन अनुसार औसत ऊर्जा';
+
+  @override
+  String moodHighCompletionBucket(int days, String avg) {
+    return '>=80% आदत दिन ($days दिन): $avg';
+  }
+
+  @override
+  String moodLowCompletionBucket(int days, String avg) {
+    return '<80% आदत दिन ($days दिन): $avg';
+  }
+
+  @override
+  String get moodPrivacyNote =>
+      'मूड और ऊर्जा लॉग केवल डिवाइस पर रहते हैं, JSON निर्यात में शामिल होते हैं, और सारा डेटा हटाने पर मिट जाते हैं।';
 }

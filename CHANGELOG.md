@@ -5,6 +5,9 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 20 — Energy & mood check-in:** On-device-only `mood_logs` (`1–5` scale, icons + text + semantics), `"How are you today?"` chip on Today, past-day editing from Calendar, and factual Stats insights card (`>= 14` entries: avg energy by weekday + mood on `>=80%` vs `<80%` completion days). Privacy documented in `docs/PRIVACY.md`.
+- Drift `schemaVersion` bumped from `8` to `9` (`mood_logs` + v8→v9 migration).
+- JSON backup export/import bumped to `schemaVersion: 9` (continues importing v1–v8; `deleteAllData()` clears `mood_logs`).
 - **Phase 19 — Cue & why prompts:** Optional `habits.cue_text` (max 80 chars, e.g. `"After dinner, at my desk"`) displayed on habit cards and Habit Detail, plus a once-per-day skip sheet showing `why_note` (`"I'll do it"` / `"Skip anyway"`). Freeze flow and notification text unchanged.
 - Drift `schemaVersion` bumped from `7` to `8` (`habits.cue_text` + v7→v8 migration).
 - JSON backup export/import bumped to `schemaVersion: 8` (continues importing v1–v7).

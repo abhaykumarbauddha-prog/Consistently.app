@@ -27,3 +27,10 @@
 ## 3. Contact
 
 Replace this placeholder with your real support email before App Store / Play Store submission: `support@consistently.app`
+
+## Mood & energy check-in data (Phase 20)
+- Mood and energy logs (`mood_logs`) are personal data.
+- They stay strictly **on-device** in the local SQLite database.
+- They are **included in JSON backups** (clearly noted in Settings) so you control your own export.
+- They are permanently removed by **Delete all data**.
+- They are **never** sent to any server or AI feature unless an explicit opt-in is added in a future release.

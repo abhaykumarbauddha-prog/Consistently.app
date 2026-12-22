@@ -11,6 +11,7 @@ import 'package:consistently/features/habits/data/habit_repository.dart';
 import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
 import 'package:consistently/features/milestones/data/milestone_repository.dart';
+import 'package:consistently/features/mood/data/mood_repository.dart';
 import 'package:consistently/features/settings/data/backup_service.dart';
 import 'package:consistently/features/settings/data/settings_repository.dart';
 import 'package:consistently/features/today/data/hard_day_repository.dart';
@@ -121,6 +122,13 @@ void main() {
       keepActiveHabitIds: const <String>{},
       now: DateTime.utc(2026, 12, 20),
     );
+    final moodRepo = DriftMoodRepository(db);
+    await moodRepo.upsert(
+      date: '2026-12-20',
+      mood: 4,
+      energy: 5,
+      now: DateTime.utc(2026, 12, 20),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -140,6 +148,7 @@ void main() {
     expect(await db.select(db.eveningCheckins).get(), isEmpty);
     expect(await db.select(db.examModes).get(), isEmpty);
     expect(await db.select(db.habitPauses).get(), isEmpty);
+    expect(await db.select(db.moodLogs).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
@@ -154,6 +163,10 @@ void main() {
     expect(summary.eveningCheckinsImported, 1);
     expect(summary.examModesImported, 1);
     expect(summary.habitPausesImported, 1);
+    expect(summary.moodLogsImported, 1);
+    final restoredMood = await moodRepo.getForDate('2026-12-20');
+    expect(restoredMood?.mood, 4);
+    expect(restoredMood?.energy, 5);
     expect(await hardDayRepo.isHardDay('2026-12-20'), isTrue);
     final restoredMs = await milestoneRepo.getForHabit(habit.id);
     expect(restoredMs.single.rewardText, 'Coffee treat');

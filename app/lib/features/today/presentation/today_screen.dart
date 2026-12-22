@@ -11,6 +11,7 @@ import '../../checkin/presentation/widgets/evening_checkin_prompt_card.dart';
 import '../../exam/presentation/widgets/exam_mode_banner.dart';
 import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../mood/presentation/widgets/mood_today_chip.dart';
 import '../../habits/presentation/habit_form_modal.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../domain/hard_day_policy.dart';
@@ -82,6 +83,7 @@ class TodayScreen extends ConsumerWidget {
                     ..._buildHabitListSections(context, ref, state),
                   const DailyTop3Card(),
                   const EveningCheckinPromptCard(),
+                  const MoodTodayChip(),
                 ],
               ),
             ),
