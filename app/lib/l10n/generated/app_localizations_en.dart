@@ -425,4 +425,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitTinyTargetHint => 'Leave blank to use 1/3 of target (min 1)';
+
+  @override
+  String get milestonesTitle => 'Milestones';
+
+  @override
+  String milestoneDayLabel(int days) {
+    return '$days-day streak';
+  }
+
+  @override
+  String milestoneReachedOn(String date) {
+    return 'Reached on $date';
+  }
+
+  @override
+  String get milestoneUpcoming => 'Upcoming';
+
+  @override
+  String get milestoneRewardLabel => 'Self-set reward (optional)';
+
+  @override
+  String get milestoneEditReward => 'Edit reward';
+
+  @override
+  String get milestoneSave => 'Save';
+
+  @override
+  String get milestoneCelebrationTitle => 'Milestone reached';
+
+  @override
+  String get milestoneCelebrationButton => 'Keep going';
 }

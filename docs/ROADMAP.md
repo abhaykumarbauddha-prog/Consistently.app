@@ -270,3 +270,20 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 15 tests pass; `StreakEngine` unchanged.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 16 — Milestones and self-set rewards
+**Goal:** Lazy streak milestones (7, 21, 30, 66, 100 days) with once-only calm celebration and editable self-set rewards.
+
+**Tasks:**
+- [x] Add `habit_milestones` table (Drift `schemaVersion = 5`, v4→v5 migration, partial unique index).
+- [x] Implement pure-Dart `MilestoneEngine` (jump detection, once-only, today/yesterday celebration window, reward validation).
+- [x] Add `HabitMilestonesSection` on Habit Detail and calm `MilestoneCelebrationSheet` respecting reduce-motion.
+- [x] Bump backup export/import to `schemaVersion = 5` (imports v1–v5, silent on import) and wipe `habit_milestones` in `deleteAllData()`.
+- [x] Localize Milestones strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add engine, repository, migration v4→v5, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 16 tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

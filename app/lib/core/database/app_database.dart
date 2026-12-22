@@ -26,6 +26,7 @@ part 'app_database.g.dart';
     Goals,
     GoalHabits,
     HardDays,
+    HabitMilestones,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -33,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -46,6 +47,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_hard_days_active_date '
         'ON hard_days (date) WHERE deleted_at IS NULL',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_habit_milestones_active_unique '
+        'ON habit_milestones (habit_id, threshold) WHERE deleted_at IS NULL',
       );
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -67,6 +72,13 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_hard_days_active_date '
           'ON hard_days (date) WHERE deleted_at IS NULL',
+        );
+      }
+      if (from < 5) {
+        await m.createTable(habitMilestones);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_habit_milestones_active_unique '
+          'ON habit_milestones (habit_id, threshold) WHERE deleted_at IS NULL',
         );
       }
     },

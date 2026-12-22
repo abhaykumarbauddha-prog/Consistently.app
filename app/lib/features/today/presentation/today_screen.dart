@@ -445,7 +445,7 @@ class _HabitCard extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(AppColors.radiusCard),
         onTap: item.habit.type == HabitType.yesNo
-            ? () => actions.toggleYesNo(item)
+            ? () => actions.toggleYesNo(item, context: context)
             : null,
         onLongPress: () => _showQuickActions(context, ref, item),
         child: Padding(

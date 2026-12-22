@@ -151,5 +151,20 @@
   "hardDayIntroBody": "Some days are rough. Turning on Hard Day lowers count and timed targets for today (your custom tiny target, or 1/3 rounded up, minimum 1). Your streak stays honest and these completions are clearly labeled as hard-day completions. Max 4 per month.",
   "hardDayIntroGotIt": "Got it",
   "habitTinyTargetLabel": "Tiny target (Hard day, optional)",
-  "habitTinyTargetHint": "Leave blank to use 1/3 of target (min 1)"
+  "habitTinyTargetHint": "Leave blank to use 1/3 of target (min 1)",
+  "milestonesTitle": "Milestones",
+  "milestoneDayLabel": "{days}-day streak",
+  "@milestoneDayLabel": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "milestoneReachedOn": "Reached on {date}",
+  "@milestoneReachedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "milestoneUpcoming": "Upcoming",
+  "milestoneRewardLabel": "Self-set reward (optional)",
+  "milestoneEditReward": "Edit reward",
+  "milestoneSave": "Save",
+  "milestoneCelebrationTitle": "Milestone reached",
+  "milestoneCelebrationButton": "Keep going"
 }

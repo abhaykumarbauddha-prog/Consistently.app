@@ -4043,6 +4043,528 @@ class HardDaysCompanion extends UpdateCompanion<HardDay> {
   }
 }
 
+class $HabitMilestonesTable extends HabitMilestones
+    with TableInfo<$HabitMilestonesTable, HabitMilestone> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HabitMilestonesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _habitIdMeta = const VerificationMeta(
+    'habitId',
+  );
+  @override
+  late final GeneratedColumn<String> habitId = GeneratedColumn<String>(
+    'habit_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES habits (id)',
+    ),
+  );
+  static const VerificationMeta _thresholdMeta = const VerificationMeta(
+    'threshold',
+  );
+  @override
+  late final GeneratedColumn<int> threshold = GeneratedColumn<int>(
+    'threshold',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rewardTextMeta = const VerificationMeta(
+    'rewardText',
+  );
+  @override
+  late final GeneratedColumn<String> rewardText = GeneratedColumn<String>(
+    'reward_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reachedOnMeta = const VerificationMeta(
+    'reachedOn',
+  );
+  @override
+  late final GeneratedColumn<String> reachedOn = GeneratedColumn<String>(
+    'reached_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    habitId,
+    threshold,
+    rewardText,
+    reachedOn,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'habit_milestones';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HabitMilestone> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('habit_id')) {
+      context.handle(
+        _habitIdMeta,
+        habitId.isAcceptableOrUnknown(data['habit_id']!, _habitIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_habitIdMeta);
+    }
+    if (data.containsKey('threshold')) {
+      context.handle(
+        _thresholdMeta,
+        threshold.isAcceptableOrUnknown(data['threshold']!, _thresholdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_thresholdMeta);
+    }
+    if (data.containsKey('reward_text')) {
+      context.handle(
+        _rewardTextMeta,
+        rewardText.isAcceptableOrUnknown(data['reward_text']!, _rewardTextMeta),
+      );
+    }
+    if (data.containsKey('reached_on')) {
+      context.handle(
+        _reachedOnMeta,
+        reachedOn.isAcceptableOrUnknown(data['reached_on']!, _reachedOnMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HabitMilestone map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HabitMilestone(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      habitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}habit_id'],
+      )!,
+      threshold: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}threshold'],
+      )!,
+      rewardText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reward_text'],
+      ),
+      reachedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reached_on'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $HabitMilestonesTable createAlias(String alias) {
+    return $HabitMilestonesTable(attachedDatabase, alias);
+  }
+}
+
+class HabitMilestone extends DataClass implements Insertable<HabitMilestone> {
+  final String id;
+  final String habitId;
+  final int threshold;
+  final String? rewardText;
+
+  /// Local calendar day `"YYYY-MM-DD"` when first reached, or null.
+  final String? reachedOn;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const HabitMilestone({
+    required this.id,
+    required this.habitId,
+    required this.threshold,
+    this.rewardText,
+    this.reachedOn,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['habit_id'] = Variable<String>(habitId);
+    map['threshold'] = Variable<int>(threshold);
+    if (!nullToAbsent || rewardText != null) {
+      map['reward_text'] = Variable<String>(rewardText);
+    }
+    if (!nullToAbsent || reachedOn != null) {
+      map['reached_on'] = Variable<String>(reachedOn);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  HabitMilestonesCompanion toCompanion(bool nullToAbsent) {
+    return HabitMilestonesCompanion(
+      id: Value(id),
+      habitId: Value(habitId),
+      threshold: Value(threshold),
+      rewardText: rewardText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rewardText),
+      reachedOn: reachedOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reachedOn),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory HabitMilestone.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HabitMilestone(
+      id: serializer.fromJson<String>(json['id']),
+      habitId: serializer.fromJson<String>(json['habitId']),
+      threshold: serializer.fromJson<int>(json['threshold']),
+      rewardText: serializer.fromJson<String?>(json['rewardText']),
+      reachedOn: serializer.fromJson<String?>(json['reachedOn']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'habitId': serializer.toJson<String>(habitId),
+      'threshold': serializer.toJson<int>(threshold),
+      'rewardText': serializer.toJson<String?>(rewardText),
+      'reachedOn': serializer.toJson<String?>(reachedOn),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  HabitMilestone copyWith({
+    String? id,
+    String? habitId,
+    int? threshold,
+    Value<String?> rewardText = const Value.absent(),
+    Value<String?> reachedOn = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => HabitMilestone(
+    id: id ?? this.id,
+    habitId: habitId ?? this.habitId,
+    threshold: threshold ?? this.threshold,
+    rewardText: rewardText.present ? rewardText.value : this.rewardText,
+    reachedOn: reachedOn.present ? reachedOn.value : this.reachedOn,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  HabitMilestone copyWithCompanion(HabitMilestonesCompanion data) {
+    return HabitMilestone(
+      id: data.id.present ? data.id.value : this.id,
+      habitId: data.habitId.present ? data.habitId.value : this.habitId,
+      threshold: data.threshold.present ? data.threshold.value : this.threshold,
+      rewardText: data.rewardText.present
+          ? data.rewardText.value
+          : this.rewardText,
+      reachedOn: data.reachedOn.present ? data.reachedOn.value : this.reachedOn,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitMilestone(')
+          ..write('id: $id, ')
+          ..write('habitId: $habitId, ')
+          ..write('threshold: $threshold, ')
+          ..write('rewardText: $rewardText, ')
+          ..write('reachedOn: $reachedOn, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    habitId,
+    threshold,
+    rewardText,
+    reachedOn,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HabitMilestone &&
+          other.id == this.id &&
+          other.habitId == this.habitId &&
+          other.threshold == this.threshold &&
+          other.rewardText == this.rewardText &&
+          other.reachedOn == this.reachedOn &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class HabitMilestonesCompanion extends UpdateCompanion<HabitMilestone> {
+  final Value<String> id;
+  final Value<String> habitId;
+  final Value<int> threshold;
+  final Value<String?> rewardText;
+  final Value<String?> reachedOn;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const HabitMilestonesCompanion({
+    this.id = const Value.absent(),
+    this.habitId = const Value.absent(),
+    this.threshold = const Value.absent(),
+    this.rewardText = const Value.absent(),
+    this.reachedOn = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HabitMilestonesCompanion.insert({
+    required String id,
+    required String habitId,
+    required int threshold,
+    this.rewardText = const Value.absent(),
+    this.reachedOn = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       habitId = Value(habitId),
+       threshold = Value(threshold),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<HabitMilestone> custom({
+    Expression<String>? id,
+    Expression<String>? habitId,
+    Expression<int>? threshold,
+    Expression<String>? rewardText,
+    Expression<String>? reachedOn,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (habitId != null) 'habit_id': habitId,
+      if (threshold != null) 'threshold': threshold,
+      if (rewardText != null) 'reward_text': rewardText,
+      if (reachedOn != null) 'reached_on': reachedOn,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HabitMilestonesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? habitId,
+    Value<int>? threshold,
+    Value<String?>? rewardText,
+    Value<String?>? reachedOn,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return HabitMilestonesCompanion(
+      id: id ?? this.id,
+      habitId: habitId ?? this.habitId,
+      threshold: threshold ?? this.threshold,
+      rewardText: rewardText ?? this.rewardText,
+      reachedOn: reachedOn ?? this.reachedOn,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (habitId.present) {
+      map['habit_id'] = Variable<String>(habitId.value);
+    }
+    if (threshold.present) {
+      map['threshold'] = Variable<int>(threshold.value);
+    }
+    if (rewardText.present) {
+      map['reward_text'] = Variable<String>(rewardText.value);
+    }
+    if (reachedOn.present) {
+      map['reached_on'] = Variable<String>(reachedOn.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HabitMilestonesCompanion(')
+          ..write('id: $id, ')
+          ..write('habitId: $habitId, ')
+          ..write('threshold: $threshold, ')
+          ..write('rewardText: $rewardText, ')
+          ..write('reachedOn: $reachedOn, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4053,6 +4575,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GoalsTable goals = $GoalsTable(this);
   late final $GoalHabitsTable goalHabits = $GoalHabitsTable(this);
   late final $HardDaysTable hardDays = $HardDaysTable(this);
+  late final $HabitMilestonesTable habitMilestones = $HabitMilestonesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4065,6 +4590,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     goals,
     goalHabits,
     hardDays,
+    habitMilestones,
   ];
 }
 
@@ -4166,6 +4692,26 @@ final class $$HabitsTableReferences
     ).filter((f) => f.habitId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_goalHabitsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$HabitMilestonesTable, List<HabitMilestone>>
+  _habitMilestonesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.habitMilestones,
+    aliasName: $_aliasNameGenerator(db.habits.id, db.habitMilestones.habitId),
+  );
+
+  $$HabitMilestonesTableProcessedTableManager get habitMilestonesRefs {
+    final manager = $$HabitMilestonesTableTableManager(
+      $_db,
+      $_db.habitMilestones,
+    ).filter((f) => f.habitId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _habitMilestonesRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4340,6 +4886,31 @@ class $$HabitsTableFilterComposer
           }) => $$GoalHabitsTableFilterComposer(
             $db: $db,
             $table: $db.goalHabits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> habitMilestonesRefs(
+    Expression<bool> Function($$HabitMilestonesTableFilterComposer f) f,
+  ) {
+    final $$HabitMilestonesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.habitMilestones,
+      getReferencedColumn: (t) => t.habitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HabitMilestonesTableFilterComposer(
+            $db: $db,
+            $table: $db.habitMilestones,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4601,6 +5172,31 @@ class $$HabitsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> habitMilestonesRefs<T extends Object>(
+    Expression<T> Function($$HabitMilestonesTableAnnotationComposer a) f,
+  ) {
+    final $$HabitMilestonesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.habitMilestones,
+      getReferencedColumn: (t) => t.habitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HabitMilestonesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.habitMilestones,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$HabitsTableTableManager
@@ -4620,6 +5216,7 @@ class $$HabitsTableTableManager
             bool habitLogsRefs,
             bool focusSessionsRefs,
             bool goalHabitsRefs,
+            bool habitMilestonesRefs,
           })
         > {
   $$HabitsTableTableManager(_$AppDatabase db, $HabitsTable table)
@@ -4728,6 +5325,7 @@ class $$HabitsTableTableManager
                 habitLogsRefs = false,
                 focusSessionsRefs = false,
                 goalHabitsRefs = false,
+                habitMilestonesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -4735,6 +5333,7 @@ class $$HabitsTableTableManager
                     if (habitLogsRefs) db.habitLogs,
                     if (focusSessionsRefs) db.focusSessions,
                     if (goalHabitsRefs) db.goalHabits,
+                    if (habitMilestonesRefs) db.habitMilestones,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -4802,6 +5401,27 @@ class $$HabitsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (habitMilestonesRefs)
+                        await $_getPrefetchedData<
+                          Habit,
+                          $HabitsTable,
+                          HabitMilestone
+                        >(
+                          currentTable: table,
+                          referencedTable: $$HabitsTableReferences
+                              ._habitMilestonesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$HabitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).habitMilestonesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.habitId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -4826,6 +5446,7 @@ typedef $$HabitsTableProcessedTableManager =
         bool habitLogsRefs,
         bool focusSessionsRefs,
         bool goalHabitsRefs,
+        bool habitMilestonesRefs,
       })
     >;
 typedef $$HabitLogsTableCreateCompanionBuilder =
@@ -6867,6 +7488,392 @@ typedef $$HardDaysTableProcessedTableManager =
       HardDay,
       PrefetchHooks Function()
     >;
+typedef $$HabitMilestonesTableCreateCompanionBuilder =
+    HabitMilestonesCompanion Function({
+      required String id,
+      required String habitId,
+      required int threshold,
+      Value<String?> rewardText,
+      Value<String?> reachedOn,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$HabitMilestonesTableUpdateCompanionBuilder =
+    HabitMilestonesCompanion Function({
+      Value<String> id,
+      Value<String> habitId,
+      Value<int> threshold,
+      Value<String?> rewardText,
+      Value<String?> reachedOn,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$HabitMilestonesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $HabitMilestonesTable, HabitMilestone> {
+  $$HabitMilestonesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $HabitsTable _habitIdTable(_$AppDatabase db) => db.habits.createAlias(
+    $_aliasNameGenerator(db.habitMilestones.habitId, db.habits.id),
+  );
+
+  $$HabitsTableProcessedTableManager get habitId {
+    final $_column = $_itemColumn<String>('habit_id')!;
+
+    final manager = $$HabitsTableTableManager(
+      $_db,
+      $_db.habits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_habitIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HabitMilestonesTableFilterComposer
+    extends Composer<_$AppDatabase, $HabitMilestonesTable> {
+  $$HabitMilestonesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get threshold => $composableBuilder(
+    column: $table.threshold,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rewardText => $composableBuilder(
+    column: $table.rewardText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reachedOn => $composableBuilder(
+    column: $table.reachedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$HabitsTableFilterComposer get habitId {
+    final $$HabitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.habitId,
+      referencedTable: $db.habits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HabitsTableFilterComposer(
+            $db: $db,
+            $table: $db.habits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HabitMilestonesTableOrderingComposer
+    extends Composer<_$AppDatabase, $HabitMilestonesTable> {
+  $$HabitMilestonesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get threshold => $composableBuilder(
+    column: $table.threshold,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rewardText => $composableBuilder(
+    column: $table.rewardText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reachedOn => $composableBuilder(
+    column: $table.reachedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$HabitsTableOrderingComposer get habitId {
+    final $$HabitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.habitId,
+      referencedTable: $db.habits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HabitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.habits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HabitMilestonesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HabitMilestonesTable> {
+  $$HabitMilestonesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get threshold =>
+      $composableBuilder(column: $table.threshold, builder: (column) => column);
+
+  GeneratedColumn<String> get rewardText => $composableBuilder(
+    column: $table.rewardText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reachedOn =>
+      $composableBuilder(column: $table.reachedOn, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$HabitsTableAnnotationComposer get habitId {
+    final $$HabitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.habitId,
+      referencedTable: $db.habits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HabitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.habits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HabitMilestonesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HabitMilestonesTable,
+          HabitMilestone,
+          $$HabitMilestonesTableFilterComposer,
+          $$HabitMilestonesTableOrderingComposer,
+          $$HabitMilestonesTableAnnotationComposer,
+          $$HabitMilestonesTableCreateCompanionBuilder,
+          $$HabitMilestonesTableUpdateCompanionBuilder,
+          (HabitMilestone, $$HabitMilestonesTableReferences),
+          HabitMilestone,
+          PrefetchHooks Function({bool habitId})
+        > {
+  $$HabitMilestonesTableTableManager(
+    _$AppDatabase db,
+    $HabitMilestonesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HabitMilestonesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HabitMilestonesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HabitMilestonesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> habitId = const Value.absent(),
+                Value<int> threshold = const Value.absent(),
+                Value<String?> rewardText = const Value.absent(),
+                Value<String?> reachedOn = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HabitMilestonesCompanion(
+                id: id,
+                habitId: habitId,
+                threshold: threshold,
+                rewardText: rewardText,
+                reachedOn: reachedOn,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String habitId,
+                required int threshold,
+                Value<String?> rewardText = const Value.absent(),
+                Value<String?> reachedOn = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HabitMilestonesCompanion.insert(
+                id: id,
+                habitId: habitId,
+                threshold: threshold,
+                rewardText: rewardText,
+                reachedOn: reachedOn,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$HabitMilestonesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({habitId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (habitId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.habitId,
+                                referencedTable:
+                                    $$HabitMilestonesTableReferences
+                                        ._habitIdTable(db),
+                                referencedColumn:
+                                    $$HabitMilestonesTableReferences
+                                        ._habitIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HabitMilestonesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HabitMilestonesTable,
+      HabitMilestone,
+      $$HabitMilestonesTableFilterComposer,
+      $$HabitMilestonesTableOrderingComposer,
+      $$HabitMilestonesTableAnnotationComposer,
+      $$HabitMilestonesTableCreateCompanionBuilder,
+      $$HabitMilestonesTableUpdateCompanionBuilder,
+      (HabitMilestone, $$HabitMilestonesTableReferences),
+      HabitMilestone,
+      PrefetchHooks Function({bool habitId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6885,4 +7892,6 @@ class $AppDatabaseManager {
       $$GoalHabitsTableTableManager(_db, _db.goalHabits);
   $$HardDaysTableTableManager get hardDays =>
       $$HardDaysTableTableManager(_db, _db.hardDays);
+  $$HabitMilestonesTableTableManager get habitMilestones =>
+      $$HabitMilestonesTableTableManager(_db, _db.habitMilestones);
 }

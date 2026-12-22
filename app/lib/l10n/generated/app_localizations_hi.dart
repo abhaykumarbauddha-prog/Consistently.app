@@ -426,4 +426,35 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get habitTinyTargetHint =>
       'लक्ष्य का 1/3 (न्यूनतम 1) उपयोग करने के लिए खाली छोड़ें';
+
+  @override
+  String get milestonesTitle => 'मील के पत्थर';
+
+  @override
+  String milestoneDayLabel(int days) {
+    return '$days-दिन की स्ट्रीक';
+  }
+
+  @override
+  String milestoneReachedOn(String date) {
+    return '$date को पूर्ण';
+  }
+
+  @override
+  String get milestoneUpcoming => 'आगामी';
+
+  @override
+  String get milestoneRewardLabel => 'स्व-निर्धारित इनाम (वैकल्पिक)';
+
+  @override
+  String get milestoneEditReward => 'इनाम संपादित करें';
+
+  @override
+  String get milestoneSave => 'सहेजें';
+
+  @override
+  String get milestoneCelebrationTitle => 'मील का पत्थर हासिल';
+
+  @override
+  String get milestoneCelebrationButton => 'आगे बढ़ते रहें';
 }

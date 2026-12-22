@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../milestones/presentation/habit_milestones_section.dart';
 import '../../stats/domain/local_date.dart';
 import '../../today/presentation/today_controller.dart';
 import '../domain/habit_enums.dart';
@@ -208,6 +209,8 @@ class HabitDetailScreen extends ConsumerWidget {
                       );
                     },
                   ),
+                  const SizedBox(height: 20),
+                  HabitMilestonesSection(habitId: habit.id),
                 ],
               ),
             ),

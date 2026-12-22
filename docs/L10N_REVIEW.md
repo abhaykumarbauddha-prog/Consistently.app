@@ -135,3 +135,12 @@
 | `hardDayIntroGotIt` | Got it | समझ गया | `UNVERIFIED` |
 | `habitTinyTargetLabel` | Tiny target (Hard day, optional) | छोटा लक्ष्य (कठिन दिन, वैकल्पिक) | `UNVERIFIED` |
 | `habitTinyTargetHint` | Leave blank to use 1/3 of target (min 1) | लक्ष्य का 1/3 (न्यूनतम 1) उपयोग करने के लिए खाली छोड़ें | `UNVERIFIED` |
+| `milestonesTitle` | Milestones | मील के पत्थर | `UNVERIFIED` |
+| `milestoneDayLabel` | `{days}-day streak` | `{days}-दिन की स्ट्रीक` | `UNVERIFIED` |
+| `milestoneReachedOn` | `Reached on {date}` | `{date} को पूर्ण` | `UNVERIFIED` |
+| `milestoneUpcoming` | Upcoming | आगामी | `UNVERIFIED` |
+| `milestoneRewardLabel` | Self-set reward (optional) | स्व-निर्धारित इनाम (वैकल्पिक) | `UNVERIFIED` |
+| `milestoneEditReward` | Edit reward | इनाम संपादित करें | `UNVERIFIED` |
+| `milestoneSave` | Save | सहेजें | `UNVERIFIED` |
+| `milestoneCelebrationTitle` | Milestone reached | मील का पत्थर हासिल | `UNVERIFIED` |
+| `milestoneCelebrationButton` | Keep going | आगे बढ़ते रहें | `UNVERIFIED` |

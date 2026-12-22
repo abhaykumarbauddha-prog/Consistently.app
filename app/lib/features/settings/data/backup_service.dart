@@ -29,6 +29,7 @@ class ImportSummary {
     this.goalsImported = 0,
     this.goalHabitsImported = 0,
     this.hardDaysImported = 0,
+    this.milestonesImported = 0,
   });
 
   final int habitsImported;
@@ -38,17 +39,18 @@ class ImportSummary {
   final int goalsImported;
   final int goalHabitsImported;
   final int hardDaysImported;
+  final int milestonesImported;
 }
 
 /// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 4;
+  static const int currentSchemaVersion = 5;
 
   final AppDatabase _db;
 
-  /// Exports all habits, logs, settings, focus sessions, goals, and hard days.
+  /// Exports all local tables as versioned JSON.
   Future<String> exportJson({DateTime? now}) async {
     final habits = await _db.select(_db.habits).get();
     final logs = await _db.select(_db.habitLogs).get();
@@ -57,6 +59,7 @@ class BackupService {
     final goals = await _db.select(_db.goals).get();
     final goalHabits = await _db.select(_db.goalHabits).get();
     final hardDays = await _db.select(_db.hardDays).get();
+    final milestones = await _db.select(_db.habitMilestones).get();
 
     final payload = <String, Object?>{
       'schemaVersion': currentSchemaVersion,
@@ -167,6 +170,20 @@ class BackupService {
             },
           )
           .toList(),
+      'habitMilestones': milestones
+          .map(
+            (HabitMilestone m) => <String, Object?>{
+              'id': m.id,
+              'habitId': m.habitId,
+              'threshold': m.threshold,
+              'rewardText': m.rewardText,
+              'reachedOn': m.reachedOn,
+              'createdAt': m.createdAt.toUtc().toIso8601String(),
+              'updatedAt': m.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': m.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
     };
 
     return const JsonEncoder.withIndent('  ').convert(payload);
@@ -225,9 +242,10 @@ class BackupService {
     if (version != 1 &&
         version != 2 &&
         version != 3 &&
+        version != 4 &&
         version != currentSchemaVersion) {
       throw BackupValidationException(
-        'Unsupported backup schema version: $version (expected 1, 2, 3, or $currentSchemaVersion).',
+        'Unsupported backup schema version: $version (expected 1..$currentSchemaVersion).',
       );
     }
 
@@ -238,6 +256,7 @@ class BackupService {
     final rawGoals = decoded['goals'];
     final rawGoalHabits = decoded['goalHabits'];
     final rawHardDays = decoded['hardDays'];
+    final rawMilestones = decoded['habitMilestones'];
 
     if (rawHabits is! List<dynamic> ||
         rawLogs is! List<dynamic> ||
@@ -266,6 +285,11 @@ class BackupService {
         'hardDays must be an array when present.',
       );
     }
+    if (rawMilestones != null && rawMilestones is! List<dynamic>) {
+      throw const BackupValidationException(
+        'habitMilestones must be an array when present.',
+      );
+    }
     final focusList = rawFocusSessions is List<dynamic>
         ? rawFocusSessions
         : const <dynamic>[];
@@ -276,9 +300,13 @@ class BackupService {
     final hardDaysList = rawHardDays is List<dynamic>
         ? rawHardDays
         : const <dynamic>[];
+    final milestonesList = rawMilestones is List<dynamic>
+        ? rawMilestones
+        : const <dynamic>[];
 
     return _db.transaction(() async {
       if (mode == ImportMode.replace) {
+        await _db.delete(_db.habitMilestones).go();
         await _db.delete(_db.hardDays).go();
         await _db.delete(_db.goalHabits).go();
         await _db.delete(_db.goals).go();
@@ -437,6 +465,25 @@ class BackupService {
             );
       }
 
+      // Imported milestones are stored silently (no celebration triggered).
+      for (final raw in milestonesList) {
+        final m = _requireMap(raw, 'habitMilestone');
+        await _db
+            .into(_db.habitMilestones)
+            .insertOnConflictUpdate(
+              HabitMilestonesCompanion.insert(
+                id: _requireString(m, 'id'),
+                habitId: _requireString(m, 'habitId'),
+                threshold: m['threshold'] as int,
+                rewardText: Value<String?>(m['rewardText'] as String?),
+                reachedOn: Value<String?>(m['reachedOn'] as String?),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
       return ImportSummary(
         habitsImported: rawHabits.length,
         logsImported: rawLogs.length,
@@ -445,6 +492,7 @@ class BackupService {
         goalsImported: goalsList.length,
         goalHabitsImported: goalHabitsList.length,
         hardDaysImported: hardDaysList.length,
+        milestonesImported: milestonesList.length,
       );
     });
   }
@@ -452,6 +500,7 @@ class BackupService {
   /// Permanently deletes all local data across all tables.
   Future<void> deleteAllData() {
     return _db.transaction(() async {
+      await _db.delete(_db.habitMilestones).go();
       await _db.delete(_db.hardDays).go();
       await _db.delete(_db.goalHabits).go();
       await _db.delete(_db.goals).go();

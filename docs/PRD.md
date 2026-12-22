@@ -171,3 +171,9 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - Effective target on a hard day: `tiny_target` if set, else `max(1, ceil(target_value / 3))` for count & timed habits (`yes_no` unchanged).
 - Reaches reduced target but not full target → `status = done, tiny = true`. Streak engine is **unchanged**.
 - Honesty: heatmap tooltip, calendar day sheet, and screen-reader labels explicitly say `"Done (hard day)"`. Stats display `"Hard-day completions"`.
+
+## 11. Milestones & Self-Set Rewards (Phase 16)
+- Streak thresholds: **7, 21, 30, 66, and 100 days** (`habit_milestones`, created lazily).
+- Each threshold is celebrated at most **once per habit, ever** (even after a streak reset).
+- Backfilled edits (older than yesterday) and data imports mark reached thresholds silently.
+- Optional self-set reward text (max 80 chars) per threshold on Habit Detail, shown in the calm celebration sheet (built-in Flutter animations only, skipped when reduce-motion is enabled).

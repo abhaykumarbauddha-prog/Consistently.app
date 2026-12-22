@@ -1,9 +1,11 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../habits/data/habit_repository.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../milestones/presentation/milestone_celebration_sheet.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../stats/domain/local_date.dart';
 import '../../stats/domain/streak_engine.dart';
@@ -181,7 +183,58 @@ class TodayActions {
 
   String get _today => _ref.read(todayDateProvider);
 
-  Future<void> toggleYesNo(TodayHabitItem item) async {
+  Future<void> _checkMilestones(
+    TodayHabitItem item,
+    BuildContext? context,
+  ) async {
+    final habit = item.habit;
+    final logRepo = _ref.read(logRepositoryProvider);
+    final earliest = LocalDate.format(habit.createdAt.toLocal());
+    final logs = await logRepo.getLogsInRange(
+      startDate: earliest,
+      endDate: _today,
+      habitId: habit.id,
+    );
+    final entries = logs
+        .map(
+          (HabitLog l) =>
+              HabitLogEntry(date: l.date, status: l.status, value: l.value),
+        )
+        .toList(growable: false);
+    final newStats = StreakEngine.compute(
+      HabitScheduleInput(
+        id: habit.id,
+        scheduleType: habit.scheduleType,
+        scheduleDays: habit.scheduleDays,
+        timesPerWeek: habit.timesPerWeek,
+        createdDate: earliest,
+        targetValue: habit.targetValue,
+      ),
+      entries,
+      today: _today,
+    );
+    final eval = await _ref
+        .read(habitMilestoneRepositoryProvider)
+        .evaluateAndRecord(
+          habitId: habit.id,
+          previousStreak: item.stats.currentStreak,
+          newStreak: newStats.currentStreak,
+          editedDate: _today,
+          today: _today,
+        );
+    if (eval.shouldCelebrate &&
+        eval.newlyReached.isNotEmpty &&
+        context != null &&
+        context.mounted) {
+      await showMilestoneCelebrationSheet(
+        context,
+        habitName: habit.name,
+        milestones: eval.newlyReached,
+      );
+    }
+  }
+
+  Future<void> toggleYesNo(TodayHabitItem item, {BuildContext? context}) async {
     final logRepo = _ref.read(logRepositoryProvider);
     if (item.isDone) {
       await logRepo.removeLog(habitId: item.habit.id, date: _today);
@@ -193,10 +246,17 @@ class TodayActions {
         value: 1,
         note: item.note,
       );
+      if (context != null && context.mounted) {
+        await _checkMilestones(item, context);
+      }
     }
   }
 
-  Future<void> setNumericValue(TodayHabitItem item, int rawValue) async {
+  Future<void> setNumericValue(
+    TodayHabitItem item,
+    int rawValue, {
+    BuildContext? context,
+  }) async {
     final value = rawValue < 0 ? 0 : rawValue;
     final logRepo = _ref.read(logRepositoryProvider);
     if (value == 0) {
@@ -223,6 +283,11 @@ class TodayActions {
       value: value,
       note: item.note,
     );
+    if (evaluated.status == HabitLogStatus.done &&
+        context != null &&
+        context.mounted) {
+      await _checkMilestones(item, context);
+    }
   }
 
   /// Toggles Hard Day for today. Returns `false` if blocked by the monthly cap.

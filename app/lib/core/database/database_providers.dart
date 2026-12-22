@@ -4,6 +4,7 @@ import '../../features/focus/data/focus_repository.dart';
 import '../../features/goals/data/goal_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/data/log_repository.dart';
+import '../../features/milestones/data/milestone_repository.dart';
 import '../../features/settings/data/backup_service.dart';
 import '../../features/settings/data/settings_repository.dart';
 import '../../features/today/data/hard_day_repository.dart';
@@ -51,4 +52,10 @@ final Provider<GoalRepository> goalRepositoryProvider =
 final Provider<HardDayRepository> hardDayRepositoryProvider =
     Provider<HardDayRepository>(
       (Ref ref) => DriftHardDayRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<HabitMilestoneRepository> habitMilestoneRepositoryProvider =
+    Provider<HabitMilestoneRepository>(
+      (Ref ref) =>
+          DriftHabitMilestoneRepository(ref.watch(appDatabaseProvider)),
     );

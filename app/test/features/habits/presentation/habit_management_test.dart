@@ -7,6 +7,7 @@ import 'package:consistently/features/habits/domain/habit_enums.dart';
 import 'package:consistently/features/habits/presentation/habit_detail_screen.dart';
 import 'package:consistently/features/habits/presentation/habit_form_modal.dart';
 import 'package:consistently/features/today/presentation/today_controller.dart';
+import 'package:consistently/l10n/generated/app_localizations.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -131,6 +132,8 @@ void main() {
         ].cast(),
         child: MaterialApp(
           theme: AppTheme.dark,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: HabitDetailScreen(habitId: habit.id),
         ),
       ),

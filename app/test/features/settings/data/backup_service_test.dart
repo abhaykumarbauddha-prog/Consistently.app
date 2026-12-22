@@ -7,6 +7,7 @@ import 'package:consistently/features/goals/data/goal_repository.dart';
 import 'package:consistently/features/habits/data/habit_repository.dart';
 import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
+import 'package:consistently/features/milestones/data/milestone_repository.dart';
 import 'package:consistently/features/settings/data/backup_service.dart';
 import 'package:consistently/features/settings/data/settings_repository.dart';
 import 'package:consistently/features/today/data/hard_day_repository.dart';
@@ -81,6 +82,21 @@ void main() {
     );
     final hardDayRepo = DriftHardDayRepository(db);
     await hardDayRepo.enable('2026-12-20', now: DateTime.utc(2026, 12, 20));
+    final milestoneRepo = DriftHabitMilestoneRepository(db);
+    await milestoneRepo.setRewardText(
+      habitId: habit.id,
+      threshold: 7,
+      rewardText: 'Coffee treat',
+      now: DateTime.utc(2026, 12, 20),
+    );
+    await milestoneRepo.evaluateAndRecord(
+      habitId: habit.id,
+      previousStreak: 6,
+      newStreak: 7,
+      editedDate: '2026-12-20',
+      today: '2026-12-20',
+      now: DateTime.utc(2026, 12, 20),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -95,6 +111,7 @@ void main() {
     expect(await db.select(db.goals).get(), isEmpty);
     expect(await db.select(db.goalHabits).get(), isEmpty);
     expect(await db.select(db.hardDays).get(), isEmpty);
+    expect(await db.select(db.habitMilestones).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
@@ -104,7 +121,11 @@ void main() {
     expect(summary.goalsImported, 1);
     expect(summary.goalHabitsImported, 1);
     expect(summary.hardDaysImported, 1);
+    expect(summary.milestonesImported, 1);
     expect(await hardDayRepo.isHardDay('2026-12-20'), isTrue);
+    final restoredMs = await milestoneRepo.getForHabit(habit.id);
+    expect(restoredMs.single.rewardText, 'Coffee treat');
+    expect(restoredMs.single.reachedOn, '2026-12-20');
 
     final restoredGoal = await goalRepo.getById(goal.id);
     expect(restoredGoal?.title, 'Finish Semester');

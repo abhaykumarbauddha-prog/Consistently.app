@@ -5,6 +5,10 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 16 — Milestones & self-set rewards:** Streak thresholds `7, 21, 30, 66, 100` days (`habit_milestones`, created lazily). Once-only calm celebration sheet respecting reduce-motion; silent marking on backfill/import; editable rewards (max 80 chars) on Habit Detail.
+- Drift `schemaVersion` bumped from `4` to `5` (`habit_milestones` + v4→v5 migration).
+- JSON backup export/import bumped to `schemaVersion: 5` (continues importing v1–v4) and `deleteAllData()` clears `habit_milestones`.
+- English/Hindi Milestones localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
 - **Phase 15 — Hard Day mode (anti-guilt):** Toggle on Today header (max 4/month, first-time explanation sheet) lowers count/timed targets to custom `tiny_target` or `max(1, ceil(target / 3))`. Logs meeting the reduced target set `status = done, tiny = true` while `StreakEngine` remains unchanged. Heatmap tooltips, calendar day sheet, and screen-reader labels honestly show `"Done (hard day)"`; Stats tracks `"Hard-day completions"`.
 - Drift `schemaVersion` bumped from `3` to `4` (`habits.tiny_target`, `habit_logs.tiny`, `hard_days` + v3→v4 migration).
 - JSON backup export/import bumped to `schemaVersion: 4` (continues importing v1–v3 backups) and `deleteAllData()` clears `hard_days`.

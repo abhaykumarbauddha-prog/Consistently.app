@@ -149,3 +149,24 @@ class HardDays extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
+
+/// Streak milestones and self-set rewards per habit (Phase 16).
+///
+/// Rows are created lazily. Uniqueness on non-deleted `(habit_id, threshold)`
+/// is enforced via partial SQLite unique index
+/// `idx_habit_milestones_active_unique`.
+class HabitMilestones extends Table {
+  TextColumn get id => text()();
+  TextColumn get habitId => text().references(Habits, #id)();
+  IntColumn get threshold => integer()();
+  TextColumn get rewardText => text().nullable()();
+
+  /// Local calendar day `"YYYY-MM-DD"` when first reached, or null.
+  TextColumn get reachedOn => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

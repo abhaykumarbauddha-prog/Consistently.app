@@ -883,6 +883,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave blank to use 1/3 of target (min 1)'**
   String get habitTinyTargetHint;
+
+  /// No description provided for @milestonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestonesTitle;
+
+  /// No description provided for @milestoneDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day streak'**
+  String milestoneDayLabel(int days);
+
+  /// No description provided for @milestoneReachedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached on {date}'**
+  String milestoneReachedOn(String date);
+
+  /// No description provided for @milestoneUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get milestoneUpcoming;
+
+  /// No description provided for @milestoneRewardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-set reward (optional)'**
+  String get milestoneRewardLabel;
+
+  /// No description provided for @milestoneEditReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reward'**
+  String get milestoneEditReward;
+
+  /// No description provided for @milestoneSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get milestoneSave;
+
+  /// No description provided for @milestoneCelebrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone reached'**
+  String get milestoneCelebrationTitle;
+
+  /// No description provided for @milestoneCelebrationButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get milestoneCelebrationButton;
 }
 
 class _AppLocalizationsDelegate
