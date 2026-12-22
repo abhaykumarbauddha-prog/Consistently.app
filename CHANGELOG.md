@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to **Consistently** are documented here.
+
+## [0.1.0+1] — 2026-12-22 (Initial Beta)
+
+### Added
+- Offline-first Drift/SQLite data layer (`habits`, `habit_logs`, `settings`) with UUID primary keys, soft deletes, `YYYY-MM-DD` date strings, and unique `(habit_id, date)` constraint.
+- Pure-Dart streak & stats engine supporting daily, weekday, and `times_per_week` schedules, skip days, 2/month freeze cap, leap days, pending today, and bounce-back detection.
+- Today screen with one-tap `yes_no`, inline `count` stepper, `timed` minutes input, quick actions sheet (skip/freeze/note), bounce-back banner, starter habits empty state, and drag-to-reorder.
+- Habit management: Add/Edit form modal (sheet on mobile, dialog on desktop), live preview card, 6 presets (including AKTU exam prep), Habit Detail screen, archive/unarchive, and delete confirmation.
+- Stats & Calendar screens: plain-grid 90-day color-blind-safe heatmap, 7/30/90 completion rates, best/worst weekday, month calendar with editable day detail sheet.
+- Smart local reminder planner (`ReminderPlanner`) capped at **64 nearest upcoming slots** for iOS compatibility, deterministic FNV-1a IDs, and Android `POST_NOTIFICATIONS` + reboot receiver manifest setup.
+- Settings, versioned JSON backup (`schemaVersion: 1`), RFC-4180 CSV export, strictly validated transactional JSON import (merge/replace), and double-confirmed wipe.
+- 3-screen skippable onboarding + English/Hindi `gen-l10n` ARBs (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`) + 200% text scaling checks.
+- Desktop quick-log module (`tray_manager`, `window_manager`, configurable conflict-safe `hotkey_manager` shortcut defaulting to `Cmd/Ctrl + Shift + K`) and mobile widget bridge (`home_widget`).
+- Feature-flagged (`ENABLE_CLOUD_SYNC=false`, `ENABLE_AI=false`) design specs and pure-Dart engines for optional sync, challenges, and opt-in AI.
+- Automated PR CI workflow and tag-based multi-platform release workflow.
+
+### Known Unverified Items
+- Native device runtime QA pending on macOS, Android, iOS, Windows, and Linux.
+- Human review pending for machine-drafted Hindi translations.
+- Brand icon (`assets/brand/icon.png`) and native splash generation pending final artwork.
