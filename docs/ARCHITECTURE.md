@@ -139,3 +139,4 @@ test/
 4. **Honesty over gamification:** Unlogged scheduled past days are always rendered as missed. Freezes are capped at 2 per habit per calendar month.
 5. **Security for AI (Phase 12):** AI calls go through our own backend so API keys are never bundled inside the Flutter client.
 6. **Exact packages via CLI:** Packages are added with `flutter pub add <name>` rather than hand-typed versions.
+7. **Drift `schemaVersion = 2` (Phase 13):** Added `focus_sessions` (`id`, `habit_id` nullable FK to `habits`, `started_at` UTC, `planned_seconds`, `actual_seconds`, `status` [`running` | `completed` | `stopped_early`], `distraction_count`, `local_date` `"YYYY-MM-DD"`, `created_at`, `updated_at`, `deleted_at`). Backup export/import bumped to `schemaVersion = 2` while retaining backwards-compatible import of v1 backups. Pure-Dart `FocusSessionStateMachine` lives in `lib/features/focus/domain/`.

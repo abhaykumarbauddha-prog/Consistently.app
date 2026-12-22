@@ -10,6 +10,7 @@ import 'package:consistently/features/stats/presentation/calendar_screen.dart';
 import 'package:consistently/features/stats/presentation/stats_screen.dart';
 import 'package:consistently/features/stats/presentation/widgets/heatmap_grid.dart';
 import 'package:consistently/features/today/presentation/today_controller.dart';
+import 'package:consistently/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -88,7 +89,12 @@ void main() {
             appDatabaseProvider.overrideWithValue(db),
             todayDateProvider.overrideWithValue(today),
           ].cast(),
-          child: MaterialApp(theme: AppTheme.dark, home: const StatsScreen()),
+          child: MaterialApp(
+            theme: AppTheme.dark,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const StatsScreen(),
+          ),
         ),
       );
       await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../features/focus/domain/focus_enums.dart';
 import '../../features/habits/domain/habit_enums.dart';
 import 'converters.dart';
 import 'tables.dart';
@@ -16,13 +17,13 @@ part 'app_database.g.dart';
 /// - Preserve soft-delete (`deleted_at`) and UUID primary keys across migrations
 ///   so Phase 10 sync remains backwards-compatible.
 /// - Add a migration test in `test/core/database/` for each new schema version.
-@DriftDatabase(tables: <Type>[Habits, HabitLogs, Settings])
+@DriftDatabase(tables: <Type>[Habits, HabitLogs, Settings, FocusSessions])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -30,8 +31,9 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
     },
     onUpgrade: (Migrator m, int from, int to) async {
-      // No upgrades yet. Future schema changes belong here as:
-      // if (from < 2) { ... }
+      if (from < 2) {
+        await m.createTable(focusSessions);
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');

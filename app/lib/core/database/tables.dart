@@ -67,3 +67,28 @@ class Settings extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{key};
 }
+
+/// Focus sessions (Pomodoro) optionally linked to a timed habit.
+///
+/// Always carries UUID PK, `created_at`, `updated_at`, and nullable
+/// `deleted_at` so future cloud sync stays compatible.
+class FocusSessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get habitId => text().nullable().references(Habits, #id)();
+
+  /// UTC timestamp when the session started.
+  DateTimeColumn get startedAt => dateTime()();
+  IntColumn get plannedSeconds => integer()();
+  IntColumn get actualSeconds => integer().nullable()();
+  TextColumn get status => text().map(const FocusSessionStatusConverter())();
+  IntColumn get distractionCount => integer().withDefault(const Constant(0))();
+
+  /// Local calendar day (`"YYYY-MM-DD"`) when the session started.
+  TextColumn get localDate => text().withLength(min: 10, max: 10)();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

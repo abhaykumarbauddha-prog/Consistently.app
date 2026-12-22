@@ -41,3 +41,9 @@ Verified against `flutter_local_notifications` documentation on `pub.dev` before
 - [ ] **Android:** Reboot device with a scheduled reminder and confirm `ScheduledNotificationBootReceiver` restores it. (`UNVERIFIED`)
 - [ ] **iOS:** Verify 64-notification cap holds when 15+ daily habits have reminders. (`UNVERIFIED` on device; unit-tested in `reminder_planner_test.dart`)
 - [ ] **Linux:** Confirm planner safely no-ops without crashing. (`UNVERIFIED`)
+
+## Focus Sessions (Phase 13)
+
+- End-of-session notifications reuse the existing `flutter_local_notifications` plugin setup.
+- `ReminderPlanner` behavior (7-day habit reminders, 64-slot iOS cap, deterministic FNV-1a IDs) is **unchanged**.
+- On platforms where scheduled notifications are unsupported (Linux, Web), Focus Sessions rely on the in-app wall-clock finish screen and overdue auto-completion on launch (`finalizeOverdueRunningSession`).

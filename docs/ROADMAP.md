@@ -218,3 +218,21 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 - All AI features are strictly opt-in and off by default.
 - Zero provider API keys exist inside client code.
 - App remains fully functional when offline or with AI disabled.
+
+---
+
+## Phase 13 — Focus Sessions (Pomodoro linked to habits)
+**Goal:** Wall-clock Pomodoro focus sessions optionally linked to timed habits, with automatic minute crediting and stats summary.
+
+**Tasks:**
+- [x] Add `focus_sessions` table (Drift `schemaVersion = 2`), migration from v1, and `FocusRepository`.
+- [x] Implement pure-Dart `FocusSessionStateMachine` (`25/5`, `50/10`, custom `5–180` min, wall-clock remaining, overdue restore, distraction count, midnight `localDate`).
+- [x] Credit `round(actual/60)` minutes (`>= 60s`) to linked timed habit inside a transaction and mark `done` at target.
+- [x] Add Focus screen (opened from Today AppBar) and Stats summary card.
+- [x] Bump backup export/import to `schemaVersion = 2` (backwards-compatible with v1) and wipe `focus_sessions` in `deleteAllData()`.
+- [x] Localize Focus strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add state machine, repository, migration v1→v2, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 13 unit, repository, migration, and backup tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

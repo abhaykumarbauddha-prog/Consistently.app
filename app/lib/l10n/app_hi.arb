@@ -77,5 +77,22 @@
   "onboardingRemindersBody": "निर्धारित आदतों को याद रखने के लिए स्थानीय रिमाइंडर चालू करें। यह पूरी तरह वैकल्पिक है।",
   "onboardingEnableReminders": "रिमाइंडर चालू करें",
   "onboardingRemindersEnabled": "रिमाइंडर चालू हो गए",
-  "onboardingRemindersDenied": "अनुमति नहीं मिली — आप बाद में सिस्टम सेटिंग्स से चालू कर सकते हैं।"
+  "onboardingRemindersDenied": "अनुमति नहीं मिली — आप बाद में सिस्टम सेटिंग्स से चालू कर सकते हैं।",
+  "focusTitle": "फ़ोकस सत्र",
+  "focusFreeFocus": "फ़्री फ़ोकस",
+  "focusCustomMinutes": "कस्टम (5–180 मिनट)",
+  "focusStart": "फ़ोकस शुरू करें",
+  "focusStopEarly": "जल्दी रोकें",
+  "focusDistracted": "मेरा ध्यान भटका",
+  "focusDistractionsLabel": "ध्यान भटकाव",
+  "focusCompletedTitle": "सत्र पूरा हुआ",
+  "focusStoppedTitle": "सत्र जल्दी रोका गया",
+  "focusStartBreak": "ब्रेक शुरू करें",
+  "focusSkipBreak": "हो गया",
+  "focusNoPauseHint": "पॉज़ नहीं है — ज़रूरत हो तो जल्दी रोकें।",
+  "focusCreditedUnderMin": "1 मिनट से कम — सहेजा गया, कोई मिनट नहीं जोड़ा गया।",
+  "focusStatsTitle": "फ़ोकस सत्र",
+  "focusTodayMinutes": "आज",
+  "focusLast7Minutes": "पिछले 7 दिन",
+  "focusSessionCount": "सत्र"
 }

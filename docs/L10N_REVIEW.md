@@ -82,3 +82,20 @@
 | `habitRecentHistory` | Recent history | हाल का इतिहास | `UNVERIFIED` |
 | `habitNoLogsYet` | No logs recorded yet. | अभी कोई लॉग दर्ज नहीं है। | `UNVERIFIED` |
 | `habitDeleteDialogTitle` | Delete habit? | आदत हटाएँ? | `UNVERIFIED` |
+| `focusTitle` | Focus session | फ़ोकस सत्र | `UNVERIFIED` |
+| `focusFreeFocus` | Free focus | फ़्री फ़ोकस | `UNVERIFIED` |
+| `focusCustomMinutes` | Custom (5–180 min) | कस्टम (5–180 मिनट) | `UNVERIFIED` |
+| `focusStart` | Start focus | फ़ोकस शुरू करें | `UNVERIFIED` |
+| `focusStopEarly` | Stop early | जल्दी रोकें | `UNVERIFIED` |
+| `focusDistracted` | I got distracted | मेरा ध्यान भटका | `UNVERIFIED` |
+| `focusDistractionsLabel` | Distractions | ध्यान भटकाव | `UNVERIFIED` |
+| `focusCompletedTitle` | Session complete | सत्र पूरा हुआ | `UNVERIFIED` |
+| `focusStoppedTitle` | Session stopped early | सत्र जल्दी रोका गया | `UNVERIFIED` |
+| `focusStartBreak` | Start break | ब्रेक शुरू करें | `UNVERIFIED` |
+| `focusSkipBreak` | Done | हो गया | `UNVERIFIED` |
+| `focusNoPauseHint` | No pause — stop early if you need to step away. | पॉज़ नहीं है — ज़रूरत हो तो जल्दी रोकें। | `UNVERIFIED` |
+| `focusCreditedUnderMin` | Under 1 minute — saved, no habit minutes credited. | 1 मिनट से कम — सहेजा गया, कोई मिनट नहीं जोड़ा गया। | `UNVERIFIED` |
+| `focusStatsTitle` | Focus sessions | फ़ोकस सत्र | `UNVERIFIED` |
+| `focusTodayMinutes` | Today | आज | `UNVERIFIED` |
+| `focusLast7Minutes` | Last 7 days | पिछले 7 दिन | `UNVERIFIED` |
+| `focusSessionCount` | Sessions | सत्र | `UNVERIFIED` |

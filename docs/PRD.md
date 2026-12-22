@@ -150,3 +150,12 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - **Sans font:** `Inter` (system fallback: `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`)
 - **Mono font:** `JetBrains Mono` (used for streak counts, percentages, badges, and dates)
 - **Radius:** `14px` (cards), `10px` (buttons / inputs / habit rows), `4px` (heatmap cells)
+
+## 8. Focus Sessions (Phase 13)
+- Pomodoro-style timer opened from the Today AppBar (not a new bottom tab).
+- Optional link to **timed** habits only (or "Free focus").
+- Presets: **25/5** and **50/10** minutes, plus custom **5–180** minutes. Breaks are UI-only countdowns and are never stored.
+- Wall-clock remaining time (`startedAtUtc + plannedSeconds - clock()`), no pause (stop early only), distraction counter.
+- Only one running session at a time; overdue running sessions auto-complete on launch.
+- Sessions `>= 60` seconds credit `round(actual/60)` minutes to the linked timed habit's `local_date` (the day it started, even across midnight) and mark `done` if `value >= target`.
+- Stats screen shows today's focus minutes, last 7 days total, and session count.

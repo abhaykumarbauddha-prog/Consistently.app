@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../features/focus/domain/focus_enums.dart';
 import '../../features/habits/domain/habit_enums.dart';
 
 /// Maps a list of weekday numbers (1 = Monday .. 7 = Sunday) to JSON text.
@@ -71,4 +72,16 @@ class HabitLogStatusConverter extends TypeConverter<HabitLogStatus, String> {
 
   @override
   String toSql(HabitLogStatus value) => value.wireValue;
+}
+
+class FocusSessionStatusConverter
+    extends TypeConverter<FocusSessionStatus, String> {
+  const FocusSessionStatusConverter();
+
+  @override
+  FocusSessionStatus fromSql(String fromDb) =>
+      FocusSessionStatus.fromWire(fromDb);
+
+  @override
+  String toSql(FocusSessionStatus value) => value.wireValue;
 }

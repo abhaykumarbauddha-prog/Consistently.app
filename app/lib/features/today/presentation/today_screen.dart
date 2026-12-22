@@ -19,7 +19,16 @@ class TodayScreen extends ConsumerWidget {
     final asyncState = ref.watch(todayStateProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Today')),
+      appBar: AppBar(
+        title: const Text('Today'),
+        actions: <Widget>[
+          IconButton(
+            tooltip: 'Focus session',
+            icon: const Icon(Icons.timer_outlined),
+            onPressed: () => context.push('/focus'),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add habit',
         onPressed: () => showHabitFormModal(context),

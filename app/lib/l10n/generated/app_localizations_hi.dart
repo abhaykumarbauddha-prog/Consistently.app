@@ -251,4 +251,56 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get onboardingRemindersDenied =>
       'अनुमति नहीं मिली — आप बाद में सिस्टम सेटिंग्स से चालू कर सकते हैं।';
+
+  @override
+  String get focusTitle => 'फ़ोकस सत्र';
+
+  @override
+  String get focusFreeFocus => 'फ़्री फ़ोकस';
+
+  @override
+  String get focusCustomMinutes => 'कस्टम (5–180 मिनट)';
+
+  @override
+  String get focusStart => 'फ़ोकस शुरू करें';
+
+  @override
+  String get focusStopEarly => 'जल्दी रोकें';
+
+  @override
+  String get focusDistracted => 'मेरा ध्यान भटका';
+
+  @override
+  String get focusDistractionsLabel => 'ध्यान भटकाव';
+
+  @override
+  String get focusCompletedTitle => 'सत्र पूरा हुआ';
+
+  @override
+  String get focusStoppedTitle => 'सत्र जल्दी रोका गया';
+
+  @override
+  String get focusStartBreak => 'ब्रेक शुरू करें';
+
+  @override
+  String get focusSkipBreak => 'हो गया';
+
+  @override
+  String get focusNoPauseHint => 'पॉज़ नहीं है — ज़रूरत हो तो जल्दी रोकें।';
+
+  @override
+  String get focusCreditedUnderMin =>
+      '1 मिनट से कम — सहेजा गया, कोई मिनट नहीं जोड़ा गया।';
+
+  @override
+  String get focusStatsTitle => 'फ़ोकस सत्र';
+
+  @override
+  String get focusTodayMinutes => 'आज';
+
+  @override
+  String get focusLast7Minutes => 'पिछले 7 दिन';
+
+  @override
+  String get focusSessionCount => 'सत्र';
 }

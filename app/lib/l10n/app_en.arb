@@ -77,5 +77,22 @@
   "onboardingRemindersBody": "Enable local reminders so you never forget your scheduled habits. Completely optional.",
   "onboardingEnableReminders": "Enable reminders",
   "onboardingRemindersEnabled": "Reminders enabled",
-  "onboardingRemindersDenied": "Permission denied — you can enable it later in system settings."
+  "onboardingRemindersDenied": "Permission denied — you can enable it later in system settings.",
+  "focusTitle": "Focus session",
+  "focusFreeFocus": "Free focus",
+  "focusCustomMinutes": "Custom (5–180 min)",
+  "focusStart": "Start focus",
+  "focusStopEarly": "Stop early",
+  "focusDistracted": "I got distracted",
+  "focusDistractionsLabel": "Distractions",
+  "focusCompletedTitle": "Session complete",
+  "focusStoppedTitle": "Session stopped early",
+  "focusStartBreak": "Start break",
+  "focusSkipBreak": "Done",
+  "focusNoPauseHint": "No pause — stop early if you need to step away.",
+  "focusCreditedUnderMin": "Under 1 minute — saved, no habit minutes credited.",
+  "focusStatsTitle": "Focus sessions",
+  "focusTodayMinutes": "Today",
+  "focusLast7Minutes": "Last 7 days",
+  "focusSessionCount": "Sessions"
 }

@@ -250,4 +250,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingRemindersDenied =>
       'Permission denied — you can enable it later in system settings.';
+
+  @override
+  String get focusTitle => 'Focus session';
+
+  @override
+  String get focusFreeFocus => 'Free focus';
+
+  @override
+  String get focusCustomMinutes => 'Custom (5–180 min)';
+
+  @override
+  String get focusStart => 'Start focus';
+
+  @override
+  String get focusStopEarly => 'Stop early';
+
+  @override
+  String get focusDistracted => 'I got distracted';
+
+  @override
+  String get focusDistractionsLabel => 'Distractions';
+
+  @override
+  String get focusCompletedTitle => 'Session complete';
+
+  @override
+  String get focusStoppedTitle => 'Session stopped early';
+
+  @override
+  String get focusStartBreak => 'Start break';
+
+  @override
+  String get focusSkipBreak => 'Done';
+
+  @override
+  String get focusNoPauseHint =>
+      'No pause — stop early if you need to step away.';
+
+  @override
+  String get focusCreditedUnderMin =>
+      'Under 1 minute — saved, no habit minutes credited.';
+
+  @override
+  String get focusStatsTitle => 'Focus sessions';
+
+  @override
+  String get focusTodayMinutes => 'Today';
+
+  @override
+  String get focusLast7Minutes => 'Last 7 days';
+
+  @override
+  String get focusSessionCount => 'Sessions';
 }

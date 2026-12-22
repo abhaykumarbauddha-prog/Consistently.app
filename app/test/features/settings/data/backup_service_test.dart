@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:consistently/core/database/app_database.dart';
+import 'package:consistently/features/focus/data/focus_repository.dart';
+import 'package:consistently/features/focus/domain/focus_enums.dart';
 import 'package:consistently/features/habits/data/habit_repository.dart';
 import 'package:consistently/features/habits/data/log_repository.dart';
 import 'package:consistently/features/habits/domain/habit_enums.dart';
@@ -52,6 +54,19 @@ void main() {
       now: DateTime.utc(2026, 12, 20),
     );
     await settingsRepo.setValue(SettingKeys.weekStartDay, '7');
+    final focusRepo = DriftFocusRepository(db, logRepository: logRepo);
+    final session = await focusRepo.startSession(
+      habitId: habit.id,
+      plannedSeconds: 1500,
+      localDate: '2026-12-19',
+      nowUtc: DateTime.utc(2026, 12, 19, 10, 0),
+    );
+    await focusRepo.finalizeSession(
+      sessionId: session.id,
+      status: FocusSessionStatus.completed,
+      actualSeconds: 1500,
+      nowUtc: DateTime.utc(2026, 12, 19, 10, 25),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -62,11 +77,18 @@ void main() {
     expect(await db.select(db.habits).get(), isEmpty);
     expect(await db.select(db.habitLogs).get(), isEmpty);
     expect(await db.select(db.settings).get(), isEmpty);
+    expect(await db.select(db.focusSessions).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
-    expect(summary.logsImported, 1);
+    expect(summary.logsImported, 2);
     expect(summary.settingsImported, 1);
+    expect(summary.focusSessionsImported, 1);
+
+    final restoredSessions = await db.select(db.focusSessions).get();
+    expect(restoredSessions.single.id, session.id);
+    expect(restoredSessions.single.plannedSeconds, 1500);
+    expect(restoredSessions.single.status, FocusSessionStatus.completed);
 
     final restoredHabit = await habitRepo.getById(habit.id);
     expect(restoredHabit?.name, 'Code practice');
@@ -74,8 +96,8 @@ void main() {
     expect(restoredHabit?.whyNote, 'Build daily skill');
 
     final restoredLogs = await logRepo.getLogsInRange(
-      startDate: '2026-12-01',
-      endDate: '2026-12-31',
+      startDate: '2026-12-20',
+      endDate: '2026-12-20',
     );
     expect(restoredLogs.single.value, 75);
     expect(restoredLogs.single.note, 'Finished Phase 7, "cleanly"');
@@ -158,5 +180,31 @@ void main() {
     // Existing row is untouched and 'valid-new-id' was rolled back.
     final habitsAfter = await db.select(db.habits).get();
     expect(habitsAfter.map((Habit h) => h.id).toList(), <String>[existing.id]);
+  });
+
+  test('imports legacy v1 backup without focusSessions array', () async {
+    final v1Json = jsonEncode(<String, Object?>{
+      'schemaVersion': 1,
+      'habits': <Object?>[
+        <String, Object?>{
+          'id': 'legacy-h1',
+          'name': 'Legacy habit',
+          'icon': 'read',
+          'color': '#38BDF8',
+          'type': 'yes_no',
+          'scheduleType': 'daily',
+          'scheduleDays': <int>[],
+          'createdAt': '2026-12-01T00:00:00.000Z',
+          'updatedAt': '2026-12-01T00:00:00.000Z',
+        },
+      ],
+      'habitLogs': <Object?>[],
+      'settings': <Object?>[],
+    });
+
+    final summary = await backup.importJson(v1Json, mode: ImportMode.replace);
+    expect(summary.habitsImported, 1);
+    expect(summary.focusSessionsImported, 0);
+    expect((await habitRepo.getById('legacy-h1'))?.name, 'Legacy habit');
   });
 }

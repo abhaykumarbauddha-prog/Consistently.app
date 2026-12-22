@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../focus/domain/focus_enums.dart';
 import '../../habits/domain/habit_enums.dart';
 
 /// Import conflict strategy for JSON backup restore.
@@ -24,26 +25,29 @@ class ImportSummary {
     required this.habitsImported,
     required this.logsImported,
     required this.settingsImported,
+    this.focusSessionsImported = 0,
   });
 
   final int habitsImported;
   final int logsImported;
   final int settingsImported;
+  final int focusSessionsImported;
 }
 
 /// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   final AppDatabase _db;
 
-  /// Exports all habits, logs, and settings as a versioned JSON backup string.
+  /// Exports all habits, logs, settings, and focus sessions as versioned JSON.
   Future<String> exportJson({DateTime? now}) async {
     final habits = await _db.select(_db.habits).get();
     final logs = await _db.select(_db.habitLogs).get();
     final settings = await _db.select(_db.settings).get();
+    final focusSessions = await _db.select(_db.focusSessions).get();
 
     final payload = <String, Object?>{
       'schemaVersion': currentSchemaVersion,
@@ -94,6 +98,23 @@ class BackupService {
               'createdAt': s.createdAt.toUtc().toIso8601String(),
               'updatedAt': s.updatedAt.toUtc().toIso8601String(),
               'deletedAt': s.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+      'focusSessions': focusSessions
+          .map(
+            (FocusSession f) => <String, Object?>{
+              'id': f.id,
+              'habitId': f.habitId,
+              'startedAt': f.startedAt.toUtc().toIso8601String(),
+              'plannedSeconds': f.plannedSeconds,
+              'actualSeconds': f.actualSeconds,
+              'status': f.status.wireValue,
+              'distractionCount': f.distractionCount,
+              'localDate': f.localDate,
+              'createdAt': f.createdAt.toUtc().toIso8601String(),
+              'updatedAt': f.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': f.deletedAt?.toUtc().toIso8601String(),
             },
           )
           .toList(),
@@ -152,15 +173,16 @@ class BackupService {
     }
 
     final version = decoded['schemaVersion'];
-    if (version != currentSchemaVersion) {
+    if (version != 1 && version != currentSchemaVersion) {
       throw BackupValidationException(
-        'Unsupported backup schema version: $version (expected $currentSchemaVersion).',
+        'Unsupported backup schema version: $version (expected 1 or $currentSchemaVersion).',
       );
     }
 
     final rawHabits = decoded['habits'];
     final rawLogs = decoded['habitLogs'];
     final rawSettings = decoded['settings'];
+    final rawFocusSessions = decoded['focusSessions'];
 
     if (rawHabits is! List<dynamic> ||
         rawLogs is! List<dynamic> ||
@@ -169,9 +191,18 @@ class BackupService {
         'Backup must contain habits, habitLogs, and settings arrays.',
       );
     }
+    if (rawFocusSessions != null && rawFocusSessions is! List<dynamic>) {
+      throw const BackupValidationException(
+        'focusSessions must be an array when present.',
+      );
+    }
+    final focusList = rawFocusSessions is List<dynamic>
+        ? rawFocusSessions
+        : const <dynamic>[];
 
     return _db.transaction(() async {
       if (mode == ImportMode.replace) {
+        await _db.delete(_db.focusSessions).go();
         await _db.delete(_db.habitLogs).go();
         await _db.delete(_db.habits).go();
         await _db.delete(_db.settings).go();
@@ -248,17 +279,43 @@ class BackupService {
             );
       }
 
+      for (final raw in focusList) {
+        final m = _requireMap(raw, 'focusSession');
+        final status = FocusSessionStatus.fromWire(_requireString(m, 'status'));
+        await _db
+            .into(_db.focusSessions)
+            .insertOnConflictUpdate(
+              FocusSessionsCompanion.insert(
+                id: _requireString(m, 'id'),
+                habitId: Value<String?>(m['habitId'] as String?),
+                startedAt: _requireDateTime(m, 'startedAt'),
+                plannedSeconds: m['plannedSeconds'] as int,
+                actualSeconds: Value<int?>(m['actualSeconds'] as int?),
+                status: status,
+                distractionCount: Value<int>(
+                  m['distractionCount'] as int? ?? 0,
+                ),
+                localDate: _requireString(m, 'localDate'),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
       return ImportSummary(
         habitsImported: rawHabits.length,
         logsImported: rawLogs.length,
         settingsImported: rawSettings.length,
+        focusSessionsImported: focusList.length,
       );
     });
   }
 
-  /// Permanently deletes all local habits, logs, and settings inside a transaction.
+  /// Permanently deletes all local habits, logs, settings, and focus sessions.
   Future<void> deleteAllData() {
     return _db.transaction(() async {
+      await _db.delete(_db.focusSessions).go();
       await _db.delete(_db.habitLogs).go();
       await _db.delete(_db.habits).go();
       await _db.delete(_db.settings).go();

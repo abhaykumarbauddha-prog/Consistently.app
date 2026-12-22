@@ -2,6 +2,14 @@
 
 All notable changes to **Consistently** are documented here.
 
+## [Unreleased]
+
+### Added
+- **Phase 13 — Focus Sessions:** Pomodoro timer (`25/5`, `50/10`, custom `5–180` min) opened from Today AppBar, linked to timed habits or Free focus. Wall-clock remaining timer, distraction counter, overdue auto-complete on launch, midnight-safe `local_date` crediting (`>= 60s` credits `round(actual/60)` minutes), and Stats Focus summary card.
+- Drift `schemaVersion` bumped from `1` to `2` (`focus_sessions` table + v1→v2 migration).
+- JSON backup export/import bumped to `schemaVersion: 2` (continues importing v1 backups) and `deleteAllData()` clears `focus_sessions`.
+- English/Hindi Focus localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
+
 ## [0.1.0+1] — 2026-12-22 (Initial Beta)
 
 ### Added

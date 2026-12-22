@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/focus/presentation/focus_screen.dart';
 import '../../features/habits/presentation/archived_habits_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -61,6 +62,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/focus',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FocusScreen(),
       ),
       GoRoute(
         path: '/onboarding',

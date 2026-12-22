@@ -565,6 +565,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permission denied — you can enable it later in system settings.'**
   String get onboardingRemindersDenied;
+
+  /// No description provided for @focusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get focusTitle;
+
+  /// No description provided for @focusFreeFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Free focus'**
+  String get focusFreeFocus;
+
+  /// No description provided for @focusCustomMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom (5–180 min)'**
+  String get focusCustomMinutes;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get focusStart;
+
+  /// No description provided for @focusStopEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop early'**
+  String get focusStopEarly;
+
+  /// No description provided for @focusDistracted.
+  ///
+  /// In en, this message translates to:
+  /// **'I got distracted'**
+  String get focusDistracted;
+
+  /// No description provided for @focusDistractionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distractions'**
+  String get focusDistractionsLabel;
+
+  /// No description provided for @focusCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get focusCompletedTitle;
+
+  /// No description provided for @focusStoppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session stopped early'**
+  String get focusStoppedTitle;
+
+  /// No description provided for @focusStartBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start break'**
+  String get focusStartBreak;
+
+  /// No description provided for @focusSkipBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get focusSkipBreak;
+
+  /// No description provided for @focusNoPauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No pause — stop early if you need to step away.'**
+  String get focusNoPauseHint;
+
+  /// No description provided for @focusCreditedUnderMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 1 minute — saved, no habit minutes credited.'**
+  String get focusCreditedUnderMin;
+
+  /// No description provided for @focusStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions'**
+  String get focusStatsTitle;
+
+  /// No description provided for @focusTodayMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get focusTodayMinutes;
+
+  /// No description provided for @focusLast7Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get focusLast7Minutes;
+
+  /// No description provided for @focusSessionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get focusSessionCount;
 }
 
 class _AppLocalizationsDelegate
