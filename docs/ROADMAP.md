@@ -304,3 +304,21 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 17 tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 18 — Exam Mode
+**Goal:** Pause non-study habits during exam windows without breaking streaks or skewing completion rates.
+
+**Tasks:**
+- [x] Write and approve `docs/EXAM_MODE_DESIGN.md`.
+- [x] Add optional `pausedDates` to `StreakEngine.compute` and `computeOverallHeatmap`; add `DayOutcome.paused` (all existing engine tests pass unchanged).
+- [x] Add `exam_modes` and `habit_pauses` tables (Drift `schemaVersion = 7`, v6→v7 migration).
+- [x] Implement `ExamModeScreen`, `ExamModeBanner`, collapsed `"Paused for exams"` section on Today, and 3 generic exam presets.
+- [x] Bump backup export/import to `schemaVersion = 7` (imports v1–v7) and wipe new tables in `deleteAllData()`.
+- [x] Localize Exam Mode strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add engine, repository, widget, migration v6→v7, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 18 tests and all unchanged existing engine tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

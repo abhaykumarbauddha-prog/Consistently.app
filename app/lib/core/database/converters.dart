@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../features/checkin/domain/checkin_models.dart';
+import '../../features/exam/domain/exam_mode_models.dart';
 import '../../features/focus/domain/focus_enums.dart';
 import '../../features/habits/domain/habit_enums.dart';
 
@@ -95,4 +96,14 @@ class CheckinBlockerConverter extends TypeConverter<CheckinBlocker, String> {
 
   @override
   String toSql(CheckinBlocker value) => value.wireValue;
+}
+
+class ExamModeStatusConverter extends TypeConverter<ExamModeStatus, String> {
+  const ExamModeStatusConverter();
+
+  @override
+  ExamModeStatus fromSql(String fromDb) => ExamModeStatus.fromWire(fromDb);
+
+  @override
+  String toSql(ExamModeStatus value) => value.wireValue;
 }

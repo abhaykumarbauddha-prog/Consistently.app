@@ -41,6 +41,7 @@ enum DayOutcome {
   done,
   skipped,
   frozen,
+  paused,
   missed,
   pending,
   unscheduled,

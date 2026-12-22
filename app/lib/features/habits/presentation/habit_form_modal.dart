@@ -366,21 +366,25 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                   const SizedBox(height: 16),
                   Text('Quick presets', style: theme.textTheme.labelLarge),
                   const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: HabitPreset.defaults
-                        .map(
-                          (HabitPreset preset) => ActionChip(
-                            avatar: Icon(
-                              habitIconFromKey(preset.icon),
-                              size: 16,
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: HabitPreset.defaults
+                          .map(
+                            (HabitPreset preset) => Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ActionChip(
+                                avatar: Icon(
+                                  habitIconFromKey(preset.icon),
+                                  size: 16,
+                                ),
+                                label: Text(preset.name),
+                                onPressed: () => _applyPreset(preset),
+                              ),
                             ),
-                            label: Text(preset.name),
-                            onPressed: () => _applyPreset(preset),
-                          ),
-                        )
-                        .toList(),
+                          )
+                          .toList(),
+                    ),
                   ),
                 ],
 

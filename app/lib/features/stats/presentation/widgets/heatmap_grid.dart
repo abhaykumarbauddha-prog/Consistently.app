@@ -146,6 +146,14 @@ class HeatmapGrid extends StatelessWidget {
             width: 1,
           ),
         );
+      case DayOutcome.paused:
+        return _CellStyle(
+          color: heatmap.unscheduled,
+          border: Border.all(
+            color: colors.secondary.withValues(alpha: 0.6),
+            width: 1.5,
+          ),
+        );
       case DayOutcome.pending:
         return _CellStyle(
           color: heatmap.level0,
@@ -170,6 +178,8 @@ class HeatmapGrid extends StatelessWidget {
         return 'Skipped';
       case DayOutcome.frozen:
         return 'Frozen';
+      case DayOutcome.paused:
+        return 'Paused';
       case DayOutcome.pending:
         return 'Pending';
       case DayOutcome.unscheduled:

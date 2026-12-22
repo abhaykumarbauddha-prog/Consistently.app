@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
+import '../../exam/data/exam_mode_repository.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../today/presentation/today_controller.dart';
 import '../domain/local_date.dart';
@@ -121,6 +122,8 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
   // Watch today's logs stream so Today toggles immediately refresh Stats.
   await ref.watch(todayLogsStreamProvider.future);
   final logRepo = ref.watch(logRepositoryProvider);
+  final allPauses = await ref.watch(examModeRepositoryProvider).getAllPauses();
+  final pausedByHabit = DriftExamModeRepository.expandPausedDates(allPauses);
 
   if (habits.isEmpty) {
     final emptyHeatmap = StreakEngine.computeOverallHeatmap(
@@ -186,7 +189,12 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
   if (selectedHabit != null) {
     final input = _toScheduleInput(selectedHabit);
     final entries = logsByHabit[selectedHabit.id] ?? const <HabitLogEntry>[];
-    final stats = StreakEngine.compute(input, entries, today: today);
+    final stats = StreakEngine.compute(
+      input,
+      entries,
+      today: today,
+      pausedDates: pausedByHabit[selectedHabit.id] ?? const <String>{},
+    );
     final weeklyDone = entries
         .where(
           (HabitLogEntry l) =>
@@ -230,6 +238,7 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
     inputs,
     logsByHabit,
     today: today,
+    pausedDatesByHabit: pausedByHabit,
   );
 
   var sum7 = 0.0;
@@ -246,7 +255,12 @@ statsViewStateProvider = FutureProvider<StatsViewState>((Ref ref) async {
   for (var i = 0; i < habits.length; i++) {
     final habit = habits[i];
     final entries = logsByHabit[habit.id] ?? const <HabitLogEntry>[];
-    final stats = StreakEngine.compute(inputs[i], entries, today: today);
+    final stats = StreakEngine.compute(
+      inputs[i],
+      entries,
+      today: today,
+      pausedDates: pausedByHabit[habit.id] ?? const <String>{},
+    );
     sum7 += stats.completionRate7;
     sum30 += stats.completionRate30;
     sum90 += stats.completionRate90;

@@ -52,7 +52,7 @@
   "archivedEmpty": "कोई संग्रहीत आदत नहीं है।",
   "settingsDataBackup": "डेटा और बैकअप",
   "settingsExportJson": "JSON बैकअप निर्यात करें",
-  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6)",
+  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7)",
   "settingsExportCsv": "CSV निर्यात करें",
   "settingsExportCsvSub": "आदतों के नाम सहित लॉग्स",
   "settingsImportJson": "JSON बैकअप आयात करें",
@@ -160,5 +160,16 @@
   "blockerOther": "अन्य",
   "checkinInsightTitle": "प्राथमिकताएँ और समीक्षा",
   "checkinPrioritiesRate7": "शीर्ष 3 (7 दिन)",
-  "checkinTopBlockerFormat": "{total} में से {count} समीक्षाओं में {blocker}"
+  "checkinTopBlockerFormat": "{total} में से {count} समीक्षाओं में {blocker}",
+  "examModeTitle": "परीक्षा मोड",
+  "examModeNameLabel": "परीक्षा का नाम",
+  "examModeDefaultName": "परीक्षा",
+  "examModeDateLabel": "परीक्षा तिथि",
+  "examModeKeepActiveLabel": "परीक्षा के दौरान सक्रिय रखें",
+  "examModeActivateButton": "परीक्षा मोड शुरू करें",
+  "examModeEndEarlyButton": "जल्दी समाप्त करें",
+  "examModeCountdown": "{name} में {days} दिन शेष",
+  "examModeTodayBanner": "आज {name} है",
+  "examModePausedSection": "परीक्षा के लिए विराम ({count})",
+  "examModePausedBadge": "विराम"
 }

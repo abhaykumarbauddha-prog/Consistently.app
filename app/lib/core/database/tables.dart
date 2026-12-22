@@ -207,3 +207,37 @@ class EveningCheckins extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
+
+/// Exam Mode windows (Phase 18). At most one active row at a time.
+class ExamModes extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+
+  /// Inclusive end date `"YYYY-MM-DD"`.
+  TextColumn get examDate => text().withLength(min: 10, max: 10)();
+
+  /// Inclusive start date `"YYYY-MM-DD"`.
+  TextColumn get startDate => text().withLength(min: 10, max: 10)();
+  TextColumn get status => text().map(const ExamModeStatusConverter())();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Per-habit pause ranges tied to an Exam Mode window (Phase 18).
+class HabitPauses extends Table {
+  TextColumn get id => text()();
+  TextColumn get habitId => text().references(Habits, #id)();
+  TextColumn get examModeId => text().references(ExamModes, #id)();
+  TextColumn get startDate => text().withLength(min: 10, max: 10)();
+  TextColumn get endDate => text().withLength(min: 10, max: 10)();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

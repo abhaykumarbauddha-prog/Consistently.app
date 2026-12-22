@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportJson => 'Export JSON backup';
 
   @override
-  String get settingsExportJsonSub => 'Full versioned backup (schema v6)';
+  String get settingsExportJsonSub => 'Full versioned backup (schema v7)';
 
   @override
   String get settingsExportCsv => 'Export CSV';
@@ -522,4 +522,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String checkinTopBlockerFormat(String blocker, int count, int total) {
     return '$blocker on $count of $total check-ins';
   }
+
+  @override
+  String get examModeTitle => 'Exam mode';
+
+  @override
+  String get examModeNameLabel => 'Exam name';
+
+  @override
+  String get examModeDefaultName => 'Exams';
+
+  @override
+  String get examModeDateLabel => 'Exam date';
+
+  @override
+  String get examModeKeepActiveLabel => 'Keep active during exams';
+
+  @override
+  String get examModeActivateButton => 'Start exam mode';
+
+  @override
+  String get examModeEndEarlyButton => 'End early';
+
+  @override
+  String examModeCountdown(int days, String name) {
+    return '$days days to $name';
+  }
+
+  @override
+  String examModeTodayBanner(String name) {
+    return '$name is today';
+  }
+
+  @override
+  String examModePausedSection(int count) {
+    return 'Paused for exams ($count)';
+  }
+
+  @override
+  String get examModePausedBadge => 'Paused';
 }

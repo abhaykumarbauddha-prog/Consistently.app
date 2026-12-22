@@ -182,3 +182,9 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - Collapsible Daily Top 3 card on Today (max 3 priorities/date, quick add, check-off, reorder, soft delete). Separate from habits and streaks; unfinished items do not carry over automatically.
 - Evening check-in screen (reachable anytime from Today AppBar, gentle prompt card after 18:00 local time): review today's priorities, optional blocker tag (`tired`, `phone_or_social_media`, `low_motivation`, `too_much_work`, `unexpected_event`, `other`), optional one-line note (max 200 chars).
 - Pure-Dart insights: 7-day priorities completion rate; most common 30-day blocker only when `>= 7` check-ins have a blocker (`"X on n of m check-ins"`). No causal wording or advice.
+
+## 13. Exam Mode (Phase 18)
+- Temporarily pauses non-kept habits during exams (`exam_modes`, `habit_pauses`; only one active at a time).
+- `StreakEngine` accepts optional `pausedDates` (default empty). Paused days without a `done` log preserve streaks, do not trigger `bounceBack`, are excluded from completion-rate denominators, and show `DayOutcome.paused` (`"Paused"`).
+- Today shows a countdown banner (`"N days to <name>"`) and a collapsed `"Paused for exams"` section. Logging a paused habit still counts as a normal `done` log.
+- Generic exam presets only: `"Revise syllabus"`, `"Solve previous-year papers"`, `"Mock test"`.

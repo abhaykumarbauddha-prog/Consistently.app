@@ -80,6 +80,7 @@ abstract final class StreakEngine {
     Iterable<HabitLogEntry> logs, {
     required String today,
     int weekStartDay = DateTime.monday,
+    Set<String> pausedDates = const <String>{},
   }) {
     final logByDate = <String, HabitLogEntry>{
       for (final log in logs)
@@ -101,12 +102,18 @@ abstract final class StreakEngine {
         logByDate,
         today: today,
         weekStartDay: weekStartDay,
+        pausedDates: pausedDates,
       );
       currentStreak = weekly.currentStreak;
       bestStreak = weekly.bestStreak;
       bounceBack = weekly.bounceBack;
     } else {
-      final daily = _computeDailyStreaks(habit, effective, today: today);
+      final daily = _computeDailyStreaks(
+        habit,
+        effective,
+        today: today,
+        pausedDates: pausedDates,
+      );
       currentStreak = daily.currentStreak;
       bestStreak = daily.bestStreak;
       bounceBack = daily.bounceBack;
@@ -117,18 +124,21 @@ abstract final class StreakEngine {
       effective,
       today: today,
       windowDays: 7,
+      pausedDates: pausedDates,
     );
     final rate30 = _completionRate(
       habit,
       effective,
       today: today,
       windowDays: 30,
+      pausedDates: pausedDates,
     );
     final rate90 = _completionRate(
       habit,
       effective,
       today: today,
       windowDays: 90,
+      pausedDates: pausedDates,
     );
 
     final heatmap90 = _buildHabitHeatmap90(
@@ -136,12 +146,14 @@ abstract final class StreakEngine {
       logByDate,
       effective,
       today: today,
+      pausedDates: pausedDates,
     );
 
     final weekdays = _computeBestAndWorstWeekday(
       habit,
       effective,
       today: today,
+      pausedDates: pausedDates,
     );
 
     return HabitStats(
@@ -163,6 +175,7 @@ abstract final class StreakEngine {
     Iterable<HabitScheduleInput> habits,
     Map<String, List<HabitLogEntry>> logsByHabit, {
     required String today,
+    Map<String, Set<String>> pausedDatesByHabit = const <String, Set<String>>{},
   }) {
     final habitList = habits.toList(growable: false);
     final effectiveByHabit = <String, Map<String, DayOutcome>>{
@@ -183,11 +196,19 @@ abstract final class StreakEngine {
           var done = 0;
           var anyMissed = false;
           var anyFrozenOrSkipped = false;
+          var anyPaused = false;
 
           for (final habit in habitList) {
             if (!isScheduled(habit, date)) continue;
-            scheduled++;
             final outcome = effectiveByHabit[habit.id]![date];
+            final isPaused =
+                (pausedDatesByHabit[habit.id]?.contains(date) ?? false) &&
+                outcome != DayOutcome.done;
+            if (isPaused) {
+              anyPaused = true;
+              continue;
+            }
+            scheduled++;
             if (outcome == DayOutcome.done) {
               done++;
             } else if (outcome == DayOutcome.skipped ||
@@ -203,7 +224,7 @@ abstract final class StreakEngine {
             return HeatmapDay(
               date: date,
               level: 0,
-              outcome: DayOutcome.unscheduled,
+              outcome: anyPaused ? DayOutcome.paused : DayOutcome.unscheduled,
             );
           }
 
@@ -240,6 +261,7 @@ abstract final class StreakEngine {
     HabitScheduleInput habit,
     Map<String, DayOutcome> effective, {
     required String today,
+    Set<String> pausedDates = const <String>{},
   }) {
     if (habit.createdDate.compareTo(today) > 0) {
       return const _StreakResult(
@@ -259,6 +281,10 @@ abstract final class StreakEngine {
       }
 
       final outcome = effective[cursor];
+      if (pausedDates.contains(cursor) && outcome != DayOutcome.done) {
+        cursor = LocalDate.addDays(cursor, -1);
+        continue;
+      }
       if (outcome == DayOutcome.done) {
         current++;
       } else if (outcome == DayOutcome.skipped ||
@@ -280,6 +306,7 @@ abstract final class StreakEngine {
     for (final date in LocalDate.rangeInclusive(habit.createdDate, today)) {
       if (!isScheduled(habit, date)) continue;
       final outcome = effective[date];
+      if (pausedDates.contains(date) && outcome != DayOutcome.done) continue;
       if (outcome == DayOutcome.done) {
         running++;
         if (running > best) best = running;
@@ -302,6 +329,10 @@ abstract final class StreakEngine {
         continue;
       }
       final outcome = effective[backCursor];
+      if (pausedDates.contains(backCursor) && outcome != DayOutcome.done) {
+        backCursor = LocalDate.addDays(backCursor, -1);
+        continue;
+      }
       bounceBack = outcome == null || outcome == DayOutcome.missed;
       break;
     }
@@ -318,6 +349,7 @@ abstract final class StreakEngine {
     Map<String, HabitLogEntry> logByDate, {
     required String today,
     required int weekStartDay,
+    Set<String> pausedDates = const <String>{},
   }) {
     final target = habit.timesPerWeek ?? 1;
     if (target <= 0 || habit.createdDate.compareTo(today) > 0) {
@@ -326,6 +358,16 @@ abstract final class StreakEngine {
         bestStreak: 0,
         bounceBack: false,
       );
+    }
+
+    bool isWeekFullyPaused(String weekStart) {
+      if (pausedDates.isEmpty) return false;
+      for (var i = 0; i < 7; i++) {
+        if (!pausedDates.contains(LocalDate.addDays(weekStart, i))) {
+          return false;
+        }
+      }
+      return true;
     }
 
     final firstWeek = LocalDate.startOfWeek(
@@ -356,6 +398,8 @@ abstract final class StreakEngine {
       if (count >= target) {
         running++;
         if (running > best) best = running;
+      } else if (isWeekFullyPaused(weekCursor)) {
+        // Fully paused week neither breaks nor adds to streak.
       } else if (weekCursor != currentWeek) {
         running = 0;
       }
@@ -369,6 +413,8 @@ abstract final class StreakEngine {
       final count = completionsByWeek[weekCursor] ?? 0;
       if (count >= target) {
         current++;
+      } else if (isWeekFullyPaused(weekCursor)) {
+        // Fully paused week preserves streak.
       } else if (weekCursor != currentWeek) {
         break;
       }
@@ -376,8 +422,13 @@ abstract final class StreakEngine {
       weekCursor = LocalDate.addDays(weekCursor, -7);
     }
 
-    // bounceBack: previous completed week existed and missed its target.
-    final prevWeek = LocalDate.addDays(currentWeek, -7);
+    // bounceBack: previous completed non-paused week existed and missed target.
+    var prevWeek = LocalDate.addDays(currentWeek, -7);
+    while (prevWeek.compareTo(firstWeek) >= 0 &&
+        isWeekFullyPaused(prevWeek) &&
+        (completionsByWeek[prevWeek] ?? 0) < target) {
+      prevWeek = LocalDate.addDays(prevWeek, -7);
+    }
     final bounceBack =
         prevWeek.compareTo(firstWeek) >= 0 &&
         (completionsByWeek[prevWeek] ?? 0) < target;
@@ -394,6 +445,7 @@ abstract final class StreakEngine {
     Map<String, DayOutcome> effective, {
     required String today,
     required int windowDays,
+    Set<String> pausedDates = const <String>{},
   }) {
     final windowStart = LocalDate.addDays(today, -(windowDays - 1));
     final start = LocalDate.max(windowStart, habit.createdDate);
@@ -402,13 +454,19 @@ abstract final class StreakEngine {
     if (habit.scheduleType == ScheduleType.timesPerWeek) {
       final target = habit.timesPerWeek ?? 1;
       if (target <= 0) return 0;
-      final daysInWindow = LocalDate.daysBetween(start, today) + 1;
-      final expected = (daysInWindow / 7.0) * target;
-      if (expected <= 0) return 0;
+      var nonPausedDays = 0;
       var done = 0;
       for (final date in LocalDate.rangeInclusive(start, today)) {
-        if (effective[date] == DayOutcome.done) done++;
+        final outcome = effective[date];
+        if (outcome == DayOutcome.done) {
+          done++;
+          nonPausedDays++;
+        } else if (!pausedDates.contains(date)) {
+          nonPausedDays++;
+        }
       }
+      final expected = (nonPausedDays / 7.0) * target;
+      if (expected <= 0) return 0;
       final ratio = done / expected;
       return ratio > 1.0 ? 1.0 : ratio;
     }
@@ -418,6 +476,9 @@ abstract final class StreakEngine {
     for (final date in LocalDate.rangeInclusive(start, today)) {
       if (!isScheduled(habit, date)) continue;
       final outcome = effective[date];
+      if (pausedDates.contains(date) && outcome != DayOutcome.done) {
+        continue;
+      }
       if (outcome == DayOutcome.skipped || outcome == DayOutcome.frozen) {
         continue;
       }
@@ -438,6 +499,7 @@ abstract final class StreakEngine {
     Map<String, HabitLogEntry> logByDate,
     Map<String, DayOutcome> effective, {
     required String today,
+    Set<String> pausedDates = const <String>{},
   }) {
     final start = LocalDate.addDays(today, -89);
     return LocalDate.rangeInclusive(start, today)
@@ -471,6 +533,9 @@ abstract final class StreakEngine {
               outcome: DayOutcome.done,
             );
           }
+          if (pausedDates.contains(date)) {
+            return HeatmapDay(date: date, level: 0, outcome: DayOutcome.paused);
+          }
           if (outcome == DayOutcome.skipped || outcome == DayOutcome.frozen) {
             return HeatmapDay(date: date, level: 0, outcome: outcome!);
           }
@@ -486,6 +551,7 @@ abstract final class StreakEngine {
     HabitScheduleInput habit,
     Map<String, DayOutcome> effective, {
     required String today,
+    Set<String> pausedDates = const <String>{},
   }) {
     if (habit.createdDate.compareTo(today) > 0) {
       return const _WeekdayPair(best: null, worst: null);
@@ -497,6 +563,9 @@ abstract final class StreakEngine {
     for (final date in LocalDate.rangeInclusive(habit.createdDate, today)) {
       if (!isScheduled(habit, date)) continue;
       final outcome = effective[date];
+      if (pausedDates.contains(date) && outcome != DayOutcome.done) {
+        continue;
+      }
       if (outcome == DayOutcome.skipped || outcome == DayOutcome.frozen) {
         continue;
       }

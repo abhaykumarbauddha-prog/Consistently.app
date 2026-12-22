@@ -69,7 +69,7 @@
 | `settingsArchivedSub` | View, unarchive, or inspect history | देखें, बाहर निकालें या इतिहास जाँचें | `UNVERIFIED` |
 | `archivedEmpty` | No archived habits. | कोई संग्रहीत आदत नहीं है। | `UNVERIFIED` |
 | `settingsExportJson` | Export JSON backup | JSON बैकअप निर्यात करें | `UNVERIFIED` |
-| `settingsExportJsonSub` | Full versioned backup (schema v6) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6) | `UNVERIFIED` |
+| `settingsExportJsonSub` | Full versioned backup (schema v7) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7) | `UNVERIFIED` |
 | `settingsExportCsv` | Export CSV | CSV निर्यात करें | `UNVERIFIED` |
 | `settingsExportCsvSub` | Logs flattened with habit names | आदतों के नाम सहित लॉग्स | `UNVERIFIED` |
 | `settingsImportJson` | Import JSON backup | JSON बैकअप आयात करें | `UNVERIFIED` |
@@ -165,3 +165,14 @@
 | `checkinInsightTitle` | Priorities & check-ins | प्राथमिकताएँ और समीक्षा | `UNVERIFIED` |
 | `checkinPrioritiesRate7` | Top 3 (7 days) | शीर्ष 3 (7 दिन) | `UNVERIFIED` |
 | `checkinTopBlockerFormat` | `{blocker} on {count} of {total} check-ins` | `{total} में से {count} समीक्षाओं में {blocker}` | `UNVERIFIED` |
+| `examModeTitle` | Exam mode | परीक्षा मोड | `UNVERIFIED` |
+| `examModeNameLabel` | Exam name | परीक्षा का नाम | `UNVERIFIED` |
+| `examModeDefaultName` | Exams | परीक्षा | `UNVERIFIED` |
+| `examModeDateLabel` | Exam date | परीक्षा तिथि | `UNVERIFIED` |
+| `examModeKeepActiveLabel` | Keep active during exams | परीक्षा के दौरान सक्रिय रखें | `UNVERIFIED` |
+| `examModeActivateButton` | Start exam mode | परीक्षा मोड शुरू करें | `UNVERIFIED` |
+| `examModeEndEarlyButton` | End early | जल्दी समाप्त करें | `UNVERIFIED` |
+| `examModeCountdown` | `{days} days to {name}` | `{name} में {days} दिन शेष` | `UNVERIFIED` |
+| `examModeTodayBanner` | `{name} is today` | `आज {name} है` | `UNVERIFIED` |
+| `examModePausedSection` | `Paused for exams ({count})` | `परीक्षा के लिए विराम ({count})` | `UNVERIFIED` |
+| `examModePausedBadge` | Paused | विराम | `UNVERIFIED` |

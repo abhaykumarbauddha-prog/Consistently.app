@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/checkin/domain/checkin_models.dart';
+import '../../features/exam/domain/exam_mode_models.dart';
 import '../../features/focus/domain/focus_enums.dart';
 import '../../features/habits/domain/habit_enums.dart';
 import 'converters.dart';
@@ -30,6 +31,8 @@ part 'app_database.g.dart';
     HabitMilestones,
     DailyPriorities,
     EveningCheckins,
+    ExamModes,
+    HabitPauses,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -37,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -95,6 +98,10 @@ class AppDatabase extends _$AppDatabase {
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_evening_checkins_active_date '
           'ON evening_checkins (date) WHERE deleted_at IS NULL',
         );
+      }
+      if (from < 7) {
+        await m.createTable(examModes);
+        await m.createTable(habitPauses);
       }
     },
     beforeOpen: (OpeningDetails details) async {

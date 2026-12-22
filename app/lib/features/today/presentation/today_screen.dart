@@ -8,6 +8,7 @@ import '../../../core/utils/habit_ui_helpers.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../checkin/presentation/widgets/daily_top3_card.dart';
 import '../../checkin/presentation/widgets/evening_checkin_prompt_card.dart';
+import '../../exam/presentation/widgets/exam_mode_banner.dart';
 import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../habits/presentation/habit_form_modal.dart';
@@ -27,6 +28,11 @@ class TodayScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Today'),
         actions: <Widget>[
+          IconButton(
+            tooltip: 'Exam mode',
+            icon: const Icon(Icons.school_outlined),
+            onPressed: () => context.push('/exam-mode'),
+          ),
           IconButton(
             tooltip: 'Evening check-in',
             icon: const Icon(Icons.nights_stay_outlined),
@@ -61,6 +67,7 @@ class TodayScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 children: <Widget>[
                   _TodayHeaderCard(state: state),
+                  const ExamModeBanner(),
                   const NearestGoalCard(),
                   if (state.showBounceBack) ...<Widget>[
                     const SizedBox(height: 12),
@@ -72,26 +79,7 @@ class TodayScreen extends ConsumerWidget {
                   else if (state.items.isEmpty)
                     const _AllDoneRestState()
                   else
-                    ReorderableListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      buildDefaultDragHandles: false,
-                      itemCount: state.items.length,
-                      onReorder: (int oldIndex, int newIndex) => ref
-                          .read(todayActionsProvider)
-                          .reorder(state.items, oldIndex, newIndex),
-                      itemBuilder: (BuildContext context, int index) {
-                        final item = state.items[index];
-                        return Padding(
-                          key: ValueKey<String>(item.habit.id),
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: _HabitCard(
-                            item: item,
-                            reorderIndex: state.items.length > 1 ? index : null,
-                          ),
-                        );
-                      },
-                    ),
+                    ..._buildHabitListSections(context, ref, state),
                   const DailyTop3Card(),
                   const EveningCheckinPromptCard(),
                 ],
@@ -101,6 +89,59 @@ class TodayScreen extends ConsumerWidget {
         },
       ),
     );
+  }
+
+  List<Widget> _buildHabitListSections(
+    BuildContext context,
+    WidgetRef ref,
+    TodayViewState state,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final activeItems = state.items
+        .where((TodayHabitItem i) => !i.isPausedToday)
+        .toList(growable: false);
+    final pausedItems = state.items
+        .where((TodayHabitItem i) => i.isPausedToday)
+        .toList(growable: false);
+
+    return <Widget>[
+      if (activeItems.isNotEmpty)
+        ReorderableListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          itemCount: activeItems.length,
+          onReorder: (int oldIndex, int newIndex) => ref
+              .read(todayActionsProvider)
+              .reorder(activeItems, oldIndex, newIndex),
+          itemBuilder: (BuildContext context, int index) {
+            final item = activeItems[index];
+            return Padding(
+              key: ValueKey<String>(item.habit.id),
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _HabitCard(
+                item: item,
+                reorderIndex: activeItems.length > 1 ? index : null,
+              ),
+            );
+          },
+        ),
+      if (pausedItems.isNotEmpty)
+        Card(
+          child: ExpansionTile(
+            initiallyExpanded: false,
+            title: Text(l10n.examModePausedSection(pausedItems.length)),
+            children: pausedItems
+                .map(
+                  (TodayHabitItem item) => Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: _HabitCard(item: item),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+    ];
   }
 }
 

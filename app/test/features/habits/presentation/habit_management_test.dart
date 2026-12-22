@@ -59,6 +59,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Habit name is required.'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('AKTU exam prep'));
     await tester.tap(find.text('AKTU exam prep'));
     await tester.pumpAndSettle();
 

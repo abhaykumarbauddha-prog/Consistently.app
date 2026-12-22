@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/checkin/data/checkin_repository.dart';
+import '../../features/exam/data/exam_mode_repository.dart';
 import '../../features/focus/data/focus_repository.dart';
 import '../../features/goals/data/goal_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
@@ -64,4 +65,9 @@ final Provider<HabitMilestoneRepository> habitMilestoneRepositoryProvider =
 final Provider<CheckinRepository> checkinRepositoryProvider =
     Provider<CheckinRepository>(
       (Ref ref) => DriftCheckinRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<ExamModeRepository> examModeRepositoryProvider =
+    Provider<ExamModeRepository>(
+      (Ref ref) => DriftExamModeRepository(ref.watch(appDatabaseProvider)),
     );

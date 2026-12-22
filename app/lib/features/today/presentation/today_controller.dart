@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
+import '../../exam/data/exam_mode_repository.dart';
 import '../../habits/data/habit_repository.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../milestones/presentation/milestone_celebration_sheet.dart';
@@ -60,6 +61,8 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
     alreadyActiveToday: isHardDay,
   );
   final logRepo = ref.watch(logRepositoryProvider);
+  final allPauses = await ref.watch(examModeRepositoryProvider).getAllPauses();
+  final pausedByHabit = DriftExamModeRepository.expandPausedDates(allPauses);
 
   if (habits.isEmpty) {
     return TodayViewState(
@@ -121,9 +124,17 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
     if (!StreakEngine.isScheduled(scheduleInput, today)) continue;
 
     final entries = logsByHabit[habit.id] ?? const <HabitLogEntry>[];
-    final stats = StreakEngine.compute(scheduleInput, entries, today: today);
+    final habitPaused = pausedByHabit[habit.id] ?? const <String>{};
+    final stats = StreakEngine.compute(
+      scheduleInput,
+      entries,
+      today: today,
+      pausedDates: habitPaused,
+    );
     final freezesUsed = StreakEngine.freezesUsedInMonth(entries, monthKey);
     final todayLog = todayLogByHabit[habit.id];
+    final isPausedToday =
+        habitPaused.contains(today) && todayLog?.status != HabitLogStatus.done;
 
     final isAlreadyFrozenToday = todayLog?.status == HabitLogStatus.frozen;
     final canFreeze =
@@ -153,6 +164,7 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
           isHardDay: isHardDay,
         ),
         isHardDay: isHardDay,
+        isPausedToday: isPausedToday,
       ),
     );
   }

@@ -83,6 +83,33 @@ class HabitPreset {
       scheduleDays: <int>[1, 2, 3, 4, 5, 6],
       whyNote: 'Cover units & PYQs steadily.',
     ),
+    HabitPreset(
+      name: 'Revise syllabus',
+      icon: 'study',
+      color: '#38BDF8',
+      category: 'study',
+      type: HabitType.timed,
+      targetValue: 60,
+      whyNote: 'Focused review of key concepts.',
+    ),
+    HabitPreset(
+      name: 'Solve previous-year papers',
+      icon: 'exam',
+      color: '#FACC15',
+      category: 'study',
+      type: HabitType.timed,
+      targetValue: 90,
+      whyNote: 'Practice real exam structure and pacing.',
+    ),
+    HabitPreset(
+      name: 'Mock test',
+      icon: 'exam',
+      color: '#FB923C',
+      category: 'study',
+      type: HabitType.count,
+      targetValue: 1,
+      whyNote: 'Simulate exam conditions honestly.',
+    ),
   ];
 }
 

@@ -52,7 +52,7 @@
   "archivedEmpty": "No archived habits.",
   "settingsDataBackup": "Data & backup",
   "settingsExportJson": "Export JSON backup",
-  "settingsExportJsonSub": "Full versioned backup (schema v6)",
+  "settingsExportJsonSub": "Full versioned backup (schema v7)",
   "settingsExportCsv": "Export CSV",
   "settingsExportCsvSub": "Logs flattened with habit names",
   "settingsImportJson": "Import JSON backup",
@@ -194,5 +194,28 @@
       "count": { "type": "int" },
       "total": { "type": "int" }
     }
-  }
+  },
+  "examModeTitle": "Exam mode",
+  "examModeNameLabel": "Exam name",
+  "examModeDefaultName": "Exams",
+  "examModeDateLabel": "Exam date",
+  "examModeKeepActiveLabel": "Keep active during exams",
+  "examModeActivateButton": "Start exam mode",
+  "examModeEndEarlyButton": "End early",
+  "examModeCountdown": "{days} days to {name}",
+  "@examModeCountdown": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "examModeTodayBanner": "{name} is today",
+  "@examModeTodayBanner": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "examModePausedSection": "Paused for exams ({count})",
+  "@examModePausedSection": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "examModePausedBadge": "Paused"
 }

@@ -170,7 +170,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsExportJson => 'JSON बैकअप निर्यात करें';
 
   @override
-  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6)';
+  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v7)';
 
   @override
   String get settingsExportCsv => 'CSV निर्यात करें';
@@ -523,4 +523,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String checkinTopBlockerFormat(String blocker, int count, int total) {
     return '$total में से $count समीक्षाओं में $blocker';
   }
+
+  @override
+  String get examModeTitle => 'परीक्षा मोड';
+
+  @override
+  String get examModeNameLabel => 'परीक्षा का नाम';
+
+  @override
+  String get examModeDefaultName => 'परीक्षा';
+
+  @override
+  String get examModeDateLabel => 'परीक्षा तिथि';
+
+  @override
+  String get examModeKeepActiveLabel => 'परीक्षा के दौरान सक्रिय रखें';
+
+  @override
+  String get examModeActivateButton => 'परीक्षा मोड शुरू करें';
+
+  @override
+  String get examModeEndEarlyButton => 'जल्दी समाप्त करें';
+
+  @override
+  String examModeCountdown(int days, String name) {
+    return '$name में $days दिन शेष';
+  }
+
+  @override
+  String examModeTodayBanner(String name) {
+    return 'आज $name है';
+  }
+
+  @override
+  String examModePausedSection(int count) {
+    return 'परीक्षा के लिए विराम ($count)';
+  }
+
+  @override
+  String get examModePausedBadge => 'विराम';
 }

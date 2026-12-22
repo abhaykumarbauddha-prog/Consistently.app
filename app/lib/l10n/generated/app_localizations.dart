@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExportJsonSub.
   ///
   /// In en, this message translates to:
-  /// **'Full versioned backup (schema v6)'**
+  /// **'Full versioned backup (schema v7)'**
   String get settingsExportJsonSub;
 
   /// No description provided for @settingsExportCsv.
@@ -1063,6 +1063,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{blocker} on {count} of {total} check-ins'**
   String checkinTopBlockerFormat(String blocker, int count, int total);
+
+  /// No description provided for @examModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam mode'**
+  String get examModeTitle;
+
+  /// No description provided for @examModeNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam name'**
+  String get examModeNameLabel;
+
+  /// No description provided for @examModeDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get examModeDefaultName;
+
+  /// No description provided for @examModeDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get examModeDateLabel;
+
+  /// No description provided for @examModeKeepActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep active during exams'**
+  String get examModeKeepActiveLabel;
+
+  /// No description provided for @examModeActivateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start exam mode'**
+  String get examModeActivateButton;
+
+  /// No description provided for @examModeEndEarlyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'End early'**
+  String get examModeEndEarlyButton;
+
+  /// No description provided for @examModeCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days to {name}'**
+  String examModeCountdown(int days, String name);
+
+  /// No description provided for @examModeTodayBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is today'**
+  String examModeTodayBanner(String name);
+
+  /// No description provided for @examModePausedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused for exams ({count})'**
+  String examModePausedSection(int count);
+
+  /// No description provided for @examModePausedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get examModePausedBadge;
 }
 
 class _AppLocalizationsDelegate

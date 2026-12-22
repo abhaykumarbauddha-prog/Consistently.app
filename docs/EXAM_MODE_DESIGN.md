@@ -1,6 +1,6 @@
 # Exam Mode — Design Document (Phase 18)
 
-> **Status:** PROPOSED — awaiting user approval before any code changes.
+> **Status:** IMPLEMENTED (Phase 18).
 > **Scope:** Offline-first only. No network code, no hardcoded university exam dates or AKTU-specific facts.
 
 ---

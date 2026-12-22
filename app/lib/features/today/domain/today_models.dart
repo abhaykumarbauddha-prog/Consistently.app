@@ -62,6 +62,7 @@ class TodayHabitItem {
     required this.canFreeze,
     this.effectiveTarget,
     this.isHardDay = false,
+    this.isPausedToday = false,
   });
 
   final Habit habit;
@@ -71,6 +72,7 @@ class TodayHabitItem {
   final bool canFreeze;
   final int? effectiveTarget;
   final bool isHardDay;
+  final bool isPausedToday;
 
   bool get isDone => todayLog?.status == HabitLogStatus.done;
   bool get isTinyDone => isDone && (todayLog?.tiny ?? false);

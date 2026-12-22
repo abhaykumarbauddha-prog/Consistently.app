@@ -5,6 +5,10 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 18 — Exam Mode:** Optional `pausedDates` in `StreakEngine` (`DayOutcome.paused`, all existing engine tests unchanged), `exam_modes` & `habit_pauses` tables, Today countdown banner, collapsed `"Paused for exams"` section, end-early support, and 3 generic exam presets (`Revise syllabus`, `Solve previous-year papers`, `Mock test`).
+- Drift `schemaVersion` bumped from `6` to `7` (`exam_modes`, `habit_pauses` + v6→v7 migration).
+- JSON backup export/import bumped to `schemaVersion: 7` (continues importing v1–v6) and `deleteAllData()` clears both tables.
+- English/Hindi Exam Mode localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
 - **Phase 17 — Daily Top 3 & evening check-in:** Collapsible Top 3 card on Today (max 3 priorities/date, reorder, check-off, soft delete; separate from streaks), 30-second evening check-in screen with optional blocker tag & note (gentle prompt after 18:00 local time), and pure-Dart factual insights (7-day priority rate, 30-day top blocker when `>= 7` check-ins have a blocker).
 - Drift `schemaVersion` bumped from `5` to `6` (`daily_priorities`, `evening_checkins` + v5→v6 migration).
 - JSON backup export/import bumped to `schemaVersion: 6` (continues importing v1–v5) and `deleteAllData()` clears both tables.

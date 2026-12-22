@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:consistently/core/database/app_database.dart';
 import 'package:consistently/features/checkin/data/checkin_repository.dart';
 import 'package:consistently/features/checkin/domain/checkin_models.dart';
+import 'package:consistently/features/exam/data/exam_mode_repository.dart';
 import 'package:consistently/features/focus/data/focus_repository.dart';
 import 'package:consistently/features/focus/domain/focus_enums.dart';
 import 'package:consistently/features/goals/data/goal_repository.dart';
@@ -111,6 +112,14 @@ void main() {
       note: 'Late lecture',
       now: DateTime.utc(2026, 12, 20),
     );
+    final examRepo = DriftExamModeRepository(db);
+    await examRepo.activate(
+      name: 'Finals',
+      startDate: '2026-12-21',
+      examDate: '2026-12-28',
+      keepActiveHabitIds: const <String>{},
+      now: DateTime.utc(2026, 12, 20),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -128,6 +137,8 @@ void main() {
     expect(await db.select(db.habitMilestones).get(), isEmpty);
     expect(await db.select(db.dailyPriorities).get(), isEmpty);
     expect(await db.select(db.eveningCheckins).get(), isEmpty);
+    expect(await db.select(db.examModes).get(), isEmpty);
+    expect(await db.select(db.habitPauses).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
@@ -140,6 +151,8 @@ void main() {
     expect(summary.milestonesImported, 1);
     expect(summary.dailyPrioritiesImported, 1);
     expect(summary.eveningCheckinsImported, 1);
+    expect(summary.examModesImported, 1);
+    expect(summary.habitPausesImported, 1);
     expect(await hardDayRepo.isHardDay('2026-12-20'), isTrue);
     final restoredMs = await milestoneRepo.getForHabit(habit.id);
     expect(restoredMs.single.rewardText, 'Coffee treat');
