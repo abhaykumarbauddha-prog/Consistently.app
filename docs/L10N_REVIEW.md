@@ -69,7 +69,7 @@
 | `settingsArchivedSub` | View, unarchive, or inspect history | देखें, बाहर निकालें या इतिहास जाँचें | `UNVERIFIED` |
 | `archivedEmpty` | No archived habits. | कोई संग्रहीत आदत नहीं है। | `UNVERIFIED` |
 | `settingsExportJson` | Export JSON backup | JSON बैकअप निर्यात करें | `UNVERIFIED` |
-| `settingsExportJsonSub` | Full versioned backup (schema v1) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v1) | `UNVERIFIED` |
+| `settingsExportJsonSub` | Full versioned backup (schema v6) | पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6) | `UNVERIFIED` |
 | `settingsExportCsv` | Export CSV | CSV निर्यात करें | `UNVERIFIED` |
 | `settingsExportCsvSub` | Logs flattened with habit names | आदतों के नाम सहित लॉग्स | `UNVERIFIED` |
 | `settingsImportJson` | Import JSON backup | JSON बैकअप आयात करें | `UNVERIFIED` |

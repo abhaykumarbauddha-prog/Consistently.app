@@ -52,7 +52,7 @@
   "archivedEmpty": "कोई संग्रहीत आदत नहीं है।",
   "settingsDataBackup": "डेटा और बैकअप",
   "settingsExportJson": "JSON बैकअप निर्यात करें",
-  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v1)",
+  "settingsExportJsonSub": "पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6)",
   "settingsExportCsv": "CSV निर्यात करें",
   "settingsExportCsvSub": "आदतों के नाम सहित लॉग्स",
   "settingsImportJson": "JSON बैकअप आयात करें",

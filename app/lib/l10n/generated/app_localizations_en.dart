@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportJson => 'Export JSON backup';
 
   @override
-  String get settingsExportJsonSub => 'Full versioned backup (schema v1)';
+  String get settingsExportJsonSub => 'Full versioned backup (schema v6)';
 
   @override
   String get settingsExportCsv => 'Export CSV';

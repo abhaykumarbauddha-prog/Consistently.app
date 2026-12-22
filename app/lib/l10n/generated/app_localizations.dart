@@ -413,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExportJsonSub.
   ///
   /// In en, this message translates to:
-  /// **'Full versioned backup (schema v1)'**
+  /// **'Full versioned backup (schema v6)'**
   String get settingsExportJsonSub;
 
   /// No description provided for @settingsExportCsv.

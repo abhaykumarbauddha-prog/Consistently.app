@@ -170,7 +170,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsExportJson => 'JSON बैकअप निर्यात करें';
 
   @override
-  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v1)';
+  String get settingsExportJsonSub => 'पूर्ण संस्करणयुक्त बैकअप (स्कीमा v6)';
 
   @override
   String get settingsExportCsv => 'CSV निर्यात करें';
