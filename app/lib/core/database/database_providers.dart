@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/checkin/data/checkin_repository.dart';
 import '../../features/focus/data/focus_repository.dart';
 import '../../features/goals/data/goal_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
@@ -58,4 +59,9 @@ final Provider<HabitMilestoneRepository> habitMilestoneRepositoryProvider =
     Provider<HabitMilestoneRepository>(
       (Ref ref) =>
           DriftHabitMilestoneRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final Provider<CheckinRepository> checkinRepositoryProvider =
+    Provider<CheckinRepository>(
+      (Ref ref) => DriftCheckinRepository(ref.watch(appDatabaseProvider)),
     );

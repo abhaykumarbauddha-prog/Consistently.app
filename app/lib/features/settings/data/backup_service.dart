@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../checkin/domain/checkin_models.dart';
 import '../../focus/domain/focus_enums.dart';
 import '../../habits/domain/habit_enums.dart';
 
@@ -30,6 +31,8 @@ class ImportSummary {
     this.goalHabitsImported = 0,
     this.hardDaysImported = 0,
     this.milestonesImported = 0,
+    this.dailyPrioritiesImported = 0,
+    this.eveningCheckinsImported = 0,
   });
 
   final int habitsImported;
@@ -40,13 +43,15 @@ class ImportSummary {
   final int goalHabitsImported;
   final int hardDaysImported;
   final int milestonesImported;
+  final int dailyPrioritiesImported;
+  final int eveningCheckinsImported;
 }
 
 /// Versioned JSON backup, flattened CSV export, transactional import, and wipe.
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 5;
+  static const int currentSchemaVersion = 6;
 
   final AppDatabase _db;
 
@@ -60,6 +65,8 @@ class BackupService {
     final goalHabits = await _db.select(_db.goalHabits).get();
     final hardDays = await _db.select(_db.hardDays).get();
     final milestones = await _db.select(_db.habitMilestones).get();
+    final priorities = await _db.select(_db.dailyPriorities).get();
+    final checkins = await _db.select(_db.eveningCheckins).get();
 
     final payload = <String, Object?>{
       'schemaVersion': currentSchemaVersion,
@@ -184,6 +191,33 @@ class BackupService {
             },
           )
           .toList(),
+      'dailyPriorities': priorities
+          .map(
+            (DailyPriority p) => <String, Object?>{
+              'id': p.id,
+              'date': p.date,
+              'title': p.title,
+              'done': p.done,
+              'sortOrder': p.sortOrder,
+              'createdAt': p.createdAt.toUtc().toIso8601String(),
+              'updatedAt': p.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': p.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
+      'eveningCheckins': checkins
+          .map(
+            (EveningCheckin c) => <String, Object?>{
+              'id': c.id,
+              'date': c.date,
+              'blocker': c.blocker?.wireValue,
+              'note': c.note,
+              'createdAt': c.createdAt.toUtc().toIso8601String(),
+              'updatedAt': c.updatedAt.toUtc().toIso8601String(),
+              'deletedAt': c.deletedAt?.toUtc().toIso8601String(),
+            },
+          )
+          .toList(),
     };
 
     return const JsonEncoder.withIndent('  ').convert(payload);
@@ -239,11 +273,7 @@ class BackupService {
     }
 
     final version = decoded['schemaVersion'];
-    if (version != 1 &&
-        version != 2 &&
-        version != 3 &&
-        version != 4 &&
-        version != currentSchemaVersion) {
+    if (version is! int || version < 1 || version > currentSchemaVersion) {
       throw BackupValidationException(
         'Unsupported backup schema version: $version (expected 1..$currentSchemaVersion).',
       );
@@ -257,6 +287,8 @@ class BackupService {
     final rawGoalHabits = decoded['goalHabits'];
     final rawHardDays = decoded['hardDays'];
     final rawMilestones = decoded['habitMilestones'];
+    final rawPriorities = decoded['dailyPriorities'];
+    final rawCheckins = decoded['eveningCheckins'];
 
     if (rawHabits is! List<dynamic> ||
         rawLogs is! List<dynamic> ||
@@ -290,6 +322,16 @@ class BackupService {
         'habitMilestones must be an array when present.',
       );
     }
+    if (rawPriorities != null && rawPriorities is! List<dynamic>) {
+      throw const BackupValidationException(
+        'dailyPriorities must be an array when present.',
+      );
+    }
+    if (rawCheckins != null && rawCheckins is! List<dynamic>) {
+      throw const BackupValidationException(
+        'eveningCheckins must be an array when present.',
+      );
+    }
     final focusList = rawFocusSessions is List<dynamic>
         ? rawFocusSessions
         : const <dynamic>[];
@@ -303,9 +345,17 @@ class BackupService {
     final milestonesList = rawMilestones is List<dynamic>
         ? rawMilestones
         : const <dynamic>[];
+    final prioritiesList = rawPriorities is List<dynamic>
+        ? rawPriorities
+        : const <dynamic>[];
+    final checkinsList = rawCheckins is List<dynamic>
+        ? rawCheckins
+        : const <dynamic>[];
 
     return _db.transaction(() async {
       if (mode == ImportMode.replace) {
+        await _db.delete(_db.eveningCheckins).go();
+        await _db.delete(_db.dailyPriorities).go();
         await _db.delete(_db.habitMilestones).go();
         await _db.delete(_db.hardDays).go();
         await _db.delete(_db.goalHabits).go();
@@ -484,6 +534,46 @@ class BackupService {
             );
       }
 
+      for (final raw in prioritiesList) {
+        final m = _requireMap(raw, 'dailyPriority');
+        await _db
+            .into(_db.dailyPriorities)
+            .insertOnConflictUpdate(
+              DailyPrioritiesCompanion.insert(
+                id: _requireString(m, 'id'),
+                date: _requireString(m, 'date'),
+                title: _requireString(m, 'title'),
+                done: Value<bool>(m['done'] as bool? ?? false),
+                sortOrder: Value<int>(m['sortOrder'] as int? ?? 0),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
+      for (final raw in checkinsList) {
+        final m = _requireMap(raw, 'eveningCheckin');
+        final rawBlocker = m['blocker'] as String?;
+        await _db
+            .into(_db.eveningCheckins)
+            .insertOnConflictUpdate(
+              EveningCheckinsCompanion.insert(
+                id: _requireString(m, 'id'),
+                date: _requireString(m, 'date'),
+                blocker: Value<CheckinBlocker?>(
+                  rawBlocker == null
+                      ? null
+                      : CheckinBlocker.fromWire(rawBlocker),
+                ),
+                note: Value<String?>(m['note'] as String?),
+                createdAt: _requireDateTime(m, 'createdAt'),
+                updatedAt: _requireDateTime(m, 'updatedAt'),
+                deletedAt: Value<DateTime?>(_optionalDateTime(m, 'deletedAt')),
+              ),
+            );
+      }
+
       return ImportSummary(
         habitsImported: rawHabits.length,
         logsImported: rawLogs.length,
@@ -493,6 +583,8 @@ class BackupService {
         goalHabitsImported: goalHabitsList.length,
         hardDaysImported: hardDaysList.length,
         milestonesImported: milestonesList.length,
+        dailyPrioritiesImported: prioritiesList.length,
+        eveningCheckinsImported: checkinsList.length,
       );
     });
   }
@@ -500,6 +592,8 @@ class BackupService {
   /// Permanently deletes all local data across all tables.
   Future<void> deleteAllData() {
     return _db.transaction(() async {
+      await _db.delete(_db.eveningCheckins).go();
+      await _db.delete(_db.dailyPriorities).go();
       await _db.delete(_db.habitMilestones).go();
       await _db.delete(_db.hardDays).go();
       await _db.delete(_db.goalHabits).go();

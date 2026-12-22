@@ -166,5 +166,33 @@
   "milestoneEditReward": "Edit reward",
   "milestoneSave": "Save",
   "milestoneCelebrationTitle": "Milestone reached",
-  "milestoneCelebrationButton": "Keep going"
+  "milestoneCelebrationButton": "Keep going",
+  "top3Title": "Daily Top 3",
+  "top3AddHint": "Add a priority for today...",
+  "top3AddButton": "Add",
+  "top3Empty": "Pick up to 3 priorities for today (separate from streaks).",
+  "top3LimitReached": "3/3 priorities added for today.",
+  "checkinTitle": "Evening check-in",
+  "checkinPromptTitle": "Ready for a 30-second evening check-in?",
+  "checkinPromptAction": "Check in",
+  "checkinBlockerLabel": "Main blocker (optional)",
+  "checkinNoteLabel": "One-line note (optional)",
+  "checkinSaveButton": "Save check-in",
+  "checkinSavedToast": "Evening check-in saved.",
+  "blockerTired": "Tired",
+  "blockerPhone": "Phone / social media",
+  "blockerMotivation": "Low motivation",
+  "blockerWork": "Too much work",
+  "blockerUnexpected": "Unexpected event",
+  "blockerOther": "Other",
+  "checkinInsightTitle": "Priorities & check-ins",
+  "checkinPrioritiesRate7": "Top 3 (7 days)",
+  "checkinTopBlockerFormat": "{blocker} on {count} of {total} check-ins",
+  "@checkinTopBlockerFormat": {
+    "placeholders": {
+      "blocker": { "type": "String" },
+      "count": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  }
 }

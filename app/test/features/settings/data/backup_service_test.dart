@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:consistently/core/database/app_database.dart';
+import 'package:consistently/features/checkin/data/checkin_repository.dart';
+import 'package:consistently/features/checkin/domain/checkin_models.dart';
 import 'package:consistently/features/focus/data/focus_repository.dart';
 import 'package:consistently/features/focus/domain/focus_enums.dart';
 import 'package:consistently/features/goals/data/goal_repository.dart';
@@ -97,6 +99,18 @@ void main() {
       today: '2026-12-20',
       now: DateTime.utc(2026, 12, 20),
     );
+    final checkinRepo = DriftCheckinRepository(db);
+    await checkinRepo.addPriority(
+      date: '2026-12-20',
+      title: 'Finish lab report',
+      now: DateTime.utc(2026, 12, 20),
+    );
+    await checkinRepo.upsertCheckin(
+      date: '2026-12-20',
+      blocker: CheckinBlocker.tired,
+      note: 'Late lecture',
+      now: DateTime.utc(2026, 12, 20),
+    );
 
     final json = await backup.exportJson(now: DateTime.utc(2026, 12, 20));
     final csv = await backup.exportCsv();
@@ -112,6 +126,8 @@ void main() {
     expect(await db.select(db.goalHabits).get(), isEmpty);
     expect(await db.select(db.hardDays).get(), isEmpty);
     expect(await db.select(db.habitMilestones).get(), isEmpty);
+    expect(await db.select(db.dailyPriorities).get(), isEmpty);
+    expect(await db.select(db.eveningCheckins).get(), isEmpty);
 
     final summary = await backup.importJson(json, mode: ImportMode.replace);
     expect(summary.habitsImported, 1);
@@ -122,10 +138,15 @@ void main() {
     expect(summary.goalHabitsImported, 1);
     expect(summary.hardDaysImported, 1);
     expect(summary.milestonesImported, 1);
+    expect(summary.dailyPrioritiesImported, 1);
+    expect(summary.eveningCheckinsImported, 1);
     expect(await hardDayRepo.isHardDay('2026-12-20'), isTrue);
     final restoredMs = await milestoneRepo.getForHabit(habit.id);
     expect(restoredMs.single.rewardText, 'Coffee treat');
     expect(restoredMs.single.reachedOn, '2026-12-20');
+    final restoredCheckin = await checkinRepo.getCheckinForDate('2026-12-20');
+    expect(restoredCheckin?.blocker, CheckinBlocker.tired);
+    expect(restoredCheckin?.note, 'Late lecture');
 
     final restoredGoal = await goalRepo.getById(goal.id);
     expect(restoredGoal?.title, 'Finish Semester');

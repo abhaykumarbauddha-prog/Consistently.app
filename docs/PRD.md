@@ -177,3 +177,8 @@ Matches the live landing page (`consistentlyapp.vercel.app`, defined in [styles.
 - Each threshold is celebrated at most **once per habit, ever** (even after a streak reset).
 - Backfilled edits (older than yesterday) and data imports mark reached thresholds silently.
 - Optional self-set reward text (max 80 chars) per threshold on Habit Detail, shown in the calm celebration sheet (built-in Flutter animations only, skipped when reduce-motion is enabled).
+
+## 12. Daily Top 3 & Evening Check-in (Phase 17)
+- Collapsible Daily Top 3 card on Today (max 3 priorities/date, quick add, check-off, reorder, soft delete). Separate from habits and streaks; unfinished items do not carry over automatically.
+- Evening check-in screen (reachable anytime from Today AppBar, gentle prompt card after 18:00 local time): review today's priorities, optional blocker tag (`tired`, `phone_or_social_media`, `low_motivation`, `too_much_work`, `unexpected_event`, `other`), optional one-line note (max 200 chars).
+- Pure-Dart insights: 7-day priorities completion rate; most common 30-day blocker only when `>= 7` check-ins have a blocker (`"X on n of m check-ins"`). No causal wording or advice.

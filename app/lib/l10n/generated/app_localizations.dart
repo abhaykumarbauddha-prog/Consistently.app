@@ -937,6 +937,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep going'**
   String get milestoneCelebrationButton;
+
+  /// No description provided for @top3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Top 3'**
+  String get top3Title;
+
+  /// No description provided for @top3AddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a priority for today...'**
+  String get top3AddHint;
+
+  /// No description provided for @top3AddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get top3AddButton;
+
+  /// No description provided for @top3Empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 3 priorities for today (separate from streaks).'**
+  String get top3Empty;
+
+  /// No description provided for @top3LimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'3/3 priorities added for today.'**
+  String get top3LimitReached;
+
+  /// No description provided for @checkinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening check-in'**
+  String get checkinTitle;
+
+  /// No description provided for @checkinPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a 30-second evening check-in?'**
+  String get checkinPromptTitle;
+
+  /// No description provided for @checkinPromptAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkinPromptAction;
+
+  /// No description provided for @checkinBlockerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Main blocker (optional)'**
+  String get checkinBlockerLabel;
+
+  /// No description provided for @checkinNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One-line note (optional)'**
+  String get checkinNoteLabel;
+
+  /// No description provided for @checkinSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save check-in'**
+  String get checkinSaveButton;
+
+  /// No description provided for @checkinSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening check-in saved.'**
+  String get checkinSavedToast;
+
+  /// No description provided for @blockerTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get blockerTired;
+
+  /// No description provided for @blockerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone / social media'**
+  String get blockerPhone;
+
+  /// No description provided for @blockerMotivation.
+  ///
+  /// In en, this message translates to:
+  /// **'Low motivation'**
+  String get blockerMotivation;
+
+  /// No description provided for @blockerWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much work'**
+  String get blockerWork;
+
+  /// No description provided for @blockerUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected event'**
+  String get blockerUnexpected;
+
+  /// No description provided for @blockerOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get blockerOther;
+
+  /// No description provided for @checkinInsightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Priorities & check-ins'**
+  String get checkinInsightTitle;
+
+  /// No description provided for @checkinPrioritiesRate7.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 (7 days)'**
+  String get checkinPrioritiesRate7;
+
+  /// No description provided for @checkinTopBlockerFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'{blocker} on {count} of {total} check-ins'**
+  String checkinTopBlockerFormat(String blocker, int count, int total);
 }
 
 class _AppLocalizationsDelegate

@@ -287,3 +287,20 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Acceptance criteria:**
 - All Phase 16 tests pass.
 - `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.
+
+---
+
+## Phase 17 — Daily Top 3 and evening check-in
+**Goal:** Lightweight daily Top 3 priorities and a 30-second evening check-in with factual blocker insights.
+
+**Tasks:**
+- [x] Add `daily_priorities` and `evening_checkins` tables (Drift `schemaVersion = 6`, v5→v6 migration).
+- [x] Implement pure-Dart `CheckinInsightsCalculator` (7-day priority rate, 30-day top blocker with `>= 7` minimum-data threshold, post-18:00 prompt rule).
+- [x] Build collapsible `DailyTop3Card`, `EveningCheckinPromptCard`, and `EveningCheckinScreen`.
+- [x] Bump backup export/import to `schemaVersion = 6` (imports v1–v6) and wipe new tables in `deleteAllData()`.
+- [x] Localize Phase 17 strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add insights, repository, widget, migration v5→v6, and backup tests.
+
+**Acceptance criteria:**
+- All Phase 17 tests pass.
+- `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` pass.

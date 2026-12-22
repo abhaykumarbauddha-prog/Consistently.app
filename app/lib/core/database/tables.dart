@@ -170,3 +170,40 @@ class HabitMilestones extends Table {
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
+
+/// Daily Top 3 priorities (Phase 17). Max 3 non-deleted per date enforced in
+/// the repository. Completely separate from habits and streaks.
+class DailyPriorities extends Table {
+  TextColumn get id => text()();
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  TextColumn get date => text().withLength(min: 10, max: 10)();
+  TextColumn get title => text().withLength(min: 1, max: 80)();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Evening check-in per local day (Phase 17). Uniqueness on non-deleted `date`
+/// is enforced via partial SQLite unique index
+/// `idx_evening_checkins_active_date`.
+class EveningCheckins extends Table {
+  TextColumn get id => text()();
+
+  /// Local calendar day in "YYYY-MM-DD" format.
+  TextColumn get date => text().withLength(min: 10, max: 10)();
+  TextColumn get blocker =>
+      text().map(const CheckinBlockerConverter()).nullable()();
+  TextColumn get note => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}

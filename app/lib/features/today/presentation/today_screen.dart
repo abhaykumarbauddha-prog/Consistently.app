@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../checkin/presentation/widgets/daily_top3_card.dart';
+import '../../checkin/presentation/widgets/evening_checkin_prompt_card.dart';
 import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../habits/presentation/habit_form_modal.dart';
@@ -25,6 +27,11 @@ class TodayScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Today'),
         actions: <Widget>[
+          IconButton(
+            tooltip: 'Evening check-in',
+            icon: const Icon(Icons.nights_stay_outlined),
+            onPressed: () => context.push('/checkin'),
+          ),
           IconButton(
             tooltip: 'Goals',
             icon: const Icon(Icons.flag_outlined),
@@ -85,6 +92,8 @@ class TodayScreen extends ConsumerWidget {
                         );
                       },
                     ),
+                  const DailyTop3Card(),
+                  const EveningCheckinPromptCard(),
                 ],
               ),
             ),

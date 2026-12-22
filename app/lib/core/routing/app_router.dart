@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/checkin/presentation/evening_checkin_screen.dart';
 import '../../features/focus/presentation/focus_screen.dart';
 import '../../features/goals/presentation/goal_detail_screen.dart';
 import '../../features/goals/presentation/goals_screen.dart';
@@ -69,6 +70,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: '/focus',
         builder: (BuildContext context, GoRouterState state) =>
             const FocusScreen(),
+      ),
+      GoRoute(
+        path: '/checkin',
+        builder: (BuildContext context, GoRouterState state) =>
+            const EveningCheckinScreen(),
       ),
       GoRoute(
         path: '/goals',

@@ -5,6 +5,10 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 17 — Daily Top 3 & evening check-in:** Collapsible Top 3 card on Today (max 3 priorities/date, reorder, check-off, soft delete; separate from streaks), 30-second evening check-in screen with optional blocker tag & note (gentle prompt after 18:00 local time), and pure-Dart factual insights (7-day priority rate, 30-day top blocker when `>= 7` check-ins have a blocker).
+- Drift `schemaVersion` bumped from `5` to `6` (`daily_priorities`, `evening_checkins` + v5→v6 migration).
+- JSON backup export/import bumped to `schemaVersion: 6` (continues importing v1–v5) and `deleteAllData()` clears both tables.
+- English/Hindi Top 3 & check-in localization keys (Hindi marked machine-drafted / `UNVERIFIED` in `docs/L10N_REVIEW.md`).
 - **Phase 16 — Milestones & self-set rewards:** Streak thresholds `7, 21, 30, 66, 100` days (`habit_milestones`, created lazily). Once-only calm celebration sheet respecting reduce-motion; silent marking on backfill/import; editable rewards (max 80 chars) on Habit Detail.
 - Drift `schemaVersion` bumped from `4` to `5` (`habit_milestones` + v4→v5 migration).
 - JSON backup export/import bumped to `schemaVersion: 5` (continues importing v1–v4) and `deleteAllData()` clears `habit_milestones`.

@@ -456,4 +456,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milestoneCelebrationButton => 'Keep going';
+
+  @override
+  String get top3Title => 'Daily Top 3';
+
+  @override
+  String get top3AddHint => 'Add a priority for today...';
+
+  @override
+  String get top3AddButton => 'Add';
+
+  @override
+  String get top3Empty =>
+      'Pick up to 3 priorities for today (separate from streaks).';
+
+  @override
+  String get top3LimitReached => '3/3 priorities added for today.';
+
+  @override
+  String get checkinTitle => 'Evening check-in';
+
+  @override
+  String get checkinPromptTitle => 'Ready for a 30-second evening check-in?';
+
+  @override
+  String get checkinPromptAction => 'Check in';
+
+  @override
+  String get checkinBlockerLabel => 'Main blocker (optional)';
+
+  @override
+  String get checkinNoteLabel => 'One-line note (optional)';
+
+  @override
+  String get checkinSaveButton => 'Save check-in';
+
+  @override
+  String get checkinSavedToast => 'Evening check-in saved.';
+
+  @override
+  String get blockerTired => 'Tired';
+
+  @override
+  String get blockerPhone => 'Phone / social media';
+
+  @override
+  String get blockerMotivation => 'Low motivation';
+
+  @override
+  String get blockerWork => 'Too much work';
+
+  @override
+  String get blockerUnexpected => 'Unexpected event';
+
+  @override
+  String get blockerOther => 'Other';
+
+  @override
+  String get checkinInsightTitle => 'Priorities & check-ins';
+
+  @override
+  String get checkinPrioritiesRate7 => 'Top 3 (7 days)';
+
+  @override
+  String checkinTopBlockerFormat(String blocker, int count, int total) {
+    return '$blocker on $count of $total check-ins';
+  }
 }

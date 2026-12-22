@@ -457,4 +457,70 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get milestoneCelebrationButton => 'आगे बढ़ते रहें';
+
+  @override
+  String get top3Title => 'आज की शीर्ष 3 प्राथमिकताएँ';
+
+  @override
+  String get top3AddHint => 'आज की प्राथमिकता जोड़ें...';
+
+  @override
+  String get top3AddButton => 'जोड़ें';
+
+  @override
+  String get top3Empty =>
+      'आज के लिए अधिकतम 3 प्राथमिकताएँ चुनें (स्ट्रीक से अलग)।';
+
+  @override
+  String get top3LimitReached => 'आज की 3/3 प्राथमिकताएँ जोड़ी जा चुकी हैं।';
+
+  @override
+  String get checkinTitle => 'शाम की समीक्षा';
+
+  @override
+  String get checkinPromptTitle => '30 सेकंड की शाम की समीक्षा करें?';
+
+  @override
+  String get checkinPromptAction => 'समीक्षा करें';
+
+  @override
+  String get checkinBlockerLabel => 'मुख्य बाधा (वैकल्पिक)';
+
+  @override
+  String get checkinNoteLabel => 'एक-लाइन नोट (वैकल्पिक)';
+
+  @override
+  String get checkinSaveButton => 'समीक्षा सहेजें';
+
+  @override
+  String get checkinSavedToast => 'शाम की समीक्षा सहेजी गई।';
+
+  @override
+  String get blockerTired => 'थकान';
+
+  @override
+  String get blockerPhone => 'फ़ोन / सोशल मीडिया';
+
+  @override
+  String get blockerMotivation => 'कम प्रेरणा';
+
+  @override
+  String get blockerWork => 'ज़्यादा काम';
+
+  @override
+  String get blockerUnexpected => 'अप्रत्याशित घटना';
+
+  @override
+  String get blockerOther => 'अन्य';
+
+  @override
+  String get checkinInsightTitle => 'प्राथमिकताएँ और समीक्षा';
+
+  @override
+  String get checkinPrioritiesRate7 => 'शीर्ष 3 (7 दिन)';
+
+  @override
+  String checkinTopBlockerFormat(String blocker, int count, int total) {
+    return '$total में से $count समीक्षाओं में $blocker';
+  }
 }

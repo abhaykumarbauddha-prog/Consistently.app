@@ -144,3 +144,24 @@
 | `milestoneSave` | Save | सहेजें | `UNVERIFIED` |
 | `milestoneCelebrationTitle` | Milestone reached | मील का पत्थर हासिल | `UNVERIFIED` |
 | `milestoneCelebrationButton` | Keep going | आगे बढ़ते रहें | `UNVERIFIED` |
+| `top3Title` | Daily Top 3 | आज की शीर्ष 3 प्राथमिकताएँ | `UNVERIFIED` |
+| `top3AddHint` | Add a priority for today... | आज की प्राथमिकता जोड़ें... | `UNVERIFIED` |
+| `top3AddButton` | Add | जोड़ें | `UNVERIFIED` |
+| `top3Empty` | Pick up to 3 priorities for today (separate from streaks). | आज के लिए अधिकतम 3 प्राथमिकताएँ चुनें (स्ट्रीक से अलग)। | `UNVERIFIED` |
+| `top3LimitReached` | 3/3 priorities added for today. | आज की 3/3 प्राथमिकताएँ जोड़ी जा चुकी हैं। | `UNVERIFIED` |
+| `checkinTitle` | Evening check-in | शाम की समीक्षा | `UNVERIFIED` |
+| `checkinPromptTitle` | Ready for a 30-second evening check-in? | 30 सेकंड की शाम की समीक्षा करें? | `UNVERIFIED` |
+| `checkinPromptAction` | Check in | समीक्षा करें | `UNVERIFIED` |
+| `checkinBlockerLabel` | Main blocker (optional) | मुख्य बाधा (वैकल्पिक) | `UNVERIFIED` |
+| `checkinNoteLabel` | One-line note (optional) | एक-लाइन नोट (वैकल्पिक) | `UNVERIFIED` |
+| `checkinSaveButton` | Save check-in | समीक्षा सहेजें | `UNVERIFIED` |
+| `checkinSavedToast` | Evening check-in saved. | शाम की समीक्षा सहेजी गई। | `UNVERIFIED` |
+| `blockerTired` | Tired | थकान | `UNVERIFIED` |
+| `blockerPhone` | Phone / social media | फ़ोन / सोशल मीडिया | `UNVERIFIED` |
+| `blockerMotivation` | Low motivation | कम प्रेरणा | `UNVERIFIED` |
+| `blockerWork` | Too much work | ज़्यादा काम | `UNVERIFIED` |
+| `blockerUnexpected` | Unexpected event | अप्रत्याशित घटना | `UNVERIFIED` |
+| `blockerOther` | Other | अन्य | `UNVERIFIED` |
+| `checkinInsightTitle` | Priorities & check-ins | प्राथमिकताएँ और समीक्षा | `UNVERIFIED` |
+| `checkinPrioritiesRate7` | Top 3 (7 days) | शीर्ष 3 (7 दिन) | `UNVERIFIED` |
+| `checkinTopBlockerFormat` | `{blocker} on {count} of {total} check-ins` | `{total} में से {count} समीक्षाओं में {blocker}` | `UNVERIFIED` |

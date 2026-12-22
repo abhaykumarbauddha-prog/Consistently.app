@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../features/checkin/domain/checkin_models.dart';
 import '../../features/focus/domain/focus_enums.dart';
 import '../../features/habits/domain/habit_enums.dart';
 import 'converters.dart';
@@ -27,6 +28,8 @@ part 'app_database.g.dart';
     GoalHabits,
     HardDays,
     HabitMilestones,
+    DailyPriorities,
+    EveningCheckins,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -34,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +54,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_habit_milestones_active_unique '
         'ON habit_milestones (habit_id, threshold) WHERE deleted_at IS NULL',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_evening_checkins_active_date '
+        'ON evening_checkins (date) WHERE deleted_at IS NULL',
       );
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -79,6 +86,14 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_habit_milestones_active_unique '
           'ON habit_milestones (habit_id, threshold) WHERE deleted_at IS NULL',
+        );
+      }
+      if (from < 6) {
+        await m.createTable(dailyPriorities);
+        await m.createTable(eveningCheckins);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_evening_checkins_active_date '
+          'ON evening_checkins (date) WHERE deleted_at IS NULL',
         );
       }
     },
