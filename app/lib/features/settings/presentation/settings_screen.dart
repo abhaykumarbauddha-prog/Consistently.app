@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/database/database_providers.dart';
 import '../../../core/theme/app_colors.dart';
@@ -18,6 +19,7 @@ import '../../quicklog/domain/hotkey_config.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../data/backup_service.dart';
 import '../data/settings_repository.dart';
+import '../domain/feedback_builder.dart';
 
 final StreamProvider<Map<String, String>> settingsMapProvider =
     StreamProvider<Map<String, String>>(
@@ -318,10 +320,47 @@ class SettingsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               Card(
-                child: ListTile(
-                  leading: const Icon(Icons.info_outline_rounded),
-                  title: Text(l10n.settingsAboutTitle),
-                  subtitle: Text(l10n.settingsAboutSub),
+                child: Column(
+                  children: <Widget>[
+                    SwitchListTile(
+                      secondary: const Icon(Icons.privacy_tip_outlined),
+                      title: const Text('Help improve Consistently'),
+                      subtitle: const Text(
+                        'Optional opt-in only (no telemetry SDK installed in v0.1.0).',
+                      ),
+                      value: settings[SettingKeys.helpImproveOptIn] == 'true',
+                      onChanged: (bool value) => ref
+                          .read(settingsRepositoryProvider)
+                          .setValue(
+                            SettingKeys.helpImproveOptIn,
+                            value ? 'true' : 'false',
+                          ),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.feedback_outlined),
+                      title: const Text('Send feedback'),
+                      subtitle: const Text(
+                        'Preview included diagnostics before emailing',
+                      ),
+                      onTap: () =>
+                          _openFeedbackPreview(context, locale.languageCode),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.new_releases_outlined),
+                      title: const Text("What's new"),
+                      subtitle: const Text('v0.1.0+1 release notes'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/settings/whats-new'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.info_outline_rounded),
+                      title: Text(l10n.settingsAboutTitle),
+                      subtitle: Text(l10n.settingsAboutSub),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 8),
@@ -340,6 +379,58 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _openFeedbackPreview(
+    BuildContext context,
+    String localeCode,
+  ) async {
+    final osName = kIsWeb ? 'web' : defaultTargetPlatform.name;
+    final preview = FeedbackBuilder.buildPreviewBody(
+      osName: osName,
+      localeCode: localeCode,
+    );
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        title: const Text('Send feedback'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Text(
+              'Only the details below will be pre-filled. Your habits and notes are never included:',
+            ),
+            const SizedBox(height: 12),
+            SelectableText(preview),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Open email app'),
+          ),
+        ],
+      ),
+    );
+    if (proceed != true) return;
+
+    final uri = FeedbackBuilder.buildMailtoUri(
+      osName: osName,
+      localeCode: localeCode,
+    );
+    final launched = await launchUrl(uri);
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open email app on this device.'),
+        ),
+      );
+    }
   }
 
   Future<void> _pickDefaultReminder(

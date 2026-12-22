@@ -6,6 +6,7 @@ import '../../features/habits/presentation/archived_habits_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/settings/presentation/whats_new_screen.dart';
 import '../../features/stats/presentation/calendar_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/today/presentation/today_screen.dart';
@@ -75,6 +76,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: '/settings/archived',
         builder: (BuildContext context, GoRouterState state) =>
             const ArchivedHabitsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/whats-new',
+        builder: (BuildContext context, GoRouterState state) =>
+            const WhatsNewScreen(),
       ),
     ],
   );

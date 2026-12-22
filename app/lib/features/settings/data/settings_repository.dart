@@ -12,6 +12,7 @@ abstract final class SettingKeys {
   static const String onboardingComplete = 'onboarding_complete';
   static const String aiEnabled = 'ai_enabled';
   static const String quickAddHotkey = 'quick_add_hotkey';
+  static const String helpImproveOptIn = 'help_improve_opt_in';
 }
 
 abstract interface class SettingsRepository {
