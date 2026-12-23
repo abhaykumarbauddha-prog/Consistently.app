@@ -638,4 +638,45 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get moodPrivacyNote =>
       'मूड और ऊर्जा लॉग केवल डिवाइस पर रहते हैं, JSON निर्यात में शामिल होते हैं, और सारा डेटा हटाने पर मिट जाते हैं।';
+
+  @override
+  String get authSectionTitle => 'खाता और सिंक';
+
+  @override
+  String get authGuestNote =>
+      'आप गेस्ट मोड का उपयोग कर रहे हैं। केवल वैकल्पिक क्लाउड सिंक के लिए साइन इन करें।';
+
+  @override
+  String get authEmailOtpButton => 'ईमेल कोड';
+
+  @override
+  String get authGoogleButton => 'Google';
+
+  @override
+  String get authAppleButton => 'Apple';
+
+  @override
+  String get authEmailLabel => 'ईमेल पता';
+
+  @override
+  String get authOtpCodeLabel => '6-अंकों का कोड';
+
+  @override
+  String get authSendCodeButton => 'कोड भेजें';
+
+  @override
+  String get authVerifyButton => 'सत्यापित करें और साइन इन करें';
+
+  @override
+  String get authSignOutButton => 'साइन आउट (स्थानीय डेटा रखें)';
+
+  @override
+  String get authDeleteAccountButton => 'खाता और क्लाउड डेटा हटाएँ';
+
+  @override
+  String get authDeleteConfirmTitle => 'क्या खाता स्थायी रूप से हटाएँ?';
+
+  @override
+  String get authDeleteConfirmBody =>
+      'यह आपका क्लाउड खाता, सिंक की गई आदतें और स्थानीय डेटा स्थायी रूप से हटा देगा। कॉपी चाहिए तो पहले JSON बैकअप निर्यात करें।';
 }

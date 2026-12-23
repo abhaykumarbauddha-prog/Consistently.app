@@ -637,4 +637,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moodPrivacyNote =>
       'Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data.';
+
+  @override
+  String get authSectionTitle => 'Account & sync';
+
+  @override
+  String get authGuestNote =>
+      'You are using guest mode. Sign in only if you want optional cloud sync.';
+
+  @override
+  String get authEmailOtpButton => 'Email code';
+
+  @override
+  String get authGoogleButton => 'Google';
+
+  @override
+  String get authAppleButton => 'Apple';
+
+  @override
+  String get authEmailLabel => 'Email address';
+
+  @override
+  String get authOtpCodeLabel => '6-digit code';
+
+  @override
+  String get authSendCodeButton => 'Send code';
+
+  @override
+  String get authVerifyButton => 'Verify & sign in';
+
+  @override
+  String get authSignOutButton => 'Sign out (keep local data)';
+
+  @override
+  String get authDeleteAccountButton => 'Delete account & cloud data';
+
+  @override
+  String get authDeleteConfirmTitle => 'Delete account permanently?';
+
+  @override
+  String get authDeleteConfirmBody =>
+      'This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy.';
 }

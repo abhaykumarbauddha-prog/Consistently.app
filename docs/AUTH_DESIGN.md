@@ -1,6 +1,6 @@
 # Optional Sign-In & Accounts — Design Document (Phase 10B)
 
-> **Status:** PROPOSED — awaiting user approval. **No app code has been written and no packages have been added.**
+> **Status:** PARTIALLY IMPLEMENTED (Phase 10B core domain, feature-flagged UI, docs, and `FakeAuthClient` tests complete). Live `supabase_flutter` / `google_sign_in` / `sign_in_with_apple` SDK wiring remains pending console keys and real-device testing (`UNVERIFIED`).
 > **Extends:** [SYNC_DESIGN.md](SYNC_DESIGN.md) (Phase 10) for Drift `schemaVersion = 9`.
 > **Rule:** Anything not directly tested or verified on a real device/console is marked **`UNVERIFIED`**.
 

@@ -260,5 +260,18 @@
       "avg": { "type": "String" }
     }
   },
-  "moodPrivacyNote": "Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data."
+  "moodPrivacyNote": "Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data.",
+  "authSectionTitle": "Account & sync",
+  "authGuestNote": "You are using guest mode. Sign in only if you want optional cloud sync.",
+  "authEmailOtpButton": "Email code",
+  "authGoogleButton": "Google",
+  "authAppleButton": "Apple",
+  "authEmailLabel": "Email address",
+  "authOtpCodeLabel": "6-digit code",
+  "authSendCodeButton": "Send code",
+  "authVerifyButton": "Verify & sign in",
+  "authSignOutButton": "Sign out (keep local data)",
+  "authDeleteAccountButton": "Delete account & cloud data",
+  "authDeleteConfirmTitle": "Delete account permanently?",
+  "authDeleteConfirmBody": "This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy."
 }

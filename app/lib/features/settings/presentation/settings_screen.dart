@@ -15,6 +15,7 @@ import '../../../core/theme/locale_provider.dart';
 import '../../../core/theme/theme_mode_provider.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../auth/presentation/account_sync_section.dart';
 import '../../quicklog/domain/hotkey_config.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../data/backup_service.dart';
@@ -69,6 +70,7 @@ class SettingsScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: <Widget>[
+              const AccountSyncSection(),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),

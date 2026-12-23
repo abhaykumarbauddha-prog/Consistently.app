@@ -34,3 +34,9 @@ Replace this placeholder with your real support email before App Store / Play St
 - They are **included in JSON backups** (clearly noted in Settings) so you control your own export.
 - They are permanently removed by **Delete all data**.
 - They are **never** sent to any server or AI feature unless an explicit opt-in is added in a future release.
+
+## Optional Sign-In & Cloud Sync (Phase 10B — behind `ENABLE_CLOUD_SYNC`)
+- **Guest mode is the default.** In offline-only builds (`ENABLE_CLOUD_SYNC=false`), zero data leaves your device and no sign-in UI is shown.
+- If you explicitly opt into sign-in in a sync-enabled build, we request **only** your email address, display name, and avatar URL from your chosen provider (Email OTP, Google, or Sign in with Apple).
+- `mood_logs` remain **strictly on-device** and are excluded from automatic cloud sync.
+- You can export your data anytime (JSON/CSV), sign out while keeping local data, or permanently delete your account and cloud data in-app (DPDP Act 2023 & GDPR Art. 17).

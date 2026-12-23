@@ -1261,6 +1261,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mood and energy logs stay strictly on-device, are included in JSON exports, and are removed by Delete all data.'**
   String get moodPrivacyNote;
+
+  /// No description provided for @authSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & sync'**
+  String get authSectionTitle;
+
+  /// No description provided for @authGuestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You are using guest mode. Sign in only if you want optional cloud sync.'**
+  String get authGuestNote;
+
+  /// No description provided for @authEmailOtpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Email code'**
+  String get authEmailOtpButton;
+
+  /// No description provided for @authGoogleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get authGoogleButton;
+
+  /// No description provided for @authAppleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get authAppleButton;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailLabel;
+
+  /// No description provided for @authOtpCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get authOtpCodeLabel;
+
+  /// No description provided for @authSendCodeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get authSendCodeButton;
+
+  /// No description provided for @authVerifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & sign in'**
+  String get authVerifyButton;
+
+  /// No description provided for @authSignOutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out (keep local data)'**
+  String get authSignOutButton;
+
+  /// No description provided for @authDeleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account & cloud data'**
+  String get authDeleteAccountButton;
+
+  /// No description provided for @authDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account permanently?'**
+  String get authDeleteConfirmTitle;
+
+  /// No description provided for @authDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy.'**
+  String get authDeleteConfirmBody;
 }
 
 class _AppLocalizationsDelegate

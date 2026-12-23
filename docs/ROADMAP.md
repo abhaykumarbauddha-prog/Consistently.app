@@ -366,3 +366,16 @@ Build one phase per session, in order. Follow the Accuracy Rules in [AGENTS.md](
 **Tasks:**
 - [x] Write `docs/BUDDY_DESIGN.md` covering minimum-data sharing, short-lived invite codes, abuse/spam controls, RLS SQL outline, and GDPR/DPDP deletion.
 - [ ] Awaiting approval & live Phase 10 sync backend before implementation.
+
+---
+
+## Phase 10B — Optional sign-in (feature-flagged)
+**Goal:** Guest-first optional accounts (Email OTP, Google, Apple on iOS) strictly hidden behind `ENABLE_CLOUD_SYNC=false`.
+
+**Tasks:**
+- [x] Write and approve `docs/AUTH_DESIGN.md` (Apple Guideline 4.8, per-platform flows, RLS SQL for all 12 synced tables, `mood_logs` excluded).
+- [x] Implement pure-Dart `AuthService`, `AuthValidator`, `PlatformAuthCapability`, and feature-flagged `AccountSyncSection` in Settings.
+- [x] Update `docs/PRIVACY.md` and create draft `docs/TERMS.md`.
+- [x] Localize Phase 10B strings in EN/HI ARBs (Hindi marked `UNVERIFIED`).
+- [x] Add unit and widget tests using `FakeAuthClient`.
+- [ ] Live Supabase/Google/Apple SDK wiring pending console keys and device QA (`UNVERIFIED`).

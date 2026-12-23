@@ -5,6 +5,7 @@ All notable changes to **Consistently** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Phase 10B — Optional sign-in (feature-flagged, guest-by-default):** Added `docs/AUTH_DESIGN.md`, draft `docs/TERMS.md`, `AuthService` (Email 6-digit OTP, Google, Apple on iOS per Guideline 4.8, sign-out keeping local data, delete-account hook), and feature-flagged `AccountSyncSection` in Settings (completely hidden when `ENABLE_CLOUD_SYNC=false`). Tested with `FakeAuthClient`; live SDK wiring pending console keys (`UNVERIFIED`).
 - **Phase 20 — Energy & mood check-in:** On-device-only `mood_logs` (`1–5` scale, icons + text + semantics), `"How are you today?"` chip on Today, past-day editing from Calendar, and factual Stats insights card (`>= 14` entries: avg energy by weekday + mood on `>=80%` vs `<80%` completion days). Privacy documented in `docs/PRIVACY.md`.
 - Drift `schemaVersion` bumped from `8` to `9` (`mood_logs` + v8→v9 migration).
 - JSON backup export/import bumped to `schemaVersion: 9` (continues importing v1–v8; `deleteAllData()` clears `mood_logs`).

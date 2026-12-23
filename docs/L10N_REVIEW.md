@@ -198,3 +198,16 @@
 | `moodHighCompletionBucket` | `>=80% habit days ({days}d): {avg}` | `>=80% आदत दिन ({days} दिन): {avg}` | `UNVERIFIED` |
 | `moodLowCompletionBucket` | `<80% habit days ({days}d): {avg}` | `<80% आदत दिन ({days} दिन): {avg}` | `UNVERIFIED` |
 | `moodPrivacyNote` | Mood and energy logs stay strictly on-device... | मूड और ऊर्जा लॉग केवल डिवाइस पर रहते हैं... | `UNVERIFIED` |
+| `authSectionTitle` | Account & sync | खाता और सिंक | `UNVERIFIED` |
+| `authGuestNote` | You are using guest mode. Sign in only if you want optional cloud sync. | आप गेस्ट मोड का उपयोग कर रहे हैं। केवल वैकल्पिक क्लाउड सिंक के लिए साइन इन करें। | `UNVERIFIED` |
+| `authEmailOtpButton` | Email code | ईमेल कोड | `UNVERIFIED` |
+| `authGoogleButton` | Google | Google | `UNVERIFIED` |
+| `authAppleButton` | Apple | Apple | `UNVERIFIED` |
+| `authEmailLabel` | Email address | ईमेल पता | `UNVERIFIED` |
+| `authOtpCodeLabel` | 6-digit code | 6-अंकों का कोड | `UNVERIFIED` |
+| `authSendCodeButton` | Send code | कोड भेजें | `UNVERIFIED` |
+| `authVerifyButton` | Verify & sign in | सत्यापित करें और साइन इन करें | `UNVERIFIED` |
+| `authSignOutButton` | Sign out (keep local data) | साइन आउट (स्थानीय डेटा रखें) | `UNVERIFIED` |
+| `authDeleteAccountButton` | Delete account & cloud data | खाता और क्लाउड डेटा हटाएँ | `UNVERIFIED` |
+| `authDeleteConfirmTitle` | Delete account permanently? | क्या खाता स्थायी रूप से हटाएँ? | `UNVERIFIED` |
+| `authDeleteConfirmBody` | This permanently removes your cloud account... | यह आपका क्लाउड खाता... | `UNVERIFIED` |
