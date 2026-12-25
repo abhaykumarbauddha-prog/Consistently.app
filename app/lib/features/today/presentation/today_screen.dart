@@ -693,37 +693,65 @@ class _HabitCard extends ConsumerWidget {
     TodayActions actions,
     TodayHabitItem item,
   ) async {
-    final controller = TextEditingController(text: item.note ?? '');
     final saved = await showDialog<String>(
       context: context,
-      builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          title: Text('Note for ${item.habit.name}'),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            maxLines: 3,
-            decoration: const InputDecoration(
-              hintText: 'Add a quick reflection...',
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, controller.text),
-              child: const Text('Save'),
-            ),
-          ],
-        );
-      },
+      builder: (_) =>
+          _NoteInputDialog(habitName: item.habit.name, initialNote: item.note),
     );
-    controller.dispose();
     if (saved != null) {
       await actions.saveNote(item, saved);
     }
+  }
+}
+
+class _NoteInputDialog extends StatefulWidget {
+  const _NoteInputDialog({required this.habitName, this.initialNote});
+
+  final String habitName;
+  final String? initialNote;
+
+  @override
+  State<_NoteInputDialog> createState() => _NoteInputDialogState();
+}
+
+class _NoteInputDialogState extends State<_NoteInputDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialNote ?? '');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('Note for ${widget.habitName}'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLines: 3,
+        decoration: const InputDecoration(
+          hintText: 'Add a quick reflection...',
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text('Save'),
+        ),
+      ],
+    );
   }
 }
 
@@ -828,40 +856,76 @@ class _HabitInlineControl extends ConsumerWidget {
     required int initialValue,
     required Future<void> Function(int value) onSubmit,
   }) async {
-    final controller = TextEditingController(text: '$initialValue');
     final result = await showDialog<int>(
       context: context,
-      builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          title: Text(title),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
-            decoration: InputDecoration(labelText: label),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () {
-                final parsed = int.tryParse(controller.text.trim()) ?? 0;
-                Navigator.pop(dialogContext, parsed);
-              },
-              child: const Text('Save'),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _NumberInputDialog(
+        title: title,
+        label: label,
+        initialValue: initialValue,
+      ),
     );
-    controller.dispose();
     if (result != null) {
       await onSubmit(result);
     }
+  }
+}
+
+class _NumberInputDialog extends StatefulWidget {
+  const _NumberInputDialog({
+    required this.title,
+    required this.label,
+    required this.initialValue,
+  });
+
+  final String title;
+  final String label;
+  final int initialValue;
+
+  @override
+  State<_NumberInputDialog> createState() => _NumberInputDialogState();
+}
+
+class _NumberInputDialogState extends State<_NumberInputDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: '${widget.initialValue}');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: <TextInputFormatter>[
+          FilteringTextInputFormatter.digitsOnly,
+        ],
+        decoration: InputDecoration(labelText: widget.label),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            final parsed = int.tryParse(_controller.text.trim()) ?? 0;
+            Navigator.pop(context, parsed);
+          },
+          child: const Text('Save'),
+        ),
+      ],
+    );
   }
 }

@@ -157,4 +157,90 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1));
     await db.close();
   });
+
+  testWidgets('saving note dialog disposes cleanly without assertion error', (
+    WidgetTester tester,
+  ) async {
+    final habit = await habitRepo.create(
+      const NewHabitInput(
+        name: 'Journal',
+        icon: 'read',
+        color: '#38BDF8',
+        type: HabitType.yesNo,
+        scheduleType: ScheduleType.daily,
+      ),
+      now: DateTime(2026, 12, 20),
+    );
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Quick actions'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add note'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      ),
+      'Good progress today',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    final logs = await logRepo.getLogsInRange(
+      habitId: habit.id,
+      startDate: today,
+      endDate: today,
+    );
+    expect(logs.single.note, 'Good progress today');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+    await db.close();
+  });
+
+  testWidgets(
+    'saving number input dialog disposes cleanly without assertion error',
+    (WidgetTester tester) async {
+      await habitRepo.create(
+        const NewHabitInput(
+          name: 'Water',
+          icon: 'water',
+          color: '#38BDF8',
+          type: HabitType.count,
+          targetValue: 8,
+          scheduleType: ScheduleType.daily,
+        ),
+        now: DateTime(2026, 12, 20),
+      );
+
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('0/8'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        '5',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('5/8'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(milliseconds: 1));
+      await db.close();
+    },
+  );
 }

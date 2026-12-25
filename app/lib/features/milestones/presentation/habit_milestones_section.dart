@@ -97,31 +97,13 @@ class HabitMilestonesSection extends ConsumerWidget {
     required int threshold,
     String? initialReward,
   }) async {
-    final l10n = AppLocalizations.of(context);
-    final controller = TextEditingController(text: initialReward ?? '');
     final saved = await showDialog<String?>(
       context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        title: Text(l10n.milestoneDayLabel(threshold)),
-        content: TextField(
-          controller: controller,
-          maxLength: MilestoneEngine.maxRewardLength,
-          autofocus: true,
-          decoration: InputDecoration(labelText: l10n.milestoneRewardLabel),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(null),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text),
-            child: Text(l10n.milestoneSave),
-          ),
-        ],
+      builder: (_) => _MilestoneRewardDialog(
+        threshold: threshold,
+        initialReward: initialReward,
       ),
     );
-    controller.dispose();
     if (saved == null) return;
     await ref
         .read(habitMilestoneRepositoryProvider)
@@ -130,5 +112,55 @@ class HabitMilestonesSection extends ConsumerWidget {
           threshold: threshold,
           rewardText: saved,
         );
+  }
+}
+
+class _MilestoneRewardDialog extends StatefulWidget {
+  const _MilestoneRewardDialog({required this.threshold, this.initialReward});
+
+  final int threshold;
+  final String? initialReward;
+
+  @override
+  State<_MilestoneRewardDialog> createState() => _MilestoneRewardDialogState();
+}
+
+class _MilestoneRewardDialogState extends State<_MilestoneRewardDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialReward ?? '');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.milestoneDayLabel(widget.threshold)),
+      content: TextField(
+        controller: _controller,
+        maxLength: MilestoneEngine.maxRewardLength,
+        autofocus: true,
+        decoration: InputDecoration(labelText: l10n.milestoneRewardLabel),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(null),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text),
+          child: Text(l10n.milestoneSave),
+        ),
+      ],
+    );
   }
 }

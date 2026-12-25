@@ -98,52 +98,10 @@ class AccountSyncSection extends ConsumerWidget {
   }
 
   Future<void> _showEmailOtpDialog(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final emailController = TextEditingController();
-    final codeController = TextEditingController();
-    final controller = ref.read(authStateProvider.notifier);
-
     await showDialog<void>(
       context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        title: Text(l10n.authEmailOtpButton),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            TextField(
-              controller: emailController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: l10n.authEmailLabel),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: codeController,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-              decoration: InputDecoration(labelText: l10n.authOtpCodeLabel),
-            ),
-          ],
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => controller.sendEmailOtp(emailController.text),
-            child: Text(l10n.authSendCodeButton),
-          ),
-          FilledButton(
-            onPressed: () async {
-              await controller.verifyEmailOtp(
-                email: emailController.text,
-                code: codeController.text,
-              );
-              if (ctx.mounted) Navigator.of(ctx).pop();
-            },
-            child: Text(l10n.authVerifyButton),
-          ),
-        ],
-      ),
+      builder: (_) => _EmailOtpDialog(ref: ref),
     );
-    emailController.dispose();
-    codeController.dispose();
   }
 
   Future<void> _confirmDeleteAccount(
@@ -171,5 +129,68 @@ class AccountSyncSection extends ConsumerWidget {
     if (first == true) {
       await ref.read(authStateProvider.notifier).deleteAccount();
     }
+  }
+}
+
+class _EmailOtpDialog extends StatefulWidget {
+  const _EmailOtpDialog({required this.ref});
+
+  final WidgetRef ref;
+
+  @override
+  State<_EmailOtpDialog> createState() => _EmailOtpDialogState();
+}
+
+class _EmailOtpDialogState extends State<_EmailOtpDialog> {
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _codeController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _codeController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final controller = widget.ref.read(authStateProvider.notifier);
+    return AlertDialog(
+      title: Text(l10n.authEmailOtpButton),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          TextField(
+            controller: _emailController,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(labelText: l10n.authEmailLabel),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _codeController,
+            keyboardType: TextInputType.number,
+            maxLength: 6,
+            decoration: InputDecoration(labelText: l10n.authOtpCodeLabel),
+          ),
+        ],
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => controller.sendEmailOtp(_emailController.text),
+          child: Text(l10n.authSendCodeButton),
+        ),
+        FilledButton(
+          onPressed: () async {
+            await controller.verifyEmailOtp(
+              email: _emailController.text,
+              code: _codeController.text,
+            );
+            if (context.mounted) Navigator.of(context).pop();
+          },
+          child: Text(l10n.authVerifyButton),
+        ),
+      ],
+    );
   }
 }
