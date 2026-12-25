@@ -4,6 +4,21 @@ import 'app_colors.dart';
 
 /// Builds Consistently's light and dark Material 3 themes.
 abstract final class AppTheme {
+  static WidgetStateProperty<Color?> _neutralOverlay(Color baseColor) {
+    return WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+      if (states.contains(WidgetState.pressed)) {
+        return baseColor.withValues(alpha: 0.14);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return baseColor.withValues(alpha: 0.08);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return baseColor.withValues(alpha: 0.10);
+      }
+      return null;
+    });
+  }
+
   static ThemeData get dark {
     const colorScheme = ColorScheme.dark(
       primary: AppColors.accent,
@@ -19,6 +34,8 @@ abstract final class AppTheme {
       outline: AppColors.darkBorderStrong,
       outlineVariant: AppColors.darkBorder,
     );
+    final overlay = _neutralOverlay(Colors.white);
+    final filledOverlay = _neutralOverlay(Colors.black);
 
     return ThemeData(
       useMaterial3: true,
@@ -27,12 +44,37 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: AppColors.darkBg,
       fontFamilyFallback: const <String>['Inter', 'SF Pro Text', 'Segoe UI'],
       dividerColor: AppColors.darkBorder,
+      hoverColor: Colors.white.withValues(alpha: 0.06),
+      focusColor: Colors.white.withValues(alpha: 0.10),
+      highlightColor: Colors.white.withValues(alpha: 0.08),
+      splashColor: Colors.white.withValues(alpha: 0.10),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.darkBg,
         foregroundColor: AppColors.darkText,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(overlayColor: filledOverlay),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      switchTheme: SwitchThemeData(overlayColor: overlay),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        hoverColor: Colors.black.withValues(alpha: 0.08),
+        focusColor: Colors.black.withValues(alpha: 0.10),
+        splashColor: Colors.black.withValues(alpha: 0.12),
       ),
       cardTheme: CardThemeData(
         color: AppColors.darkSurface,
@@ -97,6 +139,9 @@ abstract final class AppTheme {
       outlineVariant: AppColors.lightBorder,
     );
 
+    final overlay = _neutralOverlay(AppColors.lightText);
+    final filledOverlay = _neutralOverlay(Colors.white);
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
@@ -104,12 +149,37 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: AppColors.lightBg,
       fontFamilyFallback: const <String>['Inter', 'SF Pro Text', 'Segoe UI'],
       dividerColor: AppColors.lightBorder,
+      hoverColor: AppColors.lightText.withValues(alpha: 0.05),
+      focusColor: AppColors.lightText.withValues(alpha: 0.08),
+      highlightColor: AppColors.lightText.withValues(alpha: 0.06),
+      splashColor: AppColors.lightText.withValues(alpha: 0.08),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.lightBg,
         foregroundColor: AppColors.lightText,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(overlayColor: filledOverlay),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(overlayColor: overlay),
+      ),
+      switchTheme: SwitchThemeData(overlayColor: overlay),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        hoverColor: Colors.white.withValues(alpha: 0.12),
+        focusColor: Colors.white.withValues(alpha: 0.14),
+        splashColor: Colors.white.withValues(alpha: 0.16),
       ),
       cardTheme: CardThemeData(
         color: AppColors.lightSurface,
