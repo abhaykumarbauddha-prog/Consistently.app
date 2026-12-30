@@ -1,0 +1,33 @@
+# Local editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Logs and local temp files
+*.log
+.env
+.env.local
+
+# Xcode local SwiftPM configuration (keep Package.resolved tracked)
+**/xcshareddata/swiftpm/configuration/
+
+# Android build artifacts and release signing secrets (never commit)
+app/android/build/
+key.properties
+*.jks
+*.keystore
+
+# Compiled release binaries and archives (host on GitHub Releases, never commit)
+*.apk
+*.aab
+*.dmg
+*.exe
+*.AppImage
+*.zip
+*.tar.gz
+SHA256SUMS.txt

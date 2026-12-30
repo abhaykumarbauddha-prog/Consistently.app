@@ -154,6 +154,16 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  @override
+  late final GeneratedColumnWithTypeConverter<TimeOfDayBucket, String>
+  timeOfDay = GeneratedColumn<String>(
+    'time_of_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('anytime'),
+  ).withConverter<TimeOfDayBucket>($HabitsTable.$convertertimeOfDay);
   static const VerificationMeta _sortOrderMeta = const VerificationMeta(
     'sortOrder',
   );
@@ -230,6 +240,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
     reminderTime,
     whyNote,
     cueText,
+    timeOfDay,
     sortOrder,
     archived,
     createdAt,
@@ -433,6 +444,12 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
         DriftSqlType.string,
         data['${effectivePrefix}cue_text'],
       ),
+      timeOfDay: $HabitsTable.$convertertimeOfDay.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}time_of_day'],
+        )!,
+      ),
       sortOrder: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
@@ -467,6 +484,8 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, Habit> {
       const ScheduleTypeConverter();
   static TypeConverter<List<int>, String> $converterscheduleDays =
       const WeekdayListConverter();
+  static TypeConverter<TimeOfDayBucket, String> $convertertimeOfDay =
+      const TimeOfDayBucketConverter();
 }
 
 class Habit extends DataClass implements Insertable<Habit> {
@@ -490,6 +509,9 @@ class Habit extends DataClass implements Insertable<Habit> {
 
   /// Optional implementation-intention cue (max 80 chars, e.g. "After dinner, at my desk").
   final String? cueText;
+
+  /// Optional time-of-day bucket for grouping habits on Today (defaults to 'anytime').
+  final TimeOfDayBucket timeOfDay;
   final int sortOrder;
   final bool archived;
   final DateTime createdAt;
@@ -510,6 +532,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     this.reminderTime,
     this.whyNote,
     this.cueText,
+    required this.timeOfDay,
     required this.sortOrder,
     required this.archived,
     required this.createdAt,
@@ -555,6 +578,11 @@ class Habit extends DataClass implements Insertable<Habit> {
     if (!nullToAbsent || cueText != null) {
       map['cue_text'] = Variable<String>(cueText);
     }
+    {
+      map['time_of_day'] = Variable<String>(
+        $HabitsTable.$convertertimeOfDay.toSql(timeOfDay),
+      );
+    }
     map['sort_order'] = Variable<int>(sortOrder);
     map['archived'] = Variable<bool>(archived);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -593,6 +621,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       cueText: cueText == null && nullToAbsent
           ? const Value.absent()
           : Value(cueText),
+      timeOfDay: Value(timeOfDay),
       sortOrder: Value(sortOrder),
       archived: Value(archived),
       createdAt: Value(createdAt),
@@ -623,6 +652,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       reminderTime: serializer.fromJson<String?>(json['reminderTime']),
       whyNote: serializer.fromJson<String?>(json['whyNote']),
       cueText: serializer.fromJson<String?>(json['cueText']),
+      timeOfDay: serializer.fromJson<TimeOfDayBucket>(json['timeOfDay']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       archived: serializer.fromJson<bool>(json['archived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -648,6 +678,7 @@ class Habit extends DataClass implements Insertable<Habit> {
       'reminderTime': serializer.toJson<String?>(reminderTime),
       'whyNote': serializer.toJson<String?>(whyNote),
       'cueText': serializer.toJson<String?>(cueText),
+      'timeOfDay': serializer.toJson<TimeOfDayBucket>(timeOfDay),
       'sortOrder': serializer.toJson<int>(sortOrder),
       'archived': serializer.toJson<bool>(archived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -671,6 +702,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     Value<String?> reminderTime = const Value.absent(),
     Value<String?> whyNote = const Value.absent(),
     Value<String?> cueText = const Value.absent(),
+    TimeOfDayBucket? timeOfDay,
     int? sortOrder,
     bool? archived,
     DateTime? createdAt,
@@ -691,6 +723,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     reminderTime: reminderTime.present ? reminderTime.value : this.reminderTime,
     whyNote: whyNote.present ? whyNote.value : this.whyNote,
     cueText: cueText.present ? cueText.value : this.cueText,
+    timeOfDay: timeOfDay ?? this.timeOfDay,
     sortOrder: sortOrder ?? this.sortOrder,
     archived: archived ?? this.archived,
     createdAt: createdAt ?? this.createdAt,
@@ -725,6 +758,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           : this.reminderTime,
       whyNote: data.whyNote.present ? data.whyNote.value : this.whyNote,
       cueText: data.cueText.present ? data.cueText.value : this.cueText,
+      timeOfDay: data.timeOfDay.present ? data.timeOfDay.value : this.timeOfDay,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       archived: data.archived.present ? data.archived.value : this.archived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -750,6 +784,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           ..write('reminderTime: $reminderTime, ')
           ..write('whyNote: $whyNote, ')
           ..write('cueText: $cueText, ')
+          ..write('timeOfDay: $timeOfDay, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
@@ -775,6 +810,7 @@ class Habit extends DataClass implements Insertable<Habit> {
     reminderTime,
     whyNote,
     cueText,
+    timeOfDay,
     sortOrder,
     archived,
     createdAt,
@@ -799,6 +835,7 @@ class Habit extends DataClass implements Insertable<Habit> {
           other.reminderTime == this.reminderTime &&
           other.whyNote == this.whyNote &&
           other.cueText == this.cueText &&
+          other.timeOfDay == this.timeOfDay &&
           other.sortOrder == this.sortOrder &&
           other.archived == this.archived &&
           other.createdAt == this.createdAt &&
@@ -821,6 +858,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
   final Value<String?> reminderTime;
   final Value<String?> whyNote;
   final Value<String?> cueText;
+  final Value<TimeOfDayBucket> timeOfDay;
   final Value<int> sortOrder;
   final Value<bool> archived;
   final Value<DateTime> createdAt;
@@ -842,6 +880,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.reminderTime = const Value.absent(),
     this.whyNote = const Value.absent(),
     this.cueText = const Value.absent(),
+    this.timeOfDay = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -864,6 +903,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     this.reminderTime = const Value.absent(),
     this.whyNote = const Value.absent(),
     this.cueText = const Value.absent(),
+    this.timeOfDay = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     required DateTime createdAt,
@@ -893,6 +933,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Expression<String>? reminderTime,
     Expression<String>? whyNote,
     Expression<String>? cueText,
+    Expression<String>? timeOfDay,
     Expression<int>? sortOrder,
     Expression<bool>? archived,
     Expression<DateTime>? createdAt,
@@ -915,6 +956,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       if (reminderTime != null) 'reminder_time': reminderTime,
       if (whyNote != null) 'why_note': whyNote,
       if (cueText != null) 'cue_text': cueText,
+      if (timeOfDay != null) 'time_of_day': timeOfDay,
       if (sortOrder != null) 'sort_order': sortOrder,
       if (archived != null) 'archived': archived,
       if (createdAt != null) 'created_at': createdAt,
@@ -939,6 +981,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     Value<String?>? reminderTime,
     Value<String?>? whyNote,
     Value<String?>? cueText,
+    Value<TimeOfDayBucket>? timeOfDay,
     Value<int>? sortOrder,
     Value<bool>? archived,
     Value<DateTime>? createdAt,
@@ -961,6 +1004,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
       reminderTime: reminderTime ?? this.reminderTime,
       whyNote: whyNote ?? this.whyNote,
       cueText: cueText ?? this.cueText,
+      timeOfDay: timeOfDay ?? this.timeOfDay,
       sortOrder: sortOrder ?? this.sortOrder,
       archived: archived ?? this.archived,
       createdAt: createdAt ?? this.createdAt,
@@ -1021,6 +1065,11 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
     if (cueText.present) {
       map['cue_text'] = Variable<String>(cueText.value);
     }
+    if (timeOfDay.present) {
+      map['time_of_day'] = Variable<String>(
+        $HabitsTable.$convertertimeOfDay.toSql(timeOfDay.value),
+      );
+    }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
@@ -1059,6 +1108,7 @@ class HabitsCompanion extends UpdateCompanion<Habit> {
           ..write('reminderTime: $reminderTime, ')
           ..write('whyNote: $whyNote, ')
           ..write('cueText: $cueText, ')
+          ..write('timeOfDay: $timeOfDay, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
@@ -7173,6 +7223,7 @@ typedef $$HabitsTableCreateCompanionBuilder =
       Value<String?> reminderTime,
       Value<String?> whyNote,
       Value<String?> cueText,
+      Value<TimeOfDayBucket> timeOfDay,
       Value<int> sortOrder,
       Value<bool> archived,
       required DateTime createdAt,
@@ -7196,6 +7247,7 @@ typedef $$HabitsTableUpdateCompanionBuilder =
       Value<String?> reminderTime,
       Value<String?> whyNote,
       Value<String?> cueText,
+      Value<TimeOfDayBucket> timeOfDay,
       Value<int> sortOrder,
       Value<bool> archived,
       Value<DateTime> createdAt,
@@ -7381,6 +7433,12 @@ class $$HabitsTableFilterComposer
   ColumnFilters<String> get cueText => $composableBuilder(
     column: $table.cueText,
     builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<TimeOfDayBucket, TimeOfDayBucket, String>
+  get timeOfDay => $composableBuilder(
+    column: $table.timeOfDay,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<int> get sortOrder => $composableBuilder(
@@ -7613,6 +7671,11 @@ class $$HabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get timeOfDay => $composableBuilder(
+    column: $table.timeOfDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
@@ -7703,6 +7766,9 @@ class $$HabitsTableAnnotationComposer
 
   GeneratedColumn<String> get cueText =>
       $composableBuilder(column: $table.cueText, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<TimeOfDayBucket, String> get timeOfDay =>
+      $composableBuilder(column: $table.timeOfDay, builder: (column) => column);
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
@@ -7893,6 +7959,7 @@ class $$HabitsTableTableManager
                 Value<String?> reminderTime = const Value.absent(),
                 Value<String?> whyNote = const Value.absent(),
                 Value<String?> cueText = const Value.absent(),
+                Value<TimeOfDayBucket> timeOfDay = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -7914,6 +7981,7 @@ class $$HabitsTableTableManager
                 reminderTime: reminderTime,
                 whyNote: whyNote,
                 cueText: cueText,
+                timeOfDay: timeOfDay,
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,
@@ -7937,6 +8005,7 @@ class $$HabitsTableTableManager
                 Value<String?> reminderTime = const Value.absent(),
                 Value<String?> whyNote = const Value.absent(),
                 Value<String?> cueText = const Value.absent(),
+                Value<TimeOfDayBucket> timeOfDay = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 required DateTime createdAt,
@@ -7958,6 +8027,7 @@ class $$HabitsTableTableManager
                 reminderTime: reminderTime,
                 whyNote: whyNote,
                 cueText: cueText,
+                timeOfDay: timeOfDay,
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,

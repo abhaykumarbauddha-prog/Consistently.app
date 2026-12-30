@@ -63,4 +63,19 @@ void main() {
       expect(filledHover!.a, lessThan(0.2));
     },
   );
+
+  test('switch thumb stays distinct from track when selected and hovered', () {
+    const selectedHovered = <WidgetState>{
+      WidgetState.selected,
+      WidgetState.hovered,
+    };
+
+    for (final theme in <ThemeData>[AppTheme.dark, AppTheme.light]) {
+      final thumb = theme.switchTheme.thumbColor?.resolve(selectedHovered);
+      final track = theme.switchTheme.trackColor?.resolve(selectedHovered);
+      expect(thumb, isNotNull);
+      expect(track, isNotNull);
+      expect(thumb, isNot(track));
+    }
+  });
 }

@@ -5,9 +5,12 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   android:
-    name: Build Android (APK + AAB)
+    name: Build Android (arm64 + universal APK)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -22,60 +25,52 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.5'
           channel: stable
           cache: true
+
+      - name: Restore Android signing keystore (optional secret)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
+            cat <<EOF > android/key.properties
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set; building with debug key fallback."
+          fi
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK (release)
+      - name: Build split-per-abi APK (arm64-v8a)
+        run: flutter build apk --release --split-per-abi
+
+      - name: Build universal APK
         run: flutter build apk --release
 
-      - name: Build App Bundle (release)
-        run: flutter build appbundle --release
+      - name: Package versioned Android artifacts
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "../dist/consistently-${VERSION}-android-arm64.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "../dist/consistently-${VERSION}-android-universal.apk"
 
       - name: Upload Android artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: consistently-android
-          path: |
-            app/build/app/outputs/flutter-apk/app-release.apk
-            app/build/app/outputs/bundle/release/app-release.aab
-
-  windows:
-    name: Build Windows
-    runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: app
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.38.5'
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build Windows release
-        run: flutter build windows --release
-
-      - name: Zip Windows bundle
-        shell: pwsh
-        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath consistently-windows.zip
-
-      - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: consistently-windows
-          path: app/consistently-windows.zip
+          name: dist-android
+          path: dist/*
 
   macos:
-    name: Build macOS
+    name: Build macOS (DMG + ZIP)
     runs-on: macos-latest
     defaults:
       run:
@@ -85,27 +80,66 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.5'
           channel: stable
           cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build macOS release (unsigned)
+      - name: Build macOS release
         run: flutter build macos --release
 
-      - name: Zip macOS app bundle
-        run: cd build/macos/Build/Products/Release && zip -r ../../../../consistently-macos.app.zip consistently.app
+      - name: Package macOS DMG and ZIP fallback
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          mkdir -p ../dist dmg_stage
+          cp -R build/macos/Build/Products/Release/consistently.app dmg_stage/
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create -volname "Consistently ${VERSION}" -srcfolder dmg_stage -ov -format UDZO "../dist/consistently-${VERSION}-macos.dmg"
+          rm -rf dmg_stage
+          (cd build/macos/Build/Products/Release && zip -r "../../../../../dist/consistently-${VERSION}-macos.zip" consistently.app)
 
-      - name: Upload macOS artifact
+      - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: consistently-macos
-          path: app/build/consistently-macos.app.zip
+          name: dist-macos
+          path: dist/*
+
+  windows:
+    name: Build Windows (x64 ZIP)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Package Windows ZIP
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME
+          New-Item -ItemType Directory -Force -Path ../dist | Out-Null
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "../dist/consistently-$version-windows-x64.zip" -Force
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: dist/*
 
   linux:
-    name: Build Linux
+    name: Build Linux (x64 tar.gz)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -120,7 +154,6 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.5'
           channel: stable
           cache: true
 
@@ -130,11 +163,40 @@ jobs:
       - name: Build Linux release
         run: flutter build linux --release
 
-      - name: Package Linux tar.gz
-        run: tar -czf consistently-linux.tar.gz -C build/linux/x64/release/bundle .
+      - name: Package Linux tar.gz with icon and desktop entry
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          mkdir -p ../dist
+          cp linux/runner/resources/icon.png build/linux/x64/release/bundle/icon.png
+          cp linux/runner/resources/consistently.desktop build/linux/x64/release/bundle/consistently.desktop
+          tar -czf "../dist/consistently-${VERSION}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
         with:
-          name: consistently-linux
-          path: app/consistently-linux.tar.gz
+          name: dist-linux
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release + SHA256SUMS.txt
+    needs: [android, macos, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attach artifacts and SHA256SUMS.txt to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*

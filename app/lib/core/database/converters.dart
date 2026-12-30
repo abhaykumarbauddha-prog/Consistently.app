@@ -76,6 +76,16 @@ class HabitLogStatusConverter extends TypeConverter<HabitLogStatus, String> {
   String toSql(HabitLogStatus value) => value.wireValue;
 }
 
+class TimeOfDayBucketConverter extends TypeConverter<TimeOfDayBucket, String> {
+  const TimeOfDayBucketConverter();
+
+  @override
+  TimeOfDayBucket fromSql(String fromDb) => TimeOfDayBucket.fromWire(fromDb);
+
+  @override
+  String toSql(TimeOfDayBucket value) => value.wireValue;
+}
+
 class FocusSessionStatusConverter
     extends TypeConverter<FocusSessionStatus, String> {
   const FocusSessionStatusConverter();

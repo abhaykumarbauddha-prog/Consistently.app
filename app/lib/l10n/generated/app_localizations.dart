@@ -308,7 +308,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageHindi.
   ///
   /// In en, this message translates to:
-  /// **'Hindi (हिन्दी)'**
+  /// **'हिन्दी (Beta)'**
   String get languageHindi;
 
   /// No description provided for @settingsThemeDark.
@@ -1336,6 +1336,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy.'**
   String get authDeleteConfirmBody;
+
+  /// No description provided for @settingsWorkspaceModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace / Modules'**
+  String get settingsWorkspaceModules;
+
+  /// No description provided for @settingsMinimalModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal mode'**
+  String get settingsMinimalModeTitle;
+
+  /// No description provided for @settingsMinimalModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Today focused on habits, focus, and streaks. Turn off to unlock optional modules.'**
+  String get settingsMinimalModeSubtitle;
+
+  /// No description provided for @moduleGoalsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals card on Today'**
+  String get moduleGoalsLabel;
+
+  /// No description provided for @moduleTop3Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3 Priorities'**
+  String get moduleTop3Label;
+
+  /// No description provided for @moduleEveningCheckinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Check-in'**
+  String get moduleEveningCheckinLabel;
+
+  /// No description provided for @moduleMoodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood & Energy'**
+  String get moduleMoodLabel;
+
+  /// No description provided for @moduleExamModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam Mode'**
+  String get moduleExamModeLabel;
+
+  /// No description provided for @minimalUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for more modules?'**
+  String get minimalUnlockTitle;
+
+  /// No description provided for @minimalUnlockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After Day 7, you can unlock Goals, Top 3 Priorities, Evening Check-in, Mood & Energy, and Exam Mode in Settings.'**
+  String get minimalUnlockSubtitle;
+
+  /// No description provided for @keystoneHabitTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting with 3 habits triples your chance of reaching Day 21'**
+  String get keystoneHabitTip;
+
+  /// No description provided for @keystoneHabitProceedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still proceed with all selected habits if you prefer.'**
+  String get keystoneHabitProceedNote;
+
+  /// No description provided for @keystoneHabitProceedButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed anyway'**
+  String get keystoneHabitProceedButton;
+
+  /// No description provided for @rescueBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday slipped. Don\'t make it two.'**
+  String get rescueBannerTitle;
+
+  /// No description provided for @rescueDoFullHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Do full habit'**
+  String get rescueDoFullHabit;
+
+  /// No description provided for @rescueHardDayWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard Day win'**
+  String get rescueHardDayWin;
+
+  /// No description provided for @focusStartTwoMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Start 2 min'**
+  String get focusStartTwoMin;
+
+  /// No description provided for @focusStartTwoMinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat starting friction with a quick 2-minute focus session.'**
+  String get focusStartTwoMinSub;
+
+  /// No description provided for @focusKeepGoingTenMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going (+10 min)'**
+  String get focusKeepGoingTenMin;
+
+  /// No description provided for @focusMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get focusMarkDone;
+
+  /// No description provided for @timeOfDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get timeOfDayLabel;
+
+  /// No description provided for @bucketMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get bucketMorning;
+
+  /// No description provided for @bucketAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get bucketAfternoon;
+
+  /// No description provided for @bucketEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get bucketEvening;
+
+  /// No description provided for @bucketAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Anytime'**
+  String get bucketAnytime;
+
+  /// No description provided for @momentum21Label.
+  ///
+  /// In en, this message translates to:
+  /// **'21-day momentum: {percent}%'**
+  String momentum21Label(int percent);
+
+  /// No description provided for @lockIn21Title.
+  ///
+  /// In en, this message translates to:
+  /// **'21-Day Lock-In'**
+  String get lockIn21Title;
+
+  /// No description provided for @lockIn21Progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} days'**
+  String lockIn21Progress(int done, int total);
+
+  /// No description provided for @weeklyResetReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Reset Ready'**
+  String get weeklyResetReadyTitle;
+
+  /// No description provided for @weeklyResetReadySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your week in 30 seconds and pick one small system fix.'**
+  String get weeklyResetReadySub;
+
+  /// No description provided for @weeklyResetProofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Week in Proof'**
+  String get weeklyResetProofTitle;
+
+  /// No description provided for @weeklyResetSeeFix.
+  ///
+  /// In en, this message translates to:
+  /// **'See one system fix'**
+  String get weeklyResetSeeFix;
+
+  /// No description provided for @weeklyResetFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One System Fix'**
+  String get weeklyResetFixTitle;
+
+  /// No description provided for @weeklyResetNoFixNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No friction patterns spotted this week. Keep going as you are.'**
+  String get weeklyResetNoFixNeeded;
+
+  /// No description provided for @weeklyResetDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get weeklyResetDismiss;
+
+  /// No description provided for @identitySectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity statement'**
+  String get identitySectionLabel;
+
+  /// No description provided for @identityFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I am becoming someone who...'**
+  String get identityFieldLabel;
+
+  /// No description provided for @identityFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., shows up to code every day, even for 10 minutes'**
+  String get identityFieldHint;
+
+  /// No description provided for @identityFallbackQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every small rep is a vote for the person you are becoming.'**
+  String get identityFallbackQuote;
+
+  /// No description provided for @skipWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause before skipping {habitName}'**
+  String skipWallTitle(String habitName);
+
+  /// No description provided for @skipWallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the smallest honest option that fits today — no guilt either way.'**
+  String get skipWallSubtitle;
+
+  /// No description provided for @skipWallDoTwoMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Do 2 min instead'**
+  String get skipWallDoTwoMin;
+
+  /// No description provided for @skipWallUseHardDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Hard Day target'**
+  String get skipWallUseHardDay;
+
+  /// No description provided for @skipWallHardDayCapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Hard Day quota reached (4/4 used).'**
+  String get skipWallHardDayCapNote;
+
+  /// No description provided for @skipWallSkipForToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for today'**
+  String get skipWallSkipForToday;
+
+  /// No description provided for @updateCheckToggleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for app updates'**
+  String get updateCheckToggleTitle;
+
+  /// No description provided for @updatePrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.'**
+  String get updatePrivacyNote;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: v{version}'**
+  String updateAvailableTitle(String version);
+
+  /// No description provided for @updateAvailableCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see what\'s new and update safely.'**
+  String get updateAvailableCardSub;
+
+  /// No description provided for @updateWhatsNewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New'**
+  String get updateWhatsNewLabel;
+
+  /// No description provided for @updateNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNowButton;
+
+  /// No description provided for @updateCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get updateCancelButton;
+
+  /// No description provided for @updateSkipVersionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this version'**
+  String get updateSkipVersionButton;
+
+  /// No description provided for @updateCheckNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheckNowButton;
+
+  /// No description provided for @updateUpToDateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are up to date.'**
+  String get updateUpToDateMessage;
 }
 
 class _AppLocalizationsDelegate

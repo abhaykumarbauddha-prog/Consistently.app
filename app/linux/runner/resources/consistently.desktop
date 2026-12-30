@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Consistently
+Comment=Offline-first habit tracker for students and builders
+Exec=consistently
+Icon=consistently
+Terminal=false
+Type=Application
+Categories=Utility;Office;
+StartupWMClass=consistently

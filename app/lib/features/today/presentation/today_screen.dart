@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/database/database_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -13,9 +14,17 @@ import '../../goals/presentation/widgets/nearest_goal_card.dart';
 import '../../habits/domain/habit_enums.dart';
 import '../../mood/presentation/widgets/mood_today_chip.dart';
 import '../../habits/presentation/habit_form_modal.dart';
+import '../../settings/data/settings_repository.dart';
+import '../../settings/presentation/workspace_modules_provider.dart';
 import '../../stats/domain/streak_engine.dart';
+import '../../stats/presentation/weekly_autopsy_provider.dart';
+import '../../stats/presentation/weekly_reset_sheet.dart';
+import '../../stats/presentation/widgets/lock_in_21_grid.dart';
+import '../../updater/presentation/update_controller.dart';
+import '../../updater/presentation/update_sheet.dart';
 import '../domain/hard_day_policy.dart';
 import '../domain/today_models.dart';
+import 'skip_friction_sheet.dart';
 import 'today_controller.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -24,26 +33,34 @@ class TodayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncState = ref.watch(todayStateProvider);
+    final modules = ref.watch(workspaceModulesProvider);
+    final showWeeklyReset =
+        ref.watch(showWeeklyResetCardProvider).asData?.value ?? false;
+    final updateState = ref.watch(updateStateProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Today'),
         actions: <Widget>[
-          IconButton(
-            tooltip: 'Exam mode',
-            icon: const Icon(Icons.school_outlined),
-            onPressed: () => context.push('/exam-mode'),
-          ),
-          IconButton(
-            tooltip: 'Evening check-in',
-            icon: const Icon(Icons.nights_stay_outlined),
-            onPressed: () => context.push('/checkin'),
-          ),
-          IconButton(
-            tooltip: 'Goals',
-            icon: const Icon(Icons.flag_outlined),
-            onPressed: () => context.push('/goals'),
-          ),
+          if (modules.showExamMode)
+            IconButton(
+              tooltip: 'Exam mode',
+              icon: const Icon(Icons.school_outlined),
+              onPressed: () => context.push('/exam-mode'),
+            ),
+          if (modules.showEveningCheckin)
+            IconButton(
+              tooltip: 'Evening check-in',
+              icon: const Icon(Icons.nights_stay_outlined),
+              onPressed: () => context.push('/checkin'),
+            ),
+          if (modules.showGoalsCard)
+            IconButton(
+              tooltip: 'Goals',
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () => context.push('/goals'),
+            ),
           IconButton(
             tooltip: 'Focus session',
             icon: const Icon(Icons.timer_outlined),
@@ -67,10 +84,60 @@ class TodayScreen extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: <Widget>[
+                  if (updateState.availableManifest != null) ...<Widget>[
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.system_update_rounded),
+                        title: Text(
+                          l10n.updateAvailableTitle(
+                            updateState.availableManifest!.latestVersion,
+                          ),
+                        ),
+                        subtitle: Text(l10n.updateAvailableCardSub),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => showUpdateSheet(
+                          context,
+                          updateState.availableManifest!,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   _TodayHeaderCard(state: state),
-                  const ExamModeBanner(),
-                  const NearestGoalCard(),
-                  if (state.showBounceBack) ...<Widget>[
+                  if (state.hasAnyHabits && state.momentum != null) ...<Widget>[
+                    const SizedBox(height: 12),
+                    LockIn21GridCard(momentum: state.momentum!),
+                  ],
+                  if (showWeeklyReset) ...<Widget>[
+                    const SizedBox(height: 12),
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.auto_graph_rounded),
+                        title: Text(l10n.weeklyResetReadyTitle),
+                        subtitle: Text(l10n.weeklyResetReadySub),
+                        trailing: IconButton(
+                          tooltip: l10n.weeklyResetDismiss,
+                          icon: const Icon(Icons.close_rounded, size: 18),
+                          onPressed: () async {
+                            await ref
+                                .read(settingsRepositoryProvider)
+                                .setValue(
+                                  SettingKeys.weeklyResetDismissedWeek,
+                                  state.todayDate,
+                                );
+                            ref.invalidate(showWeeklyResetCardProvider);
+                          },
+                        ),
+                        onTap: () => showWeeklyResetSheet(context),
+                      ),
+                    ),
+                  ],
+                  if (modules.showExamMode) const ExamModeBanner(),
+                  if (modules.showGoalsCard) const NearestGoalCard(),
+                  if (state.missedYesterdayItems.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 12),
+                    _NeverMissTwiceRescueCard(state: state),
+                  ] else if (state.showBounceBack) ...<Widget>[
                     const SizedBox(height: 12),
                     const _BounceBackBanner(),
                   ],
@@ -81,9 +148,22 @@ class TodayScreen extends ConsumerWidget {
                     const _AllDoneRestState()
                   else
                     ..._buildHabitListSections(context, ref, state),
-                  const DailyTop3Card(),
-                  const EveningCheckinPromptCard(),
-                  const MoodTodayChip(),
+                  if (modules.showTop3Card) const DailyTop3Card(),
+                  if (modules.showEveningCheckin)
+                    const EveningCheckinPromptCard(),
+                  if (modules.showMoodChip) const MoodTodayChip(),
+                  if (modules.showUnlockModulesPrompt) ...<Widget>[
+                    const SizedBox(height: 12),
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.dashboard_customize_outlined),
+                        title: Text(l10n.minimalUnlockTitle),
+                        subtitle: Text(l10n.minimalUnlockSubtitle),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.push('/settings'),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -106,28 +186,86 @@ class TodayScreen extends ConsumerWidget {
         .where((TodayHabitItem i) => i.isPausedToday)
         .toList(growable: false);
 
+    final bucketOrder = <TimeOfDayBucket>[
+      TimeOfDayBucket.morning,
+      TimeOfDayBucket.afternoon,
+      TimeOfDayBucket.evening,
+      TimeOfDayBucket.anytime,
+    ];
+    final grouped = <TimeOfDayBucket, List<TodayHabitItem>>{
+      for (final b in bucketOrder)
+        b: activeItems
+            .where((TodayHabitItem i) => i.habit.timeOfDay == b)
+            .toList(growable: false),
+    };
+    final nonEmptyBuckets = bucketOrder
+        .where((TimeOfDayBucket b) => grouped[b]!.isNotEmpty)
+        .toList(growable: false);
+    final showBucketHeaders =
+        nonEmptyBuckets.length > 1 ||
+        (nonEmptyBuckets.length == 1 &&
+            nonEmptyBuckets.single != TimeOfDayBucket.anytime);
+
+    Widget buildReorderList(List<TodayHabitItem> bucketItems) {
+      return ReorderableListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
+        itemCount: bucketItems.length,
+        onReorderItem: (int oldIndex, int newIndex) => ref
+            .read(todayActionsProvider)
+            .reorder(bucketItems, oldIndex, newIndex),
+        itemBuilder: (BuildContext context, int index) {
+          final item = bucketItems[index];
+          return Padding(
+            key: ValueKey<String>(item.habit.id),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _HabitCard(
+              item: item,
+              reorderIndex: bucketItems.length > 1 ? index : null,
+            ),
+          );
+        },
+      );
+    }
+
+    String bucketLabel(TimeOfDayBucket b) => switch (b) {
+      TimeOfDayBucket.morning => l10n.bucketMorning,
+      TimeOfDayBucket.afternoon => l10n.bucketAfternoon,
+      TimeOfDayBucket.evening => l10n.bucketEvening,
+      TimeOfDayBucket.anytime => l10n.bucketAnytime,
+    };
+
     return <Widget>[
       if (activeItems.isNotEmpty)
-        ReorderableListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          buildDefaultDragHandles: false,
-          itemCount: activeItems.length,
-          onReorder: (int oldIndex, int newIndex) => ref
-              .read(todayActionsProvider)
-              .reorder(activeItems, oldIndex, newIndex),
-          itemBuilder: (BuildContext context, int index) {
-            final item = activeItems[index];
+        if (!showBucketHeaders)
+          buildReorderList(activeItems)
+        else
+          ...nonEmptyBuckets.map((TimeOfDayBucket b) {
+            final bucketItems = grouped[b]!;
             return Padding(
-              key: ValueKey<String>(item.habit.id),
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _HabitCard(
-                item: item,
-                reorderIndex: activeItems.length > 1 ? index : null,
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Card(
+                child: ExpansionTile(
+                  initiallyExpanded: true,
+                  shape: const Border(),
+                  collapsedShape: const Border(),
+                  title: Text(
+                    '${bucketLabel(b)} (${bucketItems.length})',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+                      child: buildReorderList(bucketItems),
+                    ),
+                  ],
+                ),
               ),
             );
-          },
-        ),
+          }),
       if (pausedItems.isNotEmpty)
         Card(
           child: ExpansionTile(
@@ -226,6 +364,16 @@ class _TodayHeaderCard extends ConsumerWidget {
                           color: colors.onSurface.withValues(alpha: 0.65),
                         ),
                       ),
+                      if (state.momentum != null) ...<Widget>[
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.momentum21Label(state.momentum!.percent),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -320,6 +468,140 @@ class _TodayHeaderCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _NeverMissTwiceRescueCard extends ConsumerWidget {
+  const _NeverMissTwiceRescueCard({required this.state});
+
+  final TodayViewState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final actions = ref.read(todayActionsProvider);
+    final missed = state.missedYesterdayItems;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+
+    final content = Card(
+      color: const Color(0x1FFBBF24),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppColors.radiusCard),
+        side: const BorderSide(color: Color(0x66FBBF24)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const Icon(Icons.replay_rounded, color: Color(0xFFFBBF24)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.rescueBannerTitle,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        'Bounce back — never miss twice',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.75,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (state.hasTwoConsecutiveMisses) ...<Widget>[
+              Text(
+                (state.identityStatement?.trim().isNotEmpty ?? false)
+                    ? state.identityStatement!.trim()
+                    : l10n.identityFallbackQuote,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+            ...missed.map(
+              (TodayHabitItem item) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(item.habit.name, style: theme.textTheme.labelLarge),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: <Widget>[
+                        FilledButton(
+                          onPressed: () =>
+                              actions.completeFullHabit(item, context: context),
+                          child: Text(l10n.rescueDoFullHabit),
+                        ),
+                        OutlinedButton(
+                          onPressed: state.canEnableHardDay
+                              ? () async {
+                                  final ok = await actions.completeHardDayWin(
+                                    item,
+                                    context: context,
+                                  );
+                                  if (!ok && context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          l10n.hardDayLimitReached(
+                                            state.hardDaysUsedThisMonth,
+                                            HardDayPolicy.maxHardDaysPerMonth,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                }
+                              : null,
+                          child: Text(l10n.rescueHardDayWin),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (!state.canEnableHardDay)
+              Text(
+                l10n.hardDayLimitReached(
+                  state.hardDaysUsedThisMonth,
+                  HardDayPolicy.maxHardDaysPerMonth,
+                ),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    if (disableAnimations) return content;
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      child: content,
     );
   }
 }
@@ -531,7 +813,7 @@ class _HabitCard extends ConsumerWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.primary,
+                          color: colors.onSurface.withValues(alpha: 0.65),
                         ),
                       ),
                     ],
@@ -581,107 +863,161 @@ class _HabitCard extends ConsumerWidget {
 
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (BuildContext sheetContext) {
         return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              ListTile(
-                title: Text(
-                  item.habit.name,
-                  style: Theme.of(sheetContext).textTheme.titleMedium,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ListTile(
+                  title: Text(
+                    item.habit.name,
+                    style: Theme.of(sheetContext).textTheme.titleMedium,
+                  ),
+                  subtitle: Text(
+                    '${item.freezesUsedThisMonth}/${StreakEngine.maxFreezesPerMonth} freezes used this month',
+                  ),
                 ),
-                subtitle: Text(
-                  '${item.freezesUsedThisMonth}/${StreakEngine.maxFreezesPerMonth} freezes used this month',
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.timer_outlined),
+                  title: Text(
+                    AppLocalizations.of(sheetContext).focusStartTwoMin,
+                  ),
+                  subtitle: Text(
+                    AppLocalizations.of(sheetContext).focusStartTwoMinSub,
+                  ),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    final route = item.habit.type == HabitType.timed
+                        ? '/focus?habitId=${item.habit.id}&minutes=2&autoStart=1'
+                        : '/focus?targetHabitId=${item.habit.id}&minutes=2&autoStart=1';
+                    context.push(route);
+                  },
                 ),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.skip_next_rounded),
-                title: const Text('Skip today'),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  final why = item.habit.whyNote?.trim();
-                  final today = ref.read(todayDateProvider);
-                  final shownNotifier = ref.read(
-                    whyPromptShownProvider.notifier,
-                  );
-                  if (why != null &&
-                      why.isNotEmpty &&
-                      !shownNotifier.hasShown(item.habit.id, today) &&
-                      context.mounted) {
-                    shownNotifier.markShown(item.habit.id, today);
-                    final l10n = AppLocalizations.of(context);
-                    final skipAnyway = await showModalBottomSheet<bool>(
-                      context: context,
-                      useSafeArea: true,
-                      builder: (BuildContext whyCtx) => Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Text(
-                              l10n.skipWhyTitle,
-                              style: Theme.of(whyCtx).textTheme.titleLarge,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              why,
-                              style: Theme.of(whyCtx).textTheme.bodyLarge,
-                            ),
-                            const SizedBox(height: 20),
-                            FilledButton(
-                              onPressed: () => Navigator.pop(whyCtx, false),
-                              child: Text(l10n.skipWhyDoIt),
-                            ),
-                            const SizedBox(height: 8),
-                            TextButton(
-                              onPressed: () => Navigator.pop(whyCtx, true),
-                              child: Text(l10n.skipWhySkipAnyway),
-                            ),
-                          ],
-                        ),
-                      ),
+                ListTile(
+                  leading: const Icon(Icons.skip_next_rounded),
+                  title: const Text('Skip today'),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    final identityStatement = await ref
+                        .read(settingsRepositoryProvider)
+                        .getValue(SettingKeys.identityStatement);
+                    final hardDaysUsed =
+                        ref.read(hardDaysMonthCountProvider).asData?.value ?? 0;
+                    final isHardDayToday =
+                        ref.read(isHardDayTodayProvider).asData?.value ?? false;
+                    final canUseHardDay = HardDayPolicy.canEnableHardDay(
+                      usedThisMonth: hardDaysUsed,
+                      alreadyActiveToday: isHardDayToday,
                     );
-                    if (skipAnyway != true) return;
-                  }
-                  await actions.skip(item);
-                },
-              ),
-              ListTile(
-                enabled: !limitReached,
-                leading: const Icon(Icons.ac_unit_rounded),
-                title: const Text('Freeze today'),
-                subtitle: limitReached
-                    ? const Text(
-                        'Monthly freeze limit reached (2/2 used this month).',
-                      )
-                    : const Text('Protects your streak without adding to it.'),
-                onTap: limitReached
-                    ? null
-                    : () async {
-                        Navigator.pop(sheetContext);
-                        await actions.freeze(item);
-                      },
-              ),
-              ListTile(
-                leading: const Icon(Icons.note_add_outlined),
-                title: Text(item.note == null ? 'Add note' : 'Edit note'),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await _showNoteDialog(context, actions, item);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.info_outline_rounded),
-                title: const Text('View details / Edit'),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  context.push('/habits/${item.habit.id}');
-                },
-              ),
-            ],
+                    if (!context.mounted) return;
+                    final choice = await showSkipFrictionSheet(
+                      context,
+                      habitName: item.habit.name,
+                      identityStatement: identityStatement,
+                      canUseHardDay: canUseHardDay,
+                    );
+                    if (choice == null || !context.mounted) return;
+
+                    if (choice == SkipFrictionChoice.doTwoMin) {
+                      final route = item.habit.type == HabitType.timed
+                          ? '/focus?habitId=${item.habit.id}&minutes=2&autoStart=1'
+                          : '/focus?targetHabitId=${item.habit.id}&minutes=2&autoStart=1';
+                      context.push(route);
+                      return;
+                    }
+
+                    if (choice == SkipFrictionChoice.useHardDay) {
+                      await actions.completeHardDayWin(item, context: context);
+                      return;
+                    }
+
+                    final why = item.habit.whyNote?.trim();
+                    final today = ref.read(todayDateProvider);
+                    final shownNotifier = ref.read(
+                      whyPromptShownProvider.notifier,
+                    );
+                    if (why != null &&
+                        why.isNotEmpty &&
+                        !shownNotifier.hasShown(item.habit.id, today) &&
+                        context.mounted) {
+                      shownNotifier.markShown(item.habit.id, today);
+                      final l10n = AppLocalizations.of(context);
+                      final skipAnyway = await showModalBottomSheet<bool>(
+                        context: context,
+                        useSafeArea: true,
+                        builder: (BuildContext whyCtx) => Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              Text(
+                                l10n.skipWhyTitle,
+                                style: Theme.of(whyCtx).textTheme.titleLarge,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                why,
+                                style: Theme.of(whyCtx).textTheme.bodyLarge,
+                              ),
+                              const SizedBox(height: 20),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(whyCtx, false),
+                                child: Text(l10n.skipWhyDoIt),
+                              ),
+                              const SizedBox(height: 8),
+                              TextButton(
+                                onPressed: () => Navigator.pop(whyCtx, true),
+                                child: Text(l10n.skipWhySkipAnyway),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                      if (skipAnyway != true) return;
+                    }
+                    await actions.skip(item);
+                  },
+                ),
+                ListTile(
+                  enabled: !limitReached,
+                  leading: const Icon(Icons.ac_unit_rounded),
+                  title: const Text('Freeze today'),
+                  subtitle: limitReached
+                      ? const Text(
+                          'Monthly freeze limit reached (2/2 used this month).',
+                        )
+                      : const Text(
+                          'Protects your streak without adding to it.',
+                        ),
+                  onTap: limitReached
+                      ? null
+                      : () async {
+                          Navigator.pop(sheetContext);
+                          await actions.freeze(item);
+                        },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.note_add_outlined),
+                  title: Text(item.note == null ? 'Add note' : 'Edit note'),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await _showNoteDialog(context, actions, item);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: const Text('View details / Edit'),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    context.push('/habits/${item.habit.id}');
+                  },
+                ),
+              ],
+            ),
           ),
         );
       },

@@ -1,0 +1,66 @@
+{
+  "latest_version": "1.0.0",
+  "latest_build": 1,
+  "min_supported_build": 1,
+  "published_at": "2027-01-01T00:00:00Z",
+  "release_page_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/tag/v1.0.0",
+  "release_notes": [
+    "Minimal Mode (progressive disclosure) with 5 optional workspace module toggles in Settings.",
+    "1-3 keystone habits onboarding guardrail with a calm, non-blocking tip on 4th+ habits.",
+    "Never Miss Twice rescue banner, 2-consecutive-miss identity reminder, and 2-minute focus handoff.",
+    "Time-of-day buckets (Morning/Afternoon/Evening/Anytime) and visible anchor cues on Today.",
+    "Rolling 21-Day Momentum % hero and color-blind-safe 21-Day Lock-In grid.",
+    "100% local Weekly Pattern Autopsy & 2-step Sunday Reset sheet (zero AI/network).",
+    "Identity statement storage & calm friction wall on skip (Do 2 min / Hard Day / Skip)."
+  ],
+  "platforms": {
+    "android": {
+      "file_name": "consistently-v1.0.0-android-arm64.apk",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-arm64.apk",
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "available"
+    },
+    "android_universal": {
+      "file_name": "consistently-v1.0.0-android-universal.apk",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-universal.apk",
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "available"
+    },
+    "macos": {
+      "file_name": "consistently-v1.0.0-macos.dmg",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-macos.dmg",
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "available"
+    },
+    "windows": {
+      "file_name": "consistently-v1.0.0-windows-x64.zip",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-windows-x64.zip",
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "available"
+    },
+    "linux": {
+      "file_name": "consistently-v1.0.0-linux-x64.tar.gz",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-linux-x64.tar.gz",
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "available"
+    },
+    "ios": {
+      "file_name": null,
+      "download_url": null,
+      "size_mb": null,
+      "sha256": null,
+      "store_url": null,
+      "status": "coming_soon"
+    }
+  }
+}

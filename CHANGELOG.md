@@ -2,6 +2,22 @@
 
 All notable changes to **Consistently** are documented here.
 
+## [1.0.0+1] — 2027-01-01
+
+### Added
+- **Minimal Mode (Progressive Disclosure):** `minimalModeEnabled` defaults to `true` for fresh installs and `false` for upgrading users so existing data stays visible. Individual toggles under **Settings → Workspace / Modules** for Goals card on Today, Top 3 Priorities, Evening Check-in, Mood & Energy, and Exam Mode, plus a subtle Day 7+ unlock nudge.
+- **1–3 Keystone Habits Guardrail:** Optional skippable onboarding habit-starter step recommending 1–3 keystone habits for the first 21 days, with a calm, non-blocking inline tip when adding a 4th+ habit during onboarding or the first 7 days.
+- **Never Miss Twice Rescue Banner & 2-Min Focus Handoff:** Pure-Dart `YesterdayMissDetector` (respects weekday schedules, `times_per_week`, paused Exam Mode days, skips, and 2/month freeze cap) surfaces missed habits at the top of Today with 1-tap **Do full habit** / **Hard Day win** actions, plus **Start 2 min** handoff straight into a 120s wall-clock Focus session with **Keep going (+10 min)** / **Mark done** prompts.
+- **Time-of-Day Buckets & Visible Anchor Cues:** Drift `schemaVersion` bumped to `10` (`habits.time_of_day`: `morning`/`afternoon`/`evening`/`anytime`, defaulting to `anytime` with backward-compatible v1–v9 JSON backup import). Collapsible Today buckets with drag-to-reorder and muted cue text beneath titles.
+- **Rolling 21-Day Momentum & Lock-In Grid:** Pure-Dart `RollingMomentumCalculator` and color-blind-safe `LockIn21GridCard` (completed, Hard Day win, partial, missed, paused, empty) with icon/semantic cues.
+- **Weekly Pattern Autopsy & Sunday Reset:** 100% local pure-Dart 7-day analysis (`WeeklyAutopsyEngine`, zero AI/network, never accesses `mood_logs`) with a compact 2-step reset sheet (**Your Week in Proof** → **One System Fix**) on week-end day and in Stats.
+- **Identity Statement & Calm Friction Wall:** Local `identity_statement` setting (included in JSON export/import, optional on onboarding, editable in Settings) displayed in the Skip friction wall (**Do 2 min instead**, **Use Hard Day target**, **Skip for today**) and on Today after 2 consecutive unpaused missed days.
+- **Branding & Polish:** 1024×1024 app launcher icons (Android adaptive/standard, iOS, macOS, Windows) and native splash screens (Android 12+, iOS); neutral translucent hover overlays and high-contrast `Switch` thumb/track colors in dark & light themes; Hindi labeled `हिन्दी (Beta)` until human review completes; Android Gradle wrapper upgraded to `9.3.1` with untracked `key.properties` signing support.
+
+### Fixed
+- Disposed dialog `TextEditingController`s inside `State.dispose()` to eliminate `_dependents.isEmpty` assertion on save.
+- Replaced deprecated `onReorder` callbacks with `onReorderItem` in `today_screen.dart` and `daily_top3_card.dart`.
+
 ## [Unreleased]
 
 ### Added

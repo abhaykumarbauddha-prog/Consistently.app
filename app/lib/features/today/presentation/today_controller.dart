@@ -9,10 +9,12 @@ import '../../habits/domain/habit_enums.dart';
 import '../../milestones/presentation/milestone_celebration_sheet.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../stats/domain/local_date.dart';
+import '../../stats/domain/rolling_momentum.dart';
 import '../../stats/domain/streak_engine.dart';
 import '../../stats/domain/streak_models.dart';
 import '../domain/hard_day_policy.dart';
 import '../domain/today_models.dart';
+import '../domain/yesterday_miss_detector.dart';
 
 /// Current local calendar day (`YYYY-MM-DD`). Overridable in tests.
 final Provider<String> todayDateProvider = Provider<String>(
@@ -93,12 +95,18 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
   );
 
   final logsByHabit = <String, List<HabitLogEntry>>{};
+  final tinyDoneDatesByHabit = <String, Set<String>>{};
   for (final log in historyLogs) {
     logsByHabit
         .putIfAbsent(log.habitId, () => <HabitLogEntry>[])
         .add(
           HabitLogEntry(date: log.date, status: log.status, value: log.value),
         );
+    if (log.status == HabitLogStatus.done && log.tiny) {
+      tinyDoneDatesByHabit
+          .putIfAbsent(log.habitId, () => <String>{})
+          .add(log.date);
+    }
   }
 
   final todayLogByHabit = <String, HabitLog>{
@@ -139,6 +147,34 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
     final isAlreadyFrozenToday = todayLog?.status == HabitLogStatus.frozen;
     final canFreeze =
         isAlreadyFrozenToday || freezesUsed < StreakEngine.maxFreezesPerMonth;
+    final missedYesterday =
+        YesterdayMissDetector.isMissedYesterdayAndUnresolvedToday(
+          habit: scheduleInput,
+          logs: entries,
+          today: today,
+          pausedDates: habitPaused,
+          todayLog: todayLog == null
+              ? null
+              : HabitLogEntry(
+                  date: todayLog.date,
+                  status: todayLog.status,
+                  value: todayLog.value,
+                ),
+        );
+    final missedTwoConsecutiveDays =
+        YesterdayMissDetector.missedTwoConsecutiveScheduledDays(
+          habit: scheduleInput,
+          logs: entries,
+          today: today,
+          pausedDates: habitPaused,
+          todayLog: todayLog == null
+              ? null
+              : HabitLogEntry(
+                  date: todayLog.date,
+                  status: todayLog.status,
+                  value: todayLog.value,
+                ),
+        );
 
     if (todayLog?.status == HabitLogStatus.done) {
       completedCount++;
@@ -165,6 +201,8 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
         ),
         isHardDay: isHardDay,
         isPausedToday: isPausedToday,
+        missedYesterday: missedYesterday,
+        missedTwoConsecutiveDays: missedTwoConsecutiveDays,
       ),
     );
   }
@@ -172,6 +210,31 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
   final completionPercent = items.isEmpty
       ? 0
       : ((completedCount / items.length) * 100).round();
+
+  final momentumInputs = habits
+      .map(
+        (Habit h) => MomentumHabitInput(
+          schedule: HabitScheduleInput(
+            id: h.id,
+            scheduleType: h.scheduleType,
+            scheduleDays: h.scheduleDays,
+            timesPerWeek: h.timesPerWeek,
+            createdDate: LocalDate.format(h.createdAt.toLocal()),
+            targetValue: h.targetValue,
+          ),
+          logs: logsByHabit[h.id] ?? const <HabitLogEntry>[],
+          pausedDates: pausedByHabit[h.id] ?? const <String>{},
+          tinyDoneDates: tinyDoneDatesByHabit[h.id] ?? const <String>{},
+        ),
+      )
+      .toList(growable: false);
+  final momentum = RollingMomentumCalculator.compute(
+    momentumInputs,
+    today: today,
+  );
+  final identityStatement = await ref
+      .watch(settingsRepositoryProvider)
+      .getValue(SettingKeys.identityStatement);
 
   return TodayViewState(
     todayDate: today,
@@ -184,6 +247,8 @@ todayStateProvider = FutureProvider<TodayViewState>((Ref ref) async {
     isHardDay: isHardDay,
     hardDaysUsedThisMonth: hardDaysUsed,
     canEnableHardDay: canEnableHardDay,
+    momentum: momentum,
+    identityStatement: identityStatement,
   );
 });
 
@@ -302,6 +367,64 @@ class TodayActions {
     }
   }
 
+  /// Marks [item] done at full target (1-tap "Do full habit" rescue action).
+  Future<void> completeFullHabit(
+    TodayHabitItem item, {
+    BuildContext? context,
+  }) async {
+    final fullValue = item.habit.type == HabitType.yesNo
+        ? 1
+        : (item.habit.targetValue ?? 1);
+    await _ref
+        .read(logRepositoryProvider)
+        .setLog(
+          habitId: item.habit.id,
+          date: _today,
+          status: HabitLogStatus.done,
+          tiny: false,
+          value: fullValue,
+          note: item.note,
+        );
+    if (context != null && context.mounted) {
+      await _checkMilestones(item, context);
+    }
+  }
+
+  /// Marks [item] done using today's Hard Day target (reusing monthly cap).
+  /// Returns `false` if blocked by the monthly Hard Day cap.
+  Future<bool> completeHardDayWin(
+    TodayHabitItem item, {
+    BuildContext? context,
+  }) async {
+    final enabled = await _ref.read(hardDayRepositoryProvider).enable(_today);
+    if (!enabled) return false;
+
+    final isYesNo = item.habit.type == HabitType.yesNo;
+    final hardTarget = isYesNo
+        ? 1
+        : (HardDayPolicy.effectiveTarget(
+                type: item.habit.type,
+                targetValue: item.habit.targetValue,
+                tinyTarget: item.habit.tinyTarget,
+                isHardDay: true,
+              ) ??
+              1);
+    await _ref
+        .read(logRepositoryProvider)
+        .setLog(
+          habitId: item.habit.id,
+          date: _today,
+          status: HabitLogStatus.done,
+          tiny: !isYesNo,
+          value: hardTarget,
+          note: item.note,
+        );
+    if (context != null && context.mounted) {
+      await _checkMilestones(item, context);
+    }
+    return true;
+  }
+
   /// Toggles Hard Day for today. Returns `false` if blocked by the monthly cap.
   Future<bool> toggleHardDay(bool enable) async {
     final repo = _ref.read(hardDayRepositoryProvider);
@@ -383,7 +506,6 @@ class TodayActions {
     int oldIndex,
     int newIndex,
   ) async {
-    if (newIndex > oldIndex) newIndex -= 1;
     final ids = current.map((TodayHabitItem i) => i.habit.id).toList();
     final moved = ids.removeAt(oldIndex);
     ids.insert(newIndex, moved);

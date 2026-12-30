@@ -58,7 +58,7 @@ class ImportSummary {
 class BackupService {
   BackupService(this._db);
 
-  static const int currentSchemaVersion = 9;
+  static const int currentSchemaVersion = 10;
 
   final AppDatabase _db;
 
@@ -98,6 +98,7 @@ class BackupService {
               'reminderTime': h.reminderTime,
               'whyNote': h.whyNote,
               'cueText': h.cueText,
+              'timeOfDay': h.timeOfDay.wireValue,
               'sortOrder': h.sortOrder,
               'archived': h.archived,
               'createdAt': h.createdAt.toUtc().toIso8601String(),
@@ -477,6 +478,9 @@ class BackupService {
                 reminderTime: Value<String?>(m['reminderTime'] as String?),
                 whyNote: Value<String?>(m['whyNote'] as String?),
                 cueText: Value<String?>(m['cueText'] as String?),
+                timeOfDay: Value<TimeOfDayBucket>(
+                  TimeOfDayBucket.fromWire(m['timeOfDay'] as String?),
+                ),
                 sortOrder: Value<int>(m['sortOrder'] as int? ?? 0),
                 archived: Value<bool>(m['archived'] as bool? ?? false),
                 createdAt: _requireDateTime(m, 'createdAt'),

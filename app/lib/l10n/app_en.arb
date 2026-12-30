@@ -35,7 +35,7 @@
   "settingsAccentColor": "Accent color",
   "settingsLanguage": "Language",
   "languageEnglish": "English",
-  "languageHindi": "Hindi (हिन्दी)",
+  "languageHindi": "हिन्दी (Beta)",
   "settingsThemeDark": "Dark",
   "settingsThemeLight": "Light",
   "settingsThemeSystem": "System",
@@ -273,5 +273,81 @@
   "authSignOutButton": "Sign out (keep local data)",
   "authDeleteAccountButton": "Delete account & cloud data",
   "authDeleteConfirmTitle": "Delete account permanently?",
-  "authDeleteConfirmBody": "This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy."
+  "authDeleteConfirmBody": "This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy.",
+  "settingsWorkspaceModules": "Workspace / Modules",
+  "settingsMinimalModeTitle": "Minimal mode",
+  "settingsMinimalModeSubtitle": "Keep Today focused on habits, focus, and streaks. Turn off to unlock optional modules.",
+  "moduleGoalsLabel": "Goals card on Today",
+  "moduleTop3Label": "Top 3 Priorities",
+  "moduleEveningCheckinLabel": "Evening Check-in",
+  "moduleMoodLabel": "Mood & Energy",
+  "moduleExamModeLabel": "Exam Mode",
+  "minimalUnlockTitle": "Ready for more modules?",
+  "minimalUnlockSubtitle": "After Day 7, you can unlock Goals, Top 3 Priorities, Evening Check-in, Mood & Energy, and Exam Mode in Settings.",
+  "keystoneHabitTip": "Starting with 3 habits triples your chance of reaching Day 21",
+  "keystoneHabitProceedNote": "You can still proceed with all selected habits if you prefer.",
+  "keystoneHabitProceedButton": "Proceed anyway",
+  "rescueBannerTitle": "Yesterday slipped. Don't make it two.",
+  "rescueDoFullHabit": "Do full habit",
+  "rescueHardDayWin": "Hard Day win",
+  "focusStartTwoMin": "Start 2 min",
+  "focusStartTwoMinSub": "Beat starting friction with a quick 2-minute focus session.",
+  "focusKeepGoingTenMin": "Keep going (+10 min)",
+  "focusMarkDone": "Mark done",
+  "timeOfDayLabel": "Time of day",
+  "bucketMorning": "Morning",
+  "bucketAfternoon": "Afternoon",
+  "bucketEvening": "Evening",
+  "bucketAnytime": "Anytime",
+  "momentum21Label": "21-day momentum: {percent}%",
+  "@momentum21Label": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "lockIn21Title": "21-Day Lock-In",
+  "lockIn21Progress": "{done}/{total} days",
+  "@lockIn21Progress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "weeklyResetReadyTitle": "Weekly Reset Ready",
+  "weeklyResetReadySub": "Review your week in 30 seconds and pick one small system fix.",
+  "weeklyResetProofTitle": "Your Week in Proof",
+  "weeklyResetSeeFix": "See one system fix",
+  "weeklyResetFixTitle": "One System Fix",
+  "weeklyResetNoFixNeeded": "No friction patterns spotted this week. Keep going as you are.",
+  "weeklyResetDismiss": "Dismiss",
+  "identitySectionLabel": "Identity statement",
+  "identityFieldLabel": "I am becoming someone who...",
+  "identityFieldHint": "e.g., shows up to code every day, even for 10 minutes",
+  "identityFallbackQuote": "Every small rep is a vote for the person you are becoming.",
+  "skipWallTitle": "Pause before skipping {habitName}",
+  "@skipWallTitle": {
+    "placeholders": {
+      "habitName": { "type": "String" }
+    }
+  },
+  "skipWallSubtitle": "Pick the smallest honest option that fits today — no guilt either way.",
+  "skipWallDoTwoMin": "Do 2 min instead",
+  "skipWallUseHardDay": "Use Hard Day target",
+  "skipWallHardDayCapNote": "Monthly Hard Day quota reached (4/4 used).",
+  "skipWallSkipForToday": "Skip for today",
+  "updateCheckToggleTitle": "Check for app updates",
+  "updatePrivacyNote": "Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.",
+  "updateAvailableTitle": "Update available: v{version}",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "updateAvailableCardSub": "Tap to see what's new and update safely.",
+  "updateWhatsNewLabel": "What's New",
+  "updateNowButton": "Update Now",
+  "updateCancelButton": "Cancel download",
+  "updateSkipVersionButton": "Skip this version",
+  "updateCheckNowButton": "Check for updates",
+  "updateUpToDateMessage": "You are up to date."
 }

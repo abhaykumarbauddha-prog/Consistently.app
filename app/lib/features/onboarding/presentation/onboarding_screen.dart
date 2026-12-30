@@ -9,6 +9,8 @@ import '../../habits/data/habit_repository.dart';
 import '../../habits/domain/habit_presets.dart';
 import '../../reminders/data/local_notification_service.dart';
 import '../../settings/data/settings_repository.dart';
+import '../../settings/domain/workspace_modules.dart';
+import '../../today/presentation/today_controller.dart';
 
 /// 3-screen skippable first-run onboarding flow.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -20,6 +22,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
+  final TextEditingController _identityController = TextEditingController();
   final Set<String> _selectedPresets = <String>{};
   int _pageIndex = 0;
   bool? _reminderGranted;
@@ -28,6 +31,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   void dispose() {
     _pageController.dispose();
+    _identityController.dispose();
     super.dispose();
   }
 
@@ -55,9 +59,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         );
       }
 
-      await ref
-          .read(settingsRepositoryProvider)
-          .setValue(SettingKeys.onboardingComplete, 'true');
+      final settingsRepo = ref.read(settingsRepositoryProvider);
+      final today = ref.read(todayDateProvider);
+      if (await settingsRepo.getValue(SettingKeys.firstLaunchDate) == null) {
+        await settingsRepo.setValue(SettingKeys.firstLaunchDate, today);
+      }
+      if (await settingsRepo.getValue(SettingKeys.minimalModeEnabled) == null) {
+        await settingsRepo.setValue(SettingKeys.minimalModeEnabled, 'true');
+      }
+      final identity = _identityController.text.trim();
+      if (identity.isNotEmpty) {
+        await settingsRepo.setValue(SettingKeys.identityStatement, identity);
+      }
+      await settingsRepo.setValue(SettingKeys.onboardingComplete, 'true');
 
       if (mounted) {
         context.go('/today');
@@ -104,7 +118,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     onPageChanged: (int idx) =>
                         setState(() => _pageIndex = idx),
                     children: <Widget>[
-                      _WelcomePage(l10n: l10n),
+                      _WelcomePage(
+                        l10n: l10n,
+                        identityController: _identityController,
+                      ),
                       _PresetPickerPage(
                         l10n: l10n,
                         selectedNames: _selectedPresets,
@@ -112,7 +129,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           setState(() {
                             if (_selectedPresets.contains(name)) {
                               _selectedPresets.remove(name);
-                            } else if (_selectedPresets.length < 3) {
+                            } else {
                               _selectedPresets.add(name);
                             }
                           });
@@ -151,10 +168,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         onPressed: _finishing
                             ? null
                             : _pageIndex < 2
-                            ? () => _pageController.nextPage(
-                                duration: const Duration(milliseconds: 220),
-                                curve: Curves.easeOut,
-                              )
+                            ? () {
+                                if (MediaQuery.disableAnimationsOf(context)) {
+                                  _pageController.jumpToPage(_pageIndex + 1);
+                                } else {
+                                  _pageController.nextPage(
+                                    duration: const Duration(milliseconds: 220),
+                                    curve: Curves.easeOut,
+                                  );
+                                }
+                              }
                             : _finish,
                         child: Text(
                           _pageIndex < 2
@@ -175,9 +198,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _WelcomePage extends StatelessWidget {
-  const _WelcomePage({required this.l10n});
+  const _WelcomePage({required this.l10n, required this.identityController});
 
   final AppLocalizations l10n;
+  final TextEditingController identityController;
 
   @override
   Widget build(BuildContext context) {
@@ -204,6 +228,16 @@ class _WelcomePage extends StatelessWidget {
             l10n.onboardingWelcomeBody,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+            ),
+          ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: identityController,
+            maxLength: 120,
+            maxLines: 2,
+            decoration: InputDecoration(
+              labelText: l10n.identityFieldLabel,
+              hintText: l10n.identityFieldHint,
             ),
           ),
         ],
@@ -242,6 +276,50 @@ class _PresetPickerPage extends StatelessWidget {
             color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
           ),
         ),
+        if (selectedNames.length >
+            WorkspaceModules.keystoneHabitLimit) ...<Widget>[
+          const SizedBox(height: 12),
+          Semantics(
+            liveRegion: true,
+            child: Card(
+              color: theme.colorScheme.surfaceContainerHigh,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Icon(
+                      Icons.lightbulb_outline_rounded,
+                      size: 18,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            l10n.keystoneHabitTip,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.keystoneHabitProceedNote,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurface.withValues(
+                                alpha: 0.65,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         ...HabitPreset.defaults.map((HabitPreset preset) {
           final selected = selectedNames.contains(preset.name);

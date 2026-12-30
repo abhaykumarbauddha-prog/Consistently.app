@@ -8,6 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/utils/habit_ui_helpers.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../settings/domain/workspace_modules.dart';
+import '../../settings/presentation/workspace_modules_provider.dart';
 import '../data/habit_repository.dart';
 import '../domain/habit_enums.dart';
 import '../domain/habit_presets.dart';
@@ -118,10 +121,12 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
   late ScheduleType _scheduleType;
   late Set<int> _scheduleDays;
   late int _timesPerWeek;
+  late TimeOfDayBucket _timeOfDay;
   String? _reminderTime;
 
   String? _scheduleError;
   bool _saving = false;
+  bool _dismissedKeystoneTip = false;
 
   bool get _isEditing => widget.existing != null;
 
@@ -151,6 +156,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
     _scheduleDays = (e?.scheduleDays ?? p?.scheduleDays ?? const <int>[1, 3, 5])
         .toSet();
     _timesPerWeek = e?.timesPerWeek ?? p?.timesPerWeek ?? 3;
+    _timeOfDay = e?.timeOfDay ?? TimeOfDayBucket.anytime;
     _reminderTime = e?.reminderTime;
   }
 
@@ -253,6 +259,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             reminderTime: Value<String?>(_reminderTime),
             whyNote: Value<String?>(why),
             cueText: Value<String?>(cue),
+            timeOfDay: _timeOfDay,
           ),
         );
       } else {
@@ -271,6 +278,7 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
             reminderTime: _reminderTime,
             whyNote: why,
             cueText: cue,
+            timeOfDay: _timeOfDay,
           ),
         );
       }
@@ -288,6 +296,16 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final modules = ref.watch(workspaceModulesProvider);
+    final activeHabitCount = ref.watch(activeHabitCountProvider);
+    final showKeystoneTip =
+        !_isEditing &&
+        !_dismissedKeystoneTip &&
+        WorkspaceModules.shouldShowKeystoneTip(
+          activeHabitCount: activeHabitCount,
+          daysSinceFirstLaunch: modules.daysSinceFirstLaunch,
+        );
     final previewColor = habitColorFromHex(_color);
     final previewName = _nameController.text.trim().isEmpty
         ? 'Your habit'
@@ -369,6 +387,41 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                     ),
                   ),
                 ),
+
+                if (showKeystoneTip) ...<Widget>[
+                  const SizedBox(height: 12),
+                  Semantics(
+                    liveRegion: true,
+                    child: Card(
+                      color: theme.colorScheme.surfaceContainerHigh,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Icon(
+                              Icons.lightbulb_outline_rounded,
+                              size: 18,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                l10n.keystoneHabitTip,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  setState(() => _dismissedKeystoneTip = true),
+                              child: Text(l10n.keystoneHabitProceedButton),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
 
                 if (!_isEditing) ...<Widget>[
                   const SizedBox(height: 16),
@@ -643,6 +696,31 @@ class _HabitFormViewState extends ConsumerState<HabitFormView> {
                           onPressed: () => setState(() => _reminderTime = null),
                         ),
                   onTap: _pickReminderTime,
+                ),
+
+                const SizedBox(height: 12),
+                Text(
+                  AppLocalizations.of(context).timeOfDayLabel,
+                  style: theme.textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: TimeOfDayBucket.values.map((TimeOfDayBucket b) {
+                    final l10n = AppLocalizations.of(context);
+                    final label = switch (b) {
+                      TimeOfDayBucket.morning => l10n.bucketMorning,
+                      TimeOfDayBucket.afternoon => l10n.bucketAfternoon,
+                      TimeOfDayBucket.evening => l10n.bucketEvening,
+                      TimeOfDayBucket.anytime => l10n.bucketAnytime,
+                    };
+                    return ChoiceChip(
+                      label: Text(label),
+                      selected: _timeOfDay == b,
+                      onSelected: (_) => setState(() => _timeOfDay = b),
+                    );
+                  }).toList(),
                 ),
 
                 const SizedBox(height: 12),

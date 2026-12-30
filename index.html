@@ -37,14 +37,14 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#download">Download</a>
           <a href="#demo">Live Demo</a>
           <a href="#template">Free Template</a>
           <a href="#roadmap">Build Log</a>
-          <a href="#pricing">Early Access</a>
         </nav>
 
         <div class="nav-actions">
-          <a href="#waitlist" class="btn btn-sm btn-primary">Join Waitlist</a>
+          <a href="#download" class="btn btn-sm btn-primary">Download Free</a>
         </div>
       </div>
     </header>
@@ -68,23 +68,17 @@
               A minimal habit tracker built by a student developer alongside college — to fix my own coding, gym, and study routines. No bloat, just streaks, heatmaps, and accountability.
             </p>
 
-            <form class="hero-form" id="heroWaitlistForm" novalidate>
-              <input
-                type="email"
-                id="heroEmail"
-                name="email"
-                placeholder="you@example.com"
-                autocomplete="email"
-                required
-                aria-label="Email address"
-              />
-              <button type="submit" class="btn btn-primary">
-                Join Waitlist
-                <span aria-hidden="true">→</span>
-              </button>
-            </form>
-            <p class="form-note" id="heroFormNote">
-              Get early beta access + the free <strong>30-Day Habit Tracker Template</strong>. No spam.
+            <div class="hero-download-actions">
+              <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
+                Download v1.0.0 — Free
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#download" class="btn btn-secondary" id="heroAllPlatformsBtn">
+                All platforms
+              </a>
+            </div>
+            <p class="form-note" id="heroTrustBadges">
+              <strong>v1.0.0</strong> • ₹0 Free Forever • 100% Offline-First • No Account Required
             </p>
 
             <div class="hero-proof">
@@ -322,15 +316,114 @@
         </div>
       </section>
 
-      <!-- Full Waitlist Section -->
+      <!-- Direct Downloads Section -->
+      <section class="section" id="download">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Direct Downloads</span>
+            <h2>Get Consistently <span id="downloadVersionTitle">v1.0.0</span> — free, offline-first.</h2>
+            <p>Zero signup, zero tracking, zero ads. Hosted directly on GitHub Releases with SHA-256 verification.</p>
+          </div>
+
+          <div class="download-grid" id="downloadGrid" aria-live="polite">
+            <article class="download-card" data-platform="android">
+              <div class="download-card-head">
+                <h3>Android</h3>
+                <span class="download-tag">arm64 APK</span>
+              </div>
+              <p class="download-meta" data-meta="android">v1.0.0 • Direct install</p>
+              <a class="btn btn-primary btn-block" data-link="android" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-arm64.apk" rel="noopener noreferrer">Download Android APK</a>
+              <div class="checksum-row" data-checksum-wrap="android" hidden>
+                <code data-checksum="android"></code>
+                <button type="button" class="copy-btn" data-copy="android">Copy SHA-256</button>
+              </div>
+            </article>
+
+            <article class="download-card" data-platform="macos">
+              <div class="download-card-head">
+                <h3>macOS</h3>
+                <span class="download-tag">DMG</span>
+              </div>
+              <p class="download-meta" data-meta="macos">v1.0.0 • macOS 12+</p>
+              <a class="btn btn-primary btn-block" data-link="macos" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-macos.dmg" rel="noopener noreferrer">Download macOS DMG</a>
+              <div class="checksum-row" data-checksum-wrap="macos" hidden>
+                <code data-checksum="macos"></code>
+                <button type="button" class="copy-btn" data-copy="macos">Copy SHA-256</button>
+              </div>
+            </article>
+
+            <article class="download-card" data-platform="windows">
+              <div class="download-card-head">
+                <h3>Windows</h3>
+                <span class="download-tag">x64 ZIP</span>
+              </div>
+              <p class="download-meta" data-meta="windows">v1.0.0 • Windows 10/11</p>
+              <a class="btn btn-primary btn-block" data-link="windows" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-windows-x64.zip" rel="noopener noreferrer">Download Windows ZIP</a>
+              <div class="checksum-row" data-checksum-wrap="windows" hidden>
+                <code data-checksum="windows"></code>
+                <button type="button" class="copy-btn" data-copy="windows">Copy SHA-256</button>
+              </div>
+            </article>
+
+            <article class="download-card" data-platform="linux">
+              <div class="download-card-head">
+                <h3>Linux</h3>
+                <span class="download-tag">x64 tar.gz</span>
+              </div>
+              <p class="download-meta" data-meta="linux">v1.0.0 • GTK3 bundle</p>
+              <a class="btn btn-primary btn-block" data-link="linux" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-linux-x64.tar.gz" rel="noopener noreferrer">Download Linux tar.gz</a>
+              <div class="checksum-row" data-checksum-wrap="linux" hidden>
+                <code data-checksum="linux"></code>
+                <button type="button" class="copy-btn" data-copy="linux">Copy SHA-256</button>
+              </div>
+            </article>
+
+            <article class="download-card muted" data-platform="ios">
+              <div class="download-card-head">
+                <h3>iOS</h3>
+                <span class="download-tag">Coming Soon</span>
+              </div>
+              <p class="download-meta">Requires App Store / TestFlight setup.</p>
+              <a class="btn btn-secondary btn-block" href="#waitlist">Get iOS Alert</a>
+            </article>
+          </div>
+
+          <div class="install-guide">
+            <h3 class="install-guide-title">First-Time Install Guide (direct v1 builds)</h3>
+            <details class="faq-item">
+              <summary>Android</summary>
+              <p>Enable <strong>Install unknown apps</strong> for your browser when prompted, then tap the downloaded APK and choose <strong>Install</strong>. All habit data stays local in SQLite.</p>
+            </details>
+            <details class="faq-item">
+              <summary>macOS (Sequoia / 15+)</summary>
+              <p>Open the DMG, drag <code>consistently.app</code> to <strong>Applications</strong>, and try opening it once. If Gatekeeper blocks an unsigned build, go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> (or run <code>xattr -cr /Applications/consistently.app</code>).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Windows</summary>
+              <p>Extract the ZIP and run <code>consistently.exe</code>. If SmartScreen appears, click <strong>More info → Run anyway</strong>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Linux</summary>
+              <p>Extract the archive (<code>tar -xzf consistently-v1.0.0-linux-x64.tar.gz</code>), ensure execute permission (<code>chmod +x ./consistently</code>), and run <code>./consistently</code>.</p>
+            </details>
+          </div>
+
+          <div class="whats-new" id="whatsNewWrap" hidden>
+            <h3>What's New in <span id="whatsNewVersion">v1.0.0</span></h3>
+            <ul class="checklist compact" id="whatsNewList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Release Alerts & iOS Notifications Section -->
       <section class="section" id="waitlist">
         <div class="container">
           <div class="waitlist-box">
             <div class="waitlist-copy">
-              <span class="eyebrow">Join the Waitlist</span>
-              <h2>Get the beta invite &amp; free template.</h2>
+              <span class="eyebrow">Release Alerts</span>
+              <h2>Get iOS &amp; update notifications.</h2>
               <p>
-                Tell me what you're trying to stay consistent with. I'll send the starter template immediately and invite the first 20–50 people as soon as the MVP is ready.
+                Downloading v1.0.0 does <strong>not</strong> require an email. Subscribe only if you want alerts for future updates, the iOS launch, and the instant 30-day starter template.
               </p>
               <div class="social-links">
                 <a href="https://www.youtube.com/channel/UCtrviG_8nt0ELasEbc5uq_A" target="_blank" rel="noopener noreferrer">YouTube Shorts ↗</a>
@@ -374,11 +467,11 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-block">
-                Join the Beta Waitlist
+                Subscribe to Release Alerts
               </button>
 
               <p class="form-feedback" id="mainFormFeedback" role="status" aria-live="polite"></p>
-              <p class="form-note">Waitlist emails are used only for beta updates. See our <a href="https://github.com/abhaykumarbauddha-prog/Consistently.app/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+              <p class="form-note">Emails are used only for release &amp; iOS updates (no signup needed to download v1.0.0). See our <a href="https://github.com/abhaykumarbauddha-prog/Consistently.app/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
             </form>
           </div>
         </div>
@@ -420,7 +513,7 @@
           <span class="brand-mark" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </span>
-          <span>Consistently.app</span>
+          <span>consistently.app</span>
         </div>
         <p class="footer-copy">Built in public · Student developer + discipline · © <span id="year">2026</span></p>
         <div class="footer-links">

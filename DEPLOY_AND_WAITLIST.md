@@ -78,6 +78,54 @@ Because there is no build step, any static host works directly:
 In [index.html](index.html), replace the placeholder URLs inside `.social-links` with your actual YouTube, Instagram, and X handles.
 
 Before your first Short goes live, test:
-- [ ] Submit a real email in the hero form and confirm it arrives.
+- [ ] Submit a real email in the form and confirm it arrives.
 - [ ] Click **Download Free Template (.md)** and verify the file opens cleanly.
 - [ ] Open the live URL on your phone to confirm mobile layout looks crisp.
+
+---
+
+## Step 4 — Launch Email & Release Alerts (Supabase Edge Functions + Resend)
+
+Re-run [supabase-schema.sql](supabase-schema.sql) once so `platform`, `unsubscribed_at`, `notified_v1_at`, and `last_notified_version` columns exist (idempotent — safe on existing data).
+
+### 1. Set secrets (never commit these!)
+```sh
+supabase secrets set \
+  RESEND_API_KEY="re_xxxxxxxxxxxxxxxxx" \
+  RELEASE_ADMIN_SECRET="$(openssl rand -hex 32)" \
+  UNSUBSCRIBE_SECRET="$(openssl rand -hex 32)" \
+  FROM_EMAIL="Abhay from Consistently <hello@consistently.app>"
+```
+
+### 2. Deploy Edge Functions
+```sh
+supabase functions deploy unsubscribe --no-verify-jwt
+supabase functions deploy notify-release --no-verify-jwt
+supabase functions deploy welcome-subscriber --no-verify-jwt
+```
+*(Security: `notify-release` requires `x-admin-secret` / `Authorization` matching `RELEASE_ADMIN_SECRET`; `unsubscribe` requires a valid HMAC-SHA256 token signed with `UNSUBSCRIBE_SECRET`.)*
+
+### 3. Dry-run test first (sends zero emails)
+```sh
+curl -X POST "https://YOUR_PROJECT_REF.supabase.co/functions/v1/notify-release" \
+  -H "Content-Type: application/json" \
+  -H "x-admin-secret: YOUR_RELEASE_ADMIN_SECRET" \
+  -d '{
+    "version": "1.0.0",
+    "release_notes": [
+      "Minimal Mode with 5 optional module toggles",
+      "Rolling 21-Day Momentum & 21-Day Lock-In grid",
+      "Never Miss Twice rescue banner & 2-min focus handoff",
+      "Weekly Pattern Autopsy & Identity Statement friction wall"
+    ],
+    "download_url": "https://consistently.app/#download",
+    "template_url": "https://consistently.app/#template",
+    "dry_run": true
+  }'
+```
+
+### 4. Send the real v1.0.0 launch broadcast
+Change `"dry_run": true` to `"dry_run": false` in the command above. Each subscriber receives the email at most once per version (`last_notified_version` updates only after Resend confirms delivery).
+
+### 5. Optional: Automatic welcome emails
+In Supabase Dashboard → **Database → Webhooks**, create an `INSERT` webhook on `public.waitlist` pointing to `https://YOUR_PROJECT_REF.supabase.co/functions/v1/welcome-subscriber` with header `x-webhook-secret` matching `WELCOME_WEBHOOK_SECRET`.

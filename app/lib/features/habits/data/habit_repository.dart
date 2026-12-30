@@ -20,6 +20,7 @@ class NewHabitInput {
     this.reminderTime,
     this.whyNote,
     this.cueText,
+    this.timeOfDay = TimeOfDayBucket.anytime,
     this.sortOrder = 0,
   });
 
@@ -36,6 +37,7 @@ class NewHabitInput {
   final String? reminderTime;
   final String? whyNote;
   final String? cueText;
+  final TimeOfDayBucket timeOfDay;
   final int sortOrder;
 }
 
@@ -82,6 +84,7 @@ class DriftHabitRepository implements HabitRepository {
       reminderTime: Value<String?>(input.reminderTime),
       whyNote: Value<String?>(input.whyNote),
       cueText: Value<String?>(input.cueText),
+      timeOfDay: Value<TimeOfDayBucket>(input.timeOfDay),
       sortOrder: Value<int>(input.sortOrder),
       archived: const Value<bool>(false),
       createdAt: timestamp,
@@ -112,6 +115,7 @@ class DriftHabitRepository implements HabitRepository {
         reminderTime: Value<String?>(habit.reminderTime),
         whyNote: Value<String?>(habit.whyNote),
         cueText: Value<String?>(habit.cueText),
+        timeOfDay: Value<TimeOfDayBucket>(habit.timeOfDay),
         sortOrder: Value<int>(habit.sortOrder),
         archived: Value<bool>(habit.archived),
         updatedAt: Value<DateTime>(timestamp),

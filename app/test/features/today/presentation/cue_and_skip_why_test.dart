@@ -49,10 +49,19 @@ void main() {
 
     expect(find.text('After dinner, at my desk'), findsOneWidget);
 
-    // 1st Skip -> shows why sheet; tap "I'll do it" to dismiss without skipping.
+    // 1st Skip -> passes through friction wall, then shows why sheet; tap "I'll do it".
+    await tester.scrollUntilVisible(
+      find.byTooltip('Quick actions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byTooltip('Quick actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Quick actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip today'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip for today'));
     await tester.pumpAndSettle();
 
     expect(find.text('Before you skip'), findsOneWidget);
@@ -61,10 +70,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(await db.select(db.habitLogs).get(), isEmpty);
 
-    // 2nd Skip same day -> sheet NOT shown again, skips directly.
+    // 2nd Skip same day -> friction wall shown, why sheet NOT shown again.
+    await tester.scrollUntilVisible(
+      find.byTooltip('Quick actions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byTooltip('Quick actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Quick actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip today'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip for today'));
     await tester.pumpAndSettle();
     expect(find.text('Before you skip'), findsNothing);
     final logs = await db.select(db.habitLogs).get();
@@ -94,9 +112,18 @@ void main() {
     await tester.pumpWidget(buildApp(db));
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.byTooltip('Quick actions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byTooltip('Quick actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Quick actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip today'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip for today'));
     await tester.pumpAndSettle();
     expect(find.text('Keep back pain away'), findsOneWidget);
 
@@ -128,9 +155,18 @@ void main() {
     await tester.pumpWidget(buildApp(db));
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.byTooltip('Quick actions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byTooltip('Quick actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Quick actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Skip today'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip for today'));
     await tester.pumpAndSettle();
 
     expect(find.text('Before you skip'), findsNothing);

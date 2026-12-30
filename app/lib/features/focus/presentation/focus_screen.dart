@@ -19,7 +19,25 @@ import 'focus_stats_provider.dart';
 /// Always derives remaining time from `startedAt + plannedSeconds - now` so
 /// backgrounding or restarting the app never drifts the timer.
 class FocusScreen extends ConsumerStatefulWidget {
-  const FocusScreen({super.key});
+  const FocusScreen({
+    super.key,
+    this.initialHabitId,
+    this.targetHabitId,
+    this.initialMinutes,
+    this.autoStart = false,
+  });
+
+  /// Linked timed habit id stored in `focus_sessions.habit_id`.
+  final String? initialHabitId;
+
+  /// Optional non-timed habit id to mark done when a 2-min session finishes.
+  final String? targetHabitId;
+
+  /// Optional pre-configured duration in minutes (e.g. `2` for "Start 2 min").
+  final int? initialMinutes;
+
+  /// Starts the pre-configured session immediately when no session is running.
+  final bool autoStart;
 
   @override
   ConsumerState<FocusScreen> createState() => _FocusScreenState();
@@ -43,6 +61,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   @override
   void initState() {
     super.initState();
+    _selectedHabitId = widget.initialHabitId;
+    if (widget.initialMinutes != null && widget.initialMinutes! > 0) {
+      _selectedFocusMinutes = widget.initialMinutes!;
+    }
     unawaited(_hydrateSession());
   }
 
@@ -70,6 +92,13 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
       }
       _loading = false;
     });
+    if (maybeSession == null &&
+        widget.autoStart &&
+        widget.initialMinutes != null &&
+        widget.initialMinutes! > 0 &&
+        mounted) {
+      await _startSessionWithSeconds(widget.initialMinutes! * 60);
+    }
   }
 
   void _startUiTicker() {
@@ -125,13 +154,17 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     }
 
     setState(() => _errorText = null);
+    await _startSessionWithSeconds(minutes * 60);
+  }
+
+  Future<void> _startSessionWithSeconds(int plannedSeconds) async {
     try {
       final today = ref.read(todayDateProvider);
       final started = await ref
           .read(focusRepositoryProvider)
           .startSession(
             habitId: _selectedHabitId,
-            plannedSeconds: minutes * 60,
+            plannedSeconds: plannedSeconds,
             localDate: today,
           );
       if (!mounted) return;
@@ -146,6 +179,30 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
         setState(() => _errorText = '$err');
       }
     }
+  }
+
+  Future<void> _markTargetHabitDone(FocusSession session) async {
+    final habitId = session.habitId ?? widget.targetHabitId;
+    if (habitId == null) return;
+    final habits = await ref.read(todayHabitsStreamProvider.future);
+    final match = habits.where((Habit h) => h.id == habitId);
+    if (match.isEmpty) return;
+    final habit = match.first;
+    final today = ref.read(todayDateProvider);
+    final value = habit.type == HabitType.yesNo ? 1 : (habit.targetValue ?? 1);
+    await ref
+        .read(logRepositoryProvider)
+        .setLog(
+          habitId: habit.id,
+          date: today,
+          status: HabitLogStatus.done,
+          value: value,
+        );
+    if (!mounted) return;
+    setState(() {
+      _finished = null;
+      _breakEndsAtUtc = null;
+    });
   }
 
   Future<void> _finishCompleted(FocusSession session) async {
@@ -413,6 +470,30 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                   ),
                 ],
                 const SizedBox(height: 20),
+                if (session.habitId != null ||
+                    widget.targetHabitId != null) ...<Widget>[
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(l10n.focusKeepGoingTenMin),
+                      onPressed: () {
+                        _uiTick?.cancel();
+                        unawaited(_startSessionWithSeconds(10 * 60));
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      icon: const Icon(Icons.check_rounded),
+                      label: Text(l10n.focusMarkDone),
+                      onPressed: () => unawaited(_markTargetHabitDone(session)),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 if (_breakEndsAtUtc == null)
                   OutlinedButton(
                     onPressed: () {
@@ -428,7 +509,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                     ),
                   ),
                 const SizedBox(height: 8),
-                FilledButton(
+                TextButton(
                   onPressed: () {
                     _uiTick?.cancel();
                     setState(() {

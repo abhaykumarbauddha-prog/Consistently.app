@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get languageHindi => 'Hindi (हिन्दी)';
+  String get languageHindi => 'हिन्दी (Beta)';
 
   @override
   String get settingsThemeDark => 'Dark';
@@ -678,4 +678,190 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authDeleteConfirmBody =>
       'This permanently removes your cloud account, synced habits, and local data. Export a JSON backup first if you want a copy.';
+
+  @override
+  String get settingsWorkspaceModules => 'Workspace / Modules';
+
+  @override
+  String get settingsMinimalModeTitle => 'Minimal mode';
+
+  @override
+  String get settingsMinimalModeSubtitle =>
+      'Keep Today focused on habits, focus, and streaks. Turn off to unlock optional modules.';
+
+  @override
+  String get moduleGoalsLabel => 'Goals card on Today';
+
+  @override
+  String get moduleTop3Label => 'Top 3 Priorities';
+
+  @override
+  String get moduleEveningCheckinLabel => 'Evening Check-in';
+
+  @override
+  String get moduleMoodLabel => 'Mood & Energy';
+
+  @override
+  String get moduleExamModeLabel => 'Exam Mode';
+
+  @override
+  String get minimalUnlockTitle => 'Ready for more modules?';
+
+  @override
+  String get minimalUnlockSubtitle =>
+      'After Day 7, you can unlock Goals, Top 3 Priorities, Evening Check-in, Mood & Energy, and Exam Mode in Settings.';
+
+  @override
+  String get keystoneHabitTip =>
+      'Starting with 3 habits triples your chance of reaching Day 21';
+
+  @override
+  String get keystoneHabitProceedNote =>
+      'You can still proceed with all selected habits if you prefer.';
+
+  @override
+  String get keystoneHabitProceedButton => 'Proceed anyway';
+
+  @override
+  String get rescueBannerTitle => 'Yesterday slipped. Don\'t make it two.';
+
+  @override
+  String get rescueDoFullHabit => 'Do full habit';
+
+  @override
+  String get rescueHardDayWin => 'Hard Day win';
+
+  @override
+  String get focusStartTwoMin => 'Start 2 min';
+
+  @override
+  String get focusStartTwoMinSub =>
+      'Beat starting friction with a quick 2-minute focus session.';
+
+  @override
+  String get focusKeepGoingTenMin => 'Keep going (+10 min)';
+
+  @override
+  String get focusMarkDone => 'Mark done';
+
+  @override
+  String get timeOfDayLabel => 'Time of day';
+
+  @override
+  String get bucketMorning => 'Morning';
+
+  @override
+  String get bucketAfternoon => 'Afternoon';
+
+  @override
+  String get bucketEvening => 'Evening';
+
+  @override
+  String get bucketAnytime => 'Anytime';
+
+  @override
+  String momentum21Label(int percent) {
+    return '21-day momentum: $percent%';
+  }
+
+  @override
+  String get lockIn21Title => '21-Day Lock-In';
+
+  @override
+  String lockIn21Progress(int done, int total) {
+    return '$done/$total days';
+  }
+
+  @override
+  String get weeklyResetReadyTitle => 'Weekly Reset Ready';
+
+  @override
+  String get weeklyResetReadySub =>
+      'Review your week in 30 seconds and pick one small system fix.';
+
+  @override
+  String get weeklyResetProofTitle => 'Your Week in Proof';
+
+  @override
+  String get weeklyResetSeeFix => 'See one system fix';
+
+  @override
+  String get weeklyResetFixTitle => 'One System Fix';
+
+  @override
+  String get weeklyResetNoFixNeeded =>
+      'No friction patterns spotted this week. Keep going as you are.';
+
+  @override
+  String get weeklyResetDismiss => 'Dismiss';
+
+  @override
+  String get identitySectionLabel => 'Identity statement';
+
+  @override
+  String get identityFieldLabel => 'I am becoming someone who...';
+
+  @override
+  String get identityFieldHint =>
+      'e.g., shows up to code every day, even for 10 minutes';
+
+  @override
+  String get identityFallbackQuote =>
+      'Every small rep is a vote for the person you are becoming.';
+
+  @override
+  String skipWallTitle(String habitName) {
+    return 'Pause before skipping $habitName';
+  }
+
+  @override
+  String get skipWallSubtitle =>
+      'Pick the smallest honest option that fits today — no guilt either way.';
+
+  @override
+  String get skipWallDoTwoMin => 'Do 2 min instead';
+
+  @override
+  String get skipWallUseHardDay => 'Use Hard Day target';
+
+  @override
+  String get skipWallHardDayCapNote =>
+      'Monthly Hard Day quota reached (4/4 used).';
+
+  @override
+  String get skipWallSkipForToday => 'Skip for today';
+
+  @override
+  String get updateCheckToggleTitle => 'Check for app updates';
+
+  @override
+  String get updatePrivacyNote =>
+      'Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'Update available: v$version';
+  }
+
+  @override
+  String get updateAvailableCardSub =>
+      'Tap to see what\'s new and update safely.';
+
+  @override
+  String get updateWhatsNewLabel => 'What\'s New';
+
+  @override
+  String get updateNowButton => 'Update Now';
+
+  @override
+  String get updateCancelButton => 'Cancel download';
+
+  @override
+  String get updateSkipVersionButton => 'Skip this version';
+
+  @override
+  String get updateCheckNowButton => 'Check for updates';
+
+  @override
+  String get updateUpToDateMessage => 'You are up to date.';
 }

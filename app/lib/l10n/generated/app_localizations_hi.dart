@@ -118,7 +118,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageEnglish => 'अंग्रेज़ी (English)';
 
   @override
-  String get languageHindi => 'हिन्दी';
+  String get languageHindi => 'हिन्दी (Beta)';
 
   @override
   String get settingsThemeDark => 'डार्क';
@@ -679,4 +679,190 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get authDeleteConfirmBody =>
       'यह आपका क्लाउड खाता, सिंक की गई आदतें और स्थानीय डेटा स्थायी रूप से हटा देगा। कॉपी चाहिए तो पहले JSON बैकअप निर्यात करें।';
+
+  @override
+  String get settingsWorkspaceModules => 'वर्कस्पेस / मॉड्यूल';
+
+  @override
+  String get settingsMinimalModeTitle => 'मिनिमल मोड';
+
+  @override
+  String get settingsMinimalModeSubtitle =>
+      'टुडे को केवल आदतों, फोकस और स्ट्रीक तक सीमित रखें। अतिरिक्त मॉड्यूल खोलने के लिए बंद करें।';
+
+  @override
+  String get moduleGoalsLabel => 'टुडे पर लक्ष्य कार्ड';
+
+  @override
+  String get moduleTop3Label => 'शीर्ष 3 प्राथमिकताएँ';
+
+  @override
+  String get moduleEveningCheckinLabel => 'शाम का चेक-इन';
+
+  @override
+  String get moduleMoodLabel => 'मूड और ऊर्जा';
+
+  @override
+  String get moduleExamModeLabel => 'परीक्षा मोड';
+
+  @override
+  String get minimalUnlockTitle => 'क्या अधिक मॉड्यूल के लिए तैयार हैं?';
+
+  @override
+  String get minimalUnlockSubtitle =>
+      'दिन 7 के बाद, आप सेटिंग्स में लक्ष्य, शीर्ष 3 प्राथमिकताएँ, शाम का चेक-इन, मूड और ऊर्जा और परीक्षा मोड खोल सकते हैं।';
+
+  @override
+  String get keystoneHabitTip =>
+      '3 आदतों से शुरुआत करने पर दिन 21 तक पहुँचने की संभावना तीन गुना बढ़ जाती है';
+
+  @override
+  String get keystoneHabitProceedNote =>
+      'यदि आप चाहें तो चुनी गई सभी आदतों के साथ आगे बढ़ सकते हैं।';
+
+  @override
+  String get keystoneHabitProceedButton => 'फिर भी आगे बढ़ें';
+
+  @override
+  String get rescueBannerTitle => 'कल चूक गए। इसे लगातार दो न बनाएं।';
+
+  @override
+  String get rescueDoFullHabit => 'पूरी आदत करें';
+
+  @override
+  String get rescueHardDayWin => 'कठिन दिन जीत';
+
+  @override
+  String get focusStartTwoMin => '2 मिनट शुरू करें';
+
+  @override
+  String get focusStartTwoMinSub =>
+      'त्वरित 2-मिनट के फोकस सत्र से शुरुआत की झिझक दूर करें।';
+
+  @override
+  String get focusKeepGoingTenMin => 'जारी रखें (+10 मिनट)';
+
+  @override
+  String get focusMarkDone => 'पूर्ण चिह्नित करें';
+
+  @override
+  String get timeOfDayLabel => 'दिन का समय';
+
+  @override
+  String get bucketMorning => 'सुबह';
+
+  @override
+  String get bucketAfternoon => 'दोपहर';
+
+  @override
+  String get bucketEvening => 'शाम';
+
+  @override
+  String get bucketAnytime => 'कभी भी';
+
+  @override
+  String momentum21Label(int percent) {
+    return '21-दिन की गति: $percent%';
+  }
+
+  @override
+  String get lockIn21Title => '21-दिन लॉक-इन';
+
+  @override
+  String lockIn21Progress(int done, int total) {
+    return '$done/$total दिन';
+  }
+
+  @override
+  String get weeklyResetReadyTitle => 'साप्ताहिक रीसेट तैयार';
+
+  @override
+  String get weeklyResetReadySub =>
+      '30 सेकंड में अपने सप्ताह की समीक्षा करें और एक छोटा सुधार चुनें।';
+
+  @override
+  String get weeklyResetProofTitle => 'आपके सप्ताह का प्रमाण';
+
+  @override
+  String get weeklyResetSeeFix => 'एक सिस्टम सुधार देखें';
+
+  @override
+  String get weeklyResetFixTitle => 'एक सिस्टम सुधार';
+
+  @override
+  String get weeklyResetNoFixNeeded =>
+      'इस सप्ताह कोई बाधा पैटर्न नहीं दिखा। ऐसे ही जारी रखें।';
+
+  @override
+  String get weeklyResetDismiss => 'बंद करें';
+
+  @override
+  String get identitySectionLabel => 'पहचान कथन';
+
+  @override
+  String get identityFieldLabel => 'मैं ऐसा व्यक्ति बन रहा हूँ जो...';
+
+  @override
+  String get identityFieldHint =>
+      'जैसे, हर दिन कोडिंग के लिए बैठता है, चाहे 10 मिनट ही क्यों न हो';
+
+  @override
+  String get identityFallbackQuote =>
+      'हर छोटा प्रयास उस व्यक्ति के लिए एक वोट है जो आप बन रहे हैं।';
+
+  @override
+  String skipWallTitle(String habitName) {
+    return '$habitName छोड़ने से पहले रुकें';
+  }
+
+  @override
+  String get skipWallSubtitle =>
+      'आज के लिए सबसे छोटा ईमानदार विकल्प चुनें — कोई अपराधबोध नहीं।';
+
+  @override
+  String get skipWallDoTwoMin => 'इसके बजाय 2 मिनट करें';
+
+  @override
+  String get skipWallUseHardDay => 'कठिन दिन लक्ष्य चुनें';
+
+  @override
+  String get skipWallHardDayCapNote =>
+      'इस महीने का कठिन दिन कोटा पूरा (4/4 उपयोग)।';
+
+  @override
+  String get skipWallSkipForToday => 'आज के लिए छोड़ें';
+
+  @override
+  String get updateCheckToggleTitle => 'ऐप अपडेट जांचें';
+
+  @override
+  String get updatePrivacyNote =>
+      'केवल consistently.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं।';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'अपडेट उपलब्ध: v$version';
+  }
+
+  @override
+  String get updateAvailableCardSub =>
+      'क्या नया है देखने और सुरक्षित रूप से अपडेट करने के लिए टैप करें।';
+
+  @override
+  String get updateWhatsNewLabel => 'क्या नया है';
+
+  @override
+  String get updateNowButton => 'अभी अपडेट करें';
+
+  @override
+  String get updateCancelButton => 'डाउनलोड रद्द करें';
+
+  @override
+  String get updateSkipVersionButton => 'यह संस्करण छोड़ें';
+
+  @override
+  String get updateCheckNowButton => 'अपडेट जांचें';
+
+  @override
+  String get updateUpToDateMessage => 'आप नवीनतम संस्करण पर हैं।';
 }

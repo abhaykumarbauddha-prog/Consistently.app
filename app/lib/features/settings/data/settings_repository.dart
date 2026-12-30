@@ -14,6 +14,19 @@ abstract final class SettingKeys {
   static const String quickAddHotkey = 'quick_add_hotkey';
   static const String helpImproveOptIn = 'help_improve_opt_in';
   static const String hardDayIntroSeen = 'hard_day_intro_seen';
+  static const String firstLaunchDate = 'first_launch_date';
+  static const String minimalModeEnabled = 'minimal_mode_enabled';
+  static const String moduleGoalsEnabled = 'module_goals_enabled';
+  static const String moduleTop3Enabled = 'module_top3_enabled';
+  static const String moduleEveningCheckinEnabled =
+      'module_evening_checkin_enabled';
+  static const String moduleMoodEnabled = 'module_mood_enabled';
+  static const String moduleExamModeEnabled = 'module_exam_mode_enabled';
+  static const String weeklyResetDismissedWeek = 'weekly_reset_dismissed_week';
+  static const String identityStatement = 'identity_statement';
+  static const String updateCheckEnabled = 'update_check_enabled';
+  static const String updateLastCheckedAt = 'update_last_checked_at';
+  static const String updateSkippedVersion = 'update_skipped_version';
 }
 
 abstract interface class SettingsRepository {

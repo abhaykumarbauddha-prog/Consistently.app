@@ -998,7 +998,133 @@ h2 {
   }
 }
 
+/* Direct downloads & install guide (Phase 2) */
+.hero-download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.download-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-card.highlighted {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.download-card.muted {
+  opacity: 0.78;
+}
+
+.download-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.download-card-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.download-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.download-card.muted .download-tag {
+  background: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+.download-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.checksum-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.checksum-row code {
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.copy-btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.install-guide {
+  margin-top: 28px;
+  max-width: 780px;
+}
+
+.install-guide-title {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.whats-new {
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 780px;
+}
+
+.whats-new h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
 @media (max-width: 640px) {
+  .hero-download-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .nav-links {
     display: none;
   }

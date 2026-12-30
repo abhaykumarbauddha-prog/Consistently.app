@@ -1,5 +1,5 @@
 /**
- * Consistently.app — Landing Page & Waitlist
+ * consistently.app — Landing Page & Waitlist
  *
  * Supabase connection:
  * 1. Run supabase-schema.sql in your Supabase SQL Editor.
@@ -44,7 +44,7 @@ const ROADMAP_PHASES = {
       status: "done",
       label: "Done",
       title: "Brand & landing page",
-      desc: "Locked Consistently.app, clean waitlist site, and interactive habit heatmap preview.",
+      desc: "Locked consistently.app, clean waitlist site, and interactive habit heatmap preview.",
     },
     {
       status: "in-progress",
@@ -438,7 +438,7 @@ function buildStarterTemplateMarkdown() {
 
   return `# Consistently — 30-Day Habit Starter Template
 
-> Rule: Never miss twice. Built in public at Consistently.app.
+> Rule: Never miss twice. Built in public at consistently.app.
 
 ## Your Core 5 Habits
 1. Code / Full-stack practice (60 min)
@@ -499,7 +499,145 @@ function initTemplateDownload() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function detectVisitorOS() {
+  const hint = (
+    navigator.userAgentData?.platform ||
+    navigator.platform ||
+    navigator.userAgent ||
+    ""
+  ).toLowerCase();
+  const ua = (navigator.userAgent || "").toLowerCase();
+
+  if (ua.includes("android")) return "android";
+  if (ua.includes("iphone") || ua.includes("ipad") || ua.includes("ipod")) {
+    return "ios";
+  }
+  if (hint.includes("mac") || ua.includes("mac os")) return "macos";
+  if (hint.includes("win") || ua.includes("windows")) return "windows";
+  if (hint.includes("linux") || ua.includes("linux")) return "linux";
+  return "android";
+}
+
+function osLabel(osKey) {
+  switch (osKey) {
+    case "android":
+      return "Android";
+    case "macos":
+      return "macOS";
+    case "windows":
+      return "Windows";
+    case "linux":
+      return "Linux";
+    case "ios":
+      return "iOS";
+    default:
+      return "Your Device";
+  }
+}
+
+async function loadVersionManifest() {
+  try {
+    const res = await fetch("./version.json", { cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+function applyManifestAndOS(manifest) {
+  const os = detectVisitorOS();
+  const version = manifest?.latest_version || "1.0.0";
+  const platforms = manifest?.platforms || {};
+
+  const titleEl = document.getElementById("downloadVersionTitle");
+  if (titleEl) titleEl.textContent = `v${version}`;
+
+  const heroBtn = document.getElementById("heroDownloadBtn");
+  const allBtn = document.getElementById("heroAllPlatformsBtn");
+  if (heroBtn) {
+    if (os === "ios") {
+      heroBtn.textContent = "iOS Coming Soon — Get Notified ↓";
+      heroBtn.setAttribute("href", "#waitlist");
+      heroBtn.removeAttribute("rel");
+      if (allBtn) allBtn.textContent = "Android & Desktop downloads";
+    } else {
+      const targetUrl = platforms[os]?.download_url || "#download";
+      heroBtn.textContent = `Download v${version} for ${osLabel(os)} — Free ↓`;
+      heroBtn.setAttribute("href", targetUrl);
+      if (targetUrl.startsWith("https://")) {
+        heroBtn.setAttribute("rel", "noopener noreferrer");
+      }
+    }
+  }
+
+  // Highlight visitor's detected OS card
+  document.querySelectorAll(".download-card").forEach((card) => {
+    if (card.getAttribute("data-platform") === os) {
+      card.classList.add("highlighted");
+    }
+  });
+
+  // Hydrate each platform card from version.json
+  ["android", "macos", "windows", "linux"].forEach((key) => {
+    const p = platforms[key];
+    if (!p) return;
+
+    const link = document.querySelector(`[data-link="${key}"]`);
+    if (link && p.download_url) {
+      link.setAttribute("href", p.download_url);
+    }
+
+    const meta = document.querySelector(`[data-meta="${key}"]`);
+    if (meta) {
+      const sizeText = p.size_mb ? `${p.size_mb} MB` : "Direct release";
+      meta.textContent = `v${version} • ${sizeText}`;
+    }
+
+    if (p.sha256) {
+      const wrap = document.querySelector(`[data-checksum-wrap="${key}"]`);
+      const code = document.querySelector(`[data-checksum="${key}"]`);
+      const copyBtn = document.querySelector(`[data-copy="${key}"]`);
+      if (wrap && code) {
+        code.textContent = `SHA-256: ${p.sha256}`;
+        wrap.hidden = false;
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(p.sha256);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy SHA-256";
+            }, 1800);
+          } catch {
+            copyBtn.textContent = "Copy failed";
+          }
+        });
+      }
+    }
+  });
+
+  // Render What's New bullets
+  const notes = Array.isArray(manifest?.release_notes)
+    ? manifest.release_notes
+    : [];
+  const whatsNewWrap = document.getElementById("whatsNewWrap");
+  const whatsNewList = document.getElementById("whatsNewList");
+  const whatsNewVersion = document.getElementById("whatsNewVersion");
+  if (notes.length > 0 && whatsNewWrap && whatsNewList) {
+    if (whatsNewVersion) whatsNewVersion.textContent = `v${version}`;
+    whatsNewList.innerHTML = "";
+    notes.forEach((note) => {
+      const li = document.createElement("li");
+      li.textContent = note;
+      whatsNewList.appendChild(li);
+    });
+    whatsNewWrap.hidden = false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -507,4 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRoadmapTabs();
   initWaitlistForms();
   initTemplateDownload();
+
+  const manifest = await loadVersionManifest();
+  applyManifestAndOS(manifest);
 });

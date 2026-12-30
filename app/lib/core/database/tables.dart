@@ -26,6 +26,11 @@ class Habits extends Table {
 
   /// Optional implementation-intention cue (max 80 chars, e.g. "After dinner, at my desk").
   TextColumn get cueText => text().nullable()();
+
+  /// Optional time-of-day bucket for grouping habits on Today (defaults to 'anytime').
+  TextColumn get timeOfDay => text()
+      .map(const TimeOfDayBucketConverter())
+      .withDefault(const Constant('anytime'))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime()();

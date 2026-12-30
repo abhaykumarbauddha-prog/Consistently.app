@@ -7,6 +7,7 @@ import '../../focus/presentation/focus_stats_provider.dart';
 import '../../mood/presentation/widgets/mood_insights_card.dart';
 import '../domain/streak_models.dart';
 import 'stats_controller.dart';
+import 'weekly_reset_sheet.dart';
 import 'widgets/heatmap_grid.dart';
 
 class StatsScreen extends ConsumerWidget {
@@ -31,6 +32,16 @@ class StatsScreen extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: <Widget>[
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.auto_graph_rounded),
+                      title: Text(l10n.weeklyResetReadyTitle),
+                      subtitle: Text(l10n.weeklyResetReadySub),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => showWeeklyResetSheet(context),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   if (state.habits.isNotEmpty) ...<Widget>[
                     _HabitSelector(state: state),
                     const SizedBox(height: 16),

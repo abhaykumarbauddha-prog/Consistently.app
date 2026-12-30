@@ -18,9 +18,13 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/account_sync_section.dart';
 import '../../quicklog/domain/hotkey_config.dart';
 import '../../stats/domain/streak_engine.dart';
+import '../../updater/domain/update_policy.dart';
+import '../../updater/presentation/update_controller.dart';
+import '../../updater/presentation/update_sheet.dart';
 import '../data/backup_service.dart';
 import '../data/settings_repository.dart';
 import '../domain/feedback_builder.dart';
+import 'workspace_modules_provider.dart';
 
 final StreamProvider<Map<String, String>> settingsMapProvider =
     StreamProvider<Map<String, String>>(
@@ -61,6 +65,13 @@ class SettingsScreen extends ConsumerWidget {
             defaultTargetPlatform == TargetPlatform.windows ||
             defaultTargetPlatform == TargetPlatform.linux);
     final textTheme = Theme.of(context).textTheme;
+    final identityStatement = settings[SettingKeys.identityStatement] ?? '';
+    final updateCheckRaw = settings[SettingKeys.updateCheckEnabled];
+    final updateCheckEnabled = updateCheckRaw == null
+        ? UpdatePolicy.defaultCheckEnabled()
+        : updateCheckRaw == 'true';
+    final updateState = ref.watch(updateStateProvider);
+    final modules = ref.watch(workspaceModulesProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navSettings)),
@@ -71,6 +82,117 @@ class SettingsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             children: <Widget>[
               const AccountSyncSection(),
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                      child: Text(
+                        l10n.settingsWorkspaceModules,
+                        style: textTheme.titleMedium,
+                      ),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.self_improvement_outlined),
+                      title: Text(l10n.identitySectionLabel),
+                      subtitle: Text(
+                        identityStatement.trim().isEmpty
+                            ? l10n.identityFieldHint
+                            : identityStatement,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.edit_outlined, size: 18),
+                      onTap: () => _editIdentityStatement(
+                        context,
+                        ref,
+                        identityStatement,
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.auto_awesome_outlined),
+                      title: Text(l10n.settingsMinimalModeTitle),
+                      subtitle: Text(
+                        modules.showUnlockModulesPrompt
+                            ? l10n.minimalUnlockSubtitle
+                            : l10n.settingsMinimalModeSubtitle,
+                      ),
+                      value: modules.minimalModeEnabled,
+                      onChanged: (bool value) => ref
+                          .read(settingsRepositoryProvider)
+                          .setValue(
+                            SettingKeys.minimalModeEnabled,
+                            value ? 'true' : 'false',
+                          ),
+                    ),
+                    if (!modules.minimalModeEnabled) ...<Widget>[
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.flag_outlined),
+                        title: Text(l10n.moduleGoalsLabel),
+                        value: modules.goalsOnToday,
+                        onChanged: (bool value) => ref
+                            .read(settingsRepositoryProvider)
+                            .setValue(
+                              SettingKeys.moduleGoalsEnabled,
+                              value ? 'true' : 'false',
+                            ),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.looks_3_outlined),
+                        title: Text(l10n.moduleTop3Label),
+                        value: modules.top3Priorities,
+                        onChanged: (bool value) => ref
+                            .read(settingsRepositoryProvider)
+                            .setValue(
+                              SettingKeys.moduleTop3Enabled,
+                              value ? 'true' : 'false',
+                            ),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.nights_stay_outlined),
+                        title: Text(l10n.moduleEveningCheckinLabel),
+                        value: modules.eveningCheckin,
+                        onChanged: (bool value) => ref
+                            .read(settingsRepositoryProvider)
+                            .setValue(
+                              SettingKeys.moduleEveningCheckinEnabled,
+                              value ? 'true' : 'false',
+                            ),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.mood_outlined),
+                        title: Text(l10n.moduleMoodLabel),
+                        value: modules.moodAndEnergy,
+                        onChanged: (bool value) => ref
+                            .read(settingsRepositoryProvider)
+                            .setValue(
+                              SettingKeys.moduleMoodEnabled,
+                              value ? 'true' : 'false',
+                            ),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.school_outlined),
+                        title: Text(l10n.moduleExamModeLabel),
+                        value: modules.examMode,
+                        onChanged: (bool value) => ref
+                            .read(settingsRepositoryProvider)
+                            .setValue(
+                              SettingKeys.moduleExamModeEnabled,
+                              value ? 'true' : 'false',
+                            ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -339,6 +461,62 @@ class SettingsScreen extends ConsumerWidget {
                           ),
                     ),
                     const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.system_update_outlined),
+                      title: Text(l10n.updateCheckToggleTitle),
+                      subtitle: Text(l10n.updatePrivacyNote),
+                      value: updateCheckEnabled,
+                      onChanged: (bool value) => ref
+                          .read(updateStateProvider.notifier)
+                          .setCheckEnabled(value),
+                    ),
+                    if (updateState.availableManifest != null) ...<Widget>[
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.system_update_rounded),
+                        title: Text(
+                          l10n.updateAvailableTitle(
+                            updateState.availableManifest!.latestVersion,
+                          ),
+                        ),
+                        subtitle: Text(l10n.updateAvailableCardSub),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => showUpdateSheet(
+                          context,
+                          updateState.availableManifest!,
+                        ),
+                      ),
+                    ],
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.refresh_rounded),
+                      title: Text(l10n.updateCheckNowButton),
+                      trailing: updateState.checking
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : null,
+                      onTap: !updateCheckEnabled || updateState.checking
+                          ? null
+                          : () async {
+                              final found = await ref
+                                  .read(updateStateProvider.notifier)
+                                  .checkForUpdates(manual: true);
+                              if (!context.mounted) return;
+                              if (found != null) {
+                                await showUpdateSheet(context, found);
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(l10n.updateUpToDateMessage),
+                                  ),
+                                );
+                              }
+                            },
+                    ),
+                    const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.feedback_outlined),
                       title: const Text('Send feedback'),
@@ -432,6 +610,22 @@ class SettingsScreen extends ConsumerWidget {
           content: Text('Could not open email app on this device.'),
         ),
       );
+    }
+  }
+
+  Future<void> _editIdentityStatement(
+    BuildContext context,
+    WidgetRef ref,
+    String initialValue,
+  ) async {
+    final saved = await showDialog<String>(
+      context: context,
+      builder: (_) => _IdentityStatementDialog(initialValue: initialValue),
+    );
+    if (saved != null) {
+      await ref
+          .read(settingsRepositoryProvider)
+          .setValue(SettingKeys.identityStatement, saved.trim());
     }
   }
 
@@ -596,5 +790,59 @@ class SettingsScreen extends ConsumerWidget {
         );
       }
     }
+  }
+}
+
+class _IdentityStatementDialog extends StatefulWidget {
+  const _IdentityStatementDialog({required this.initialValue});
+
+  final String initialValue;
+
+  @override
+  State<_IdentityStatementDialog> createState() =>
+      _IdentityStatementDialogState();
+}
+
+class _IdentityStatementDialogState extends State<_IdentityStatementDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialValue);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.identitySectionLabel),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 120,
+        maxLines: 3,
+        decoration: InputDecoration(
+          labelText: l10n.identityFieldLabel,
+          hintText: l10n.identityFieldHint,
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text('Save'),
+        ),
+      ],
+    );
   }
 }

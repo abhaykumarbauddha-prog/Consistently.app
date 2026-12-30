@@ -69,8 +69,19 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       ),
       GoRoute(
         path: '/focus',
-        builder: (BuildContext context, GoRouterState state) =>
-            const FocusScreen(),
+        builder: (BuildContext context, GoRouterState state) {
+          final habitId = state.uri.queryParameters['habitId'];
+          final targetHabitId = state.uri.queryParameters['targetHabitId'];
+          final minutesRaw = state.uri.queryParameters['minutes'];
+          final minutes = minutesRaw != null ? int.tryParse(minutesRaw) : null;
+          final autoStart = state.uri.queryParameters['autoStart'] == '1';
+          return FocusScreen(
+            initialHabitId: habitId,
+            targetHabitId: targetHabitId,
+            initialMinutes: minutes,
+            autoStart: autoStart,
+          );
+        },
       ),
       GoRoute(
         path: '/checkin',

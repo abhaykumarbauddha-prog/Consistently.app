@@ -51,3 +51,23 @@ enum HabitLogStatus {
     );
   }
 }
+
+/// Optional time-of-day bucket for grouping habits on Today.
+enum TimeOfDayBucket {
+  morning('morning'),
+  afternoon('afternoon'),
+  evening('evening'),
+  anytime('anytime');
+
+  const TimeOfDayBucket(this.wireValue);
+
+  final String wireValue;
+
+  static TimeOfDayBucket fromWire(String? value) {
+    if (value == null || value.isEmpty) return TimeOfDayBucket.anytime;
+    return TimeOfDayBucket.values.firstWhere(
+      (TimeOfDayBucket bucket) => bucket.wireValue == value,
+      orElse: () => TimeOfDayBucket.anytime,
+    );
+  }
+}

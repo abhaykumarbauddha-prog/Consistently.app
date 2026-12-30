@@ -1,5 +1,6 @@
 import '../../../core/database/app_database.dart';
 import '../../habits/domain/habit_enums.dart';
+import '../../stats/domain/rolling_momentum.dart';
 import '../../stats/domain/streak_models.dart';
 
 /// Pre-configured starter habit offered on the Phase 3 empty state.
@@ -63,6 +64,8 @@ class TodayHabitItem {
     this.effectiveTarget,
     this.isHardDay = false,
     this.isPausedToday = false,
+    this.missedYesterday = false,
+    this.missedTwoConsecutiveDays = false,
   });
 
   final Habit habit;
@@ -73,6 +76,8 @@ class TodayHabitItem {
   final int? effectiveTarget;
   final bool isHardDay;
   final bool isPausedToday;
+  final bool missedYesterday;
+  final bool missedTwoConsecutiveDays;
 
   bool get isDone => todayLog?.status == HabitLogStatus.done;
   bool get isTinyDone => isDone && (todayLog?.tiny ?? false);
@@ -95,6 +100,8 @@ class TodayViewState {
     this.isHardDay = false,
     this.hardDaysUsedThisMonth = 0,
     this.canEnableHardDay = true,
+    this.momentum,
+    this.identityStatement,
   });
 
   final String todayDate;
@@ -107,4 +114,16 @@ class TodayViewState {
   final bool isHardDay;
   final int hardDaysUsedThisMonth;
   final bool canEnableHardDay;
+  final RollingMomentumResult? momentum;
+  final String? identityStatement;
+
+  /// Active, unpaused habits missed yesterday and still unresolved today.
+  List<TodayHabitItem> get missedYesterdayItems => items
+      .where((TodayHabitItem i) => i.missedYesterday && !i.isPausedToday)
+      .toList(growable: false);
+
+  /// True if any unpaused active habit missed its last 2 scheduled days.
+  bool get hasTwoConsecutiveMisses => items.any(
+    (TodayHabitItem i) => i.missedTwoConsecutiveDays && !i.isPausedToday,
+  );
 }

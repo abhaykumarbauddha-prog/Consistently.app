@@ -70,7 +70,39 @@ abstract final class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(overlayColor: overlay),
       ),
-      switchTheme: SwitchThemeData(overlayColor: overlay),
+      switchTheme: SwitchThemeData(
+        overlayColor: overlay,
+        thumbColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.disabled)) {
+            return AppColors.darkTextDim;
+          }
+          if (states.contains(WidgetState.selected)) {
+            return const Color(0xFF052016);
+          }
+          return AppColors.darkTextMuted;
+        }),
+        trackColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.disabled)) {
+            return AppColors.darkSurface;
+          }
+          if (states.contains(WidgetState.selected)) {
+            return AppColors.accent;
+          }
+          return AppColors.darkSurfaceHover;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.transparent;
+          }
+          return AppColors.darkBorderStrong;
+        }),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         hoverColor: Colors.black.withValues(alpha: 0.08),
         focusColor: Colors.black.withValues(alpha: 0.10),
@@ -175,7 +207,39 @@ abstract final class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         style: ButtonStyle(overlayColor: overlay),
       ),
-      switchTheme: SwitchThemeData(overlayColor: overlay),
+      switchTheme: SwitchThemeData(
+        overlayColor: overlay,
+        thumbColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.disabled)) {
+            return AppColors.lightTextDim;
+          }
+          if (states.contains(WidgetState.selected)) {
+            return Colors.white;
+          }
+          return AppColors.lightTextMuted;
+        }),
+        trackColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.disabled)) {
+            return AppColors.lightBgAlt;
+          }
+          if (states.contains(WidgetState.selected)) {
+            return AppColors.accentStrong;
+          }
+          return AppColors.lightBgAlt;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color?>((
+          Set<WidgetState> states,
+        ) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.transparent;
+          }
+          return AppColors.lightBorderStrong;
+        }),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         hoverColor: Colors.white.withValues(alpha: 0.12),
         focusColor: Colors.white.withValues(alpha: 0.14),

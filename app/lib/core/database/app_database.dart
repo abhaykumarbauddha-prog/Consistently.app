@@ -41,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'consistently_db'));
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -117,6 +117,9 @@ class AppDatabase extends _$AppDatabase {
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_mood_logs_active_date '
           'ON mood_logs (date) WHERE deleted_at IS NULL',
         );
+      }
+      if (from < 10) {
+        await m.addColumn(habits, habits.timeOfDay);
       }
     },
     beforeOpen: (OpeningDetails details) async {

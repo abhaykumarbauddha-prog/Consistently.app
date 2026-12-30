@@ -107,8 +107,7 @@ class _DailyTop3CardState extends ConsumerState<DailyTop3Card> {
                             physics: const NeverScrollableScrollPhysics(),
                             buildDefaultDragHandles: false,
                             itemCount: items.length,
-                            onReorder: (int oldIndex, int newIndex) async {
-                              if (newIndex > oldIndex) newIndex -= 1;
+                            onReorderItem: (int oldIndex, int newIndex) async {
                               final ids = items
                                   .map((DailyPriority p) => p.id)
                                   .toList();

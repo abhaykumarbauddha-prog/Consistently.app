@@ -18,7 +18,7 @@
 | `settingsAppearance` | Appearance | दिखावट | `UNVERIFIED` |
 | `settingsLanguage` | Language | भाषा | `UNVERIFIED` |
 | `languageEnglish` | English | अंग्रेज़ी (English) | `UNVERIFIED` |
-| `languageHindi` | Hindi (हिन्दी) | हिन्दी | `UNVERIFIED` |
+| `languageHindi` | हिन्दी (Beta) | हिन्दी (Beta) | `UNVERIFIED` |
 | `settingsThemeDark` | Dark | डार्क | `UNVERIFIED` |
 | `settingsThemeLight` | Light | लाइट | `UNVERIFIED` |
 | `settingsThemeSystem` | System | सिस्टम | `UNVERIFIED` |
@@ -211,3 +211,58 @@
 | `authDeleteAccountButton` | Delete account & cloud data | खाता और क्लाउड डेटा हटाएँ | `UNVERIFIED` |
 | `authDeleteConfirmTitle` | Delete account permanently? | क्या खाता स्थायी रूप से हटाएँ? | `UNVERIFIED` |
 | `authDeleteConfirmBody` | This permanently removes your cloud account... | यह आपका क्लाउड खाता... | `UNVERIFIED` |
+| `settingsWorkspaceModules` | Workspace / Modules | वर्कस्पेस / मॉड्यूल | `UNVERIFIED` |
+| `settingsMinimalModeTitle` | Minimal mode | मिनिमल मोड | `UNVERIFIED` |
+| `settingsMinimalModeSubtitle` | Keep Today focused on habits, focus, and streaks. Turn off to unlock optional modules. | टुडे को केवल आदतों, फोकस और स्ट्रीक तक सीमित रखें। अतिरिक्त मॉड्यूल खोलने के लिए बंद करें। | `UNVERIFIED` |
+| `moduleGoalsLabel` | Goals card on Today | टुडे पर लक्ष्य कार्ड | `UNVERIFIED` |
+| `moduleTop3Label` | Top 3 Priorities | शीर्ष 3 प्राथमिकताएँ | `UNVERIFIED` |
+| `moduleEveningCheckinLabel` | Evening Check-in | शाम का चेक-इन | `UNVERIFIED` |
+| `moduleMoodLabel` | Mood & Energy | मूड और ऊर्जा | `UNVERIFIED` |
+| `moduleExamModeLabel` | Exam Mode | परीक्षा मोड | `UNVERIFIED` |
+| `minimalUnlockTitle` | Ready for more modules? | क्या अधिक मॉड्यूल के लिए तैयार हैं? | `UNVERIFIED` |
+| `minimalUnlockSubtitle` | After Day 7, you can unlock Goals, Top 3 Priorities, Evening Check-in, Mood & Energy, and Exam Mode in Settings. | दिन 7 के बाद, आप सेटिंग्स में लक्ष्य, शीर्ष 3 प्राथमिकताएँ, शाम का चेक-इन, मूड और ऊर्जा और परीक्षा मोड खोल सकते हैं। | `UNVERIFIED` |
+| `keystoneHabitTip` | Starting with 3 habits triples your chance of reaching Day 21 | 3 आदतों से शुरुआत करने पर दिन 21 तक पहुँचने की संभावना तीन गुना बढ़ जाती है | `UNVERIFIED` |
+| `keystoneHabitProceedNote` | You can still proceed with all selected habits if you prefer. | यदि आप चाहें तो चुनी गई सभी आदतों के साथ आगे बढ़ सकते हैं। | `UNVERIFIED` |
+| `keystoneHabitProceedButton` | Proceed anyway | फिर भी आगे बढ़ें | `UNVERIFIED` |
+| `rescueBannerTitle` | Yesterday slipped. Don't make it two. | कल चूक गए। इसे लगातार दो न बनाएं। | `UNVERIFIED` |
+| `rescueDoFullHabit` | Do full habit | पूरी आदत करें | `UNVERIFIED` |
+| `rescueHardDayWin` | Hard Day win | कठिन दिन जीत | `UNVERIFIED` |
+| `focusStartTwoMin` | Start 2 min | 2 मिनट शुरू करें | `UNVERIFIED` |
+| `focusStartTwoMinSub` | Beat starting friction with a quick 2-minute focus session. | त्वरित 2-मिनट के फोकस सत्र से शुरुआत की झिझक दूर करें। | `UNVERIFIED` |
+| `focusKeepGoingTenMin` | Keep going (+10 min) | जारी रखें (+10 मिनट) | `UNVERIFIED` |
+| `focusMarkDone` | Mark done | पूर्ण चिह्नित करें | `UNVERIFIED` |
+| `timeOfDayLabel` | Time of day | दिन का समय | `UNVERIFIED` |
+| `bucketMorning` | Morning | सुबह | `UNVERIFIED` |
+| `bucketAfternoon` | Afternoon | दोपहर | `UNVERIFIED` |
+| `bucketEvening` | Evening | शाम | `UNVERIFIED` |
+| `bucketAnytime` | Anytime | कभी भी | `UNVERIFIED` |
+| `momentum21Label` | 21-day momentum: {percent}% | 21-दिन की गति: {percent}% | `UNVERIFIED` |
+| `lockIn21Title` | 21-Day Lock-In | 21-दिन लॉक-इन | `UNVERIFIED` |
+| `lockIn21Progress` | {done}/{total} days | {done}/{total} दिन | `UNVERIFIED` |
+| `weeklyResetReadyTitle` | Weekly Reset Ready | साप्ताहिक रीसेट तैयार | `UNVERIFIED` |
+| `weeklyResetReadySub` | Review your week in 30 seconds and pick one small system fix. | 30 सेकंड में अपने सप्ताह की समीक्षा करें और एक छोटा सुधार चुनें। | `UNVERIFIED` |
+| `weeklyResetProofTitle` | Your Week in Proof | आपके सप्ताह का प्रमाण | `UNVERIFIED` |
+| `weeklyResetSeeFix` | See one system fix | एक सिस्टम सुधार देखें | `UNVERIFIED` |
+| `weeklyResetFixTitle` | One System Fix | एक सिस्टम सुधार | `UNVERIFIED` |
+| `weeklyResetNoFixNeeded` | No friction patterns spotted this week. Keep going as you are. | इस सप्ताह कोई बाधा पैटर्न नहीं दिखा। ऐसे ही जारी रखें। | `UNVERIFIED` |
+| `weeklyResetDismiss` | Dismiss | बंद करें | `UNVERIFIED` |
+| `identitySectionLabel` | Identity statement | पहचान कथन | `UNVERIFIED` |
+| `identityFieldLabel` | I am becoming someone who... | मैं ऐसा व्यक्ति बन रहा हूँ जो... | `UNVERIFIED` |
+| `identityFieldHint` | e.g., shows up to code every day, even for 10 minutes | जैसे, हर दिन कोडिंग के लिए बैठता है, चाहे 10 मिनट ही क्यों न हो | `UNVERIFIED` |
+| `identityFallbackQuote` | Every small rep is a vote for the person you are becoming. | हर छोटा प्रयास उस व्यक्ति के लिए एक वोट है जो आप बन रहे हैं। | `UNVERIFIED` |
+| `skipWallTitle` | Pause before skipping {habitName} | {habitName} छोड़ने से पहले रुकें | `UNVERIFIED` |
+| `skipWallSubtitle` | Pick the smallest honest option that fits today — no guilt either way. | आज के लिए सबसे छोटा ईमानदार विकल्प चुनें — कोई अपराधबोध नहीं। | `UNVERIFIED` |
+| `skipWallDoTwoMin` | Do 2 min instead | इसके बजाय 2 मिनट करें | `UNVERIFIED` |
+| `skipWallUseHardDay` | Use Hard Day target | कठिन दिन लक्ष्य चुनें | `UNVERIFIED` |
+| `skipWallHardDayCapNote` | Monthly Hard Day quota reached (4/4 used). | इस महीने का कठिन दिन कोटा पूरा (4/4 उपयोग)। | `UNVERIFIED` |
+| `skipWallSkipForToday` | Skip for today | आज के लिए छोड़ें | `UNVERIFIED` |
+| `updateCheckToggleTitle` | Check for app updates | ऐप अपडेट जांचें | `UNVERIFIED` |
+| `updatePrivacyNote` | Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched. | केवल consistently.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं। | `UNVERIFIED` |
+| `updateAvailableTitle` | Update available: v{version} | अपडेट उपलब्ध: v{version} | `UNVERIFIED` |
+| `updateAvailableCardSub` | Tap to see what's new and update safely. | क्या नया है देखने और सुरक्षित रूप से अपडेट करने के लिए टैप करें। | `UNVERIFIED` |
+| `updateWhatsNewLabel` | What's New | क्या नया है | `UNVERIFIED` |
+| `updateNowButton` | Update Now | अभी अपडेट करें | `UNVERIFIED` |
+| `updateCancelButton` | Cancel download | डाउनलोड रद्द करें | `UNVERIFIED` |
+| `updateSkipVersionButton` | Skip this version | यह संस्करण छोड़ें | `UNVERIFIED` |
+| `updateCheckNowButton` | Check for updates | अपडेट जांचें | `UNVERIFIED` |
+| `updateUpToDateMessage` | You are up to date. | आप नवीनतम संस्करण पर हैं। | `UNVERIFIED` |
