@@ -97,7 +97,7 @@ jobs:
           ln -s /Applications dmg_stage/Applications
           hdiutil create -volname "Consistently ${VERSION}" -srcfolder dmg_stage -ov -format UDZO "../dist/consistently-${VERSION}-macos.dmg"
           rm -rf dmg_stage
-          (cd build/macos/Build/Products/Release && zip -r "../../../../../dist/consistently-${VERSION}-macos.zip" consistently.app)
+          (cd build/macos/Build/Products/Release && zip -r "${GITHUB_WORKSPACE}/dist/consistently-${VERSION}-macos.zip" consistently.app)
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
