@@ -18,7 +18,7 @@
       "file_name": "consistently-v1.0.0-android-arm64.apk",
       "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-arm64.apk",
       "size_mb": null,
-      "sha256": null,
+      "sha256": "c96475c371ebee50e483a4f2ef3c5ac672267065b46abc1ec27f0e315167d1f5",
       "store_url": null,
       "status": "available"
     },
@@ -26,7 +26,7 @@
       "file_name": "consistently-v1.0.0-android-universal.apk",
       "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-universal.apk",
       "size_mb": null,
-      "sha256": null,
+      "sha256": "e20c066b4972b8f92892bd153c4a619202b48849ba739882fe39b9c9170aebaf",
       "store_url": null,
       "status": "available"
     },
@@ -34,7 +34,7 @@
       "file_name": "consistently-v1.0.0-macos.dmg",
       "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-macos.dmg",
       "size_mb": null,
-      "sha256": null,
+      "sha256": "eeadd19d549df1110bc560626bf7a8cc72472dd413ac71645df9d306f36c9102",
       "store_url": null,
       "status": "available"
     },
@@ -42,7 +42,7 @@
       "file_name": "consistently-v1.0.0-windows-x64.zip",
       "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-windows-x64.zip",
       "size_mb": null,
-      "sha256": null,
+      "sha256": "e42f59c7ba68fd72be73e1ce41116db1447e198286b689d9711db02c19286201",
       "store_url": null,
       "status": "available"
     },
@@ -50,7 +50,7 @@
       "file_name": "consistently-v1.0.0-linux-x64.tar.gz",
       "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-linux-x64.tar.gz",
       "size_mb": null,
-      "sha256": null,
+      "sha256": "49290d72a85c2be21f73fdc534b86065d84a02afaf04aad5b499f3c6e540ec9a",
       "store_url": null,
       "status": "available"
     },
