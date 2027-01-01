@@ -163,6 +163,9 @@ jobs:
         run: flutter pub get
 
       - name: Build Linux release
+        env:
+          # Work around -Werror,-Wsometimes-uninitialized in upstream hotkey_manager_linux 0.2.0
+          CXXFLAGS: -Wno-error=sometimes-uninitialized
         run: flutter build linux --release
 
       - name: Package Linux tar.gz with icon and desktop entry
