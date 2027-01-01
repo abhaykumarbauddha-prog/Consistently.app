@@ -164,8 +164,8 @@ jobs:
 
       - name: Build Linux release
         env:
-          # Work around -Werror,-Wsometimes-uninitialized in upstream hotkey_manager_linux 0.2.0
-          CXXFLAGS: -Wno-error=sometimes-uninitialized
+          # Work around -Werror warnings in upstream hotkey_manager_linux 0.2.0 and tray_manager 0.5.3
+          CXXFLAGS: -Wno-error=sometimes-uninitialized -Wno-error=deprecated-declarations
         run: flutter build linux --release
 
       - name: Package Linux tar.gz with icon and desktop entry
