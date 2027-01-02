@@ -5,49 +5,49 @@
   "published_at": "2027-01-02T09:30:37Z",
   "release_page_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/tag/v1.0.3",
   "release_notes": [
-    "Added optional Privacy & Telemetry toggle in Settings (strictly OFF by default, zero network calls when OFF).",
-    "Added expandable 'Preview exact data sent' JSON inspector so you can verify every field before opting in.",
-    "Opting out immediately stops heartbeats, deletes your anonymous install_id server-side, and clears it locally.",
-    "No IP addresses, GPS, personal device names, habits, notes, or mood logs are ever collected."
+    "Updated dark, light, and system themes with the new Consistently brand logos.",
+    "Updated 3D glass emerald app icon across Android, macOS, Windows, Linux, and iOS.",
+    "Includes opt-in Privacy & Telemetry toggle (strictly OFF by default, zero network calls when OFF).",
+    "Fixed auto-updater manifest URL and macOS DMG installer handling."
   ],
   "platforms": {
     "android": {
-      "file_name": "consistently-v1.0.1-android-arm64.apk",
-      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.1/consistently-v1.0.1-android-arm64.apk",
+      "file_name": "consistently-v1.0.3-android-arm64.apk",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-android-arm64.apk",
       "size_mb": null,
-      "sha256": "3381fd461f999872e2670f051379ecc254c8a16336bc14fe20b0bd08e1373220",
+      "sha256": "e22240889369135c789a468a8bf7700bce2aeb7e0b0db021e10b24c080955a20",
       "store_url": null,
       "status": "available"
     },
     "android_universal": {
-      "file_name": "consistently-v1.0.1-android-universal.apk",
-      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.1/consistently-v1.0.1-android-universal.apk",
+      "file_name": "consistently-v1.0.3-android-universal.apk",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-android-universal.apk",
       "size_mb": null,
-      "sha256": "87c87944302028ccabc7b4aaba009979baaf5790be2eec7cbc39acaba5d11d69",
+      "sha256": "d383072fc27d254eb70316300f5d66a6251dbfb1417976a574716229a4d57a6d",
       "store_url": null,
       "status": "available"
     },
     "macos": {
-      "file_name": "consistently-v1.0.1-macos.dmg",
-      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.1/consistently-v1.0.1-macos.dmg",
+      "file_name": "consistently-v1.0.3-macos.dmg",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-macos.dmg",
       "size_mb": null,
-      "sha256": "dba6b5dd452ffe2ed90a13a1ccc79c9a78e418a475747f1fdfb7d61cb71bcd04",
+      "sha256": "406c25f8b95f4af664528ae16375c45a552486525224c33518451bdee1097bdc",
       "store_url": null,
       "status": "available"
     },
     "windows": {
-      "file_name": "consistently-v1.0.1-windows-x64.zip",
-      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.1/consistently-v1.0.1-windows-x64.zip",
+      "file_name": "consistently-v1.0.3-windows-x64.zip",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-windows-x64.zip",
       "size_mb": null,
-      "sha256": "e77123c0f9f95c0d5add72ee34868ab1b1260f8626621457e778d7c0c428248e",
+      "sha256": "bae32c1d11708ba8eeaeda0b70172d8890a64827e2870a174a674750cef420c4",
       "store_url": null,
       "status": "available"
     },
     "linux": {
-      "file_name": "consistently-v1.0.1-linux-x64.tar.gz",
-      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.1/consistently-v1.0.1-linux-x64.tar.gz",
+      "file_name": "consistently-v1.0.3-linux-x64.tar.gz",
+      "download_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-linux-x64.tar.gz",
       "size_mb": null,
-      "sha256": "dd62181f183866621a033ef27286dd79862da58babe555ee1dae2d3e6b3a6def",
+      "sha256": "0c64fb4cb3a8a0936e724a512204272a42ed0daa1b6b847b4a2ec4f69d9f4e48",
       "store_url": null,
       "status": "available"
     },

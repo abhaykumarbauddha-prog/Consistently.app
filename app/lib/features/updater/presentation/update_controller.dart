@@ -222,7 +222,7 @@ class UpdateController extends Notifier<UpdateUiState> {
   String _fileNameForPlatform(String platformKey, String version) {
     return switch (platformKey) {
       'android' => 'consistently-$version.apk',
-      'macos' => 'consistently-$version-macos.zip',
+      'macos' => 'consistently-$version-macos.dmg',
       'windows' => 'consistently-$version-windows.zip',
       'linux' => 'consistently-$version-linux.tar.gz',
       _ => 'consistently-$version.bin',

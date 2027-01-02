@@ -59,10 +59,13 @@ def main() -> int:
     }
 
     platforms = dict(existing.get("platforms", {}))
+    updated_count = 0
     for key, file_name in platform_files.items():
         artifact_path = assets_dir / file_name
         if not artifact_path.is_file():
-            print(f"Warning: missing artifact {artifact_path}, keeping previous entry")
+            artifact_path = next(assets_dir.rglob(file_name), None)
+        if artifact_path is None or not artifact_path.is_file():
+            print(f"Warning: missing artifact {file_name} under {assets_dir}")
             continue
         platforms[key] = {
             "file_name": file_name,
@@ -72,6 +75,14 @@ def main() -> int:
             "store_url": None,
             "status": "available",
         }
+        updated_count += 1
+
+    if updated_count == 0:
+        print(
+            f"Error: zero release artifacts found for {tag} under {assets_dir}",
+            file=sys.stderr,
+        )
+        return 1
 
     platforms.setdefault(
         "ios",
