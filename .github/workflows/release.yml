@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+env:
+  # Public values only (protected by RLS; never put service_role keys here)
+  TELEMETRY_ENDPOINT: https://rthxhztaptmdaizanzry.supabase.co/functions/v1/telemetry-heartbeat
+  SUPABASE_ANON_KEY: sb_publishable_-iVButmCo-rp3VRjaNm4mw_nagxTb6p
+
 jobs:
   android:
     name: Build Android (arm64 + universal APK)
@@ -51,10 +56,16 @@ jobs:
         run: flutter pub get
 
       - name: Build split-per-abi APK (arm64-v8a)
-        run: flutter build apk --release --split-per-abi
+        run: >-
+          flutter build apk --release --split-per-abi
+          --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
+          --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
       - name: Build universal APK
-        run: flutter build apk --release
+        run: >-
+          flutter build apk --release
+          --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
+          --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
       - name: Package versioned Android artifacts
         run: |
@@ -87,7 +98,10 @@ jobs:
         run: flutter pub get
 
       - name: Build macOS release
-        run: flutter build macos --release
+        run: >-
+          flutter build macos --release
+          --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
+          --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
       - name: Package macOS DMG and ZIP fallback
         run: |
@@ -123,7 +137,11 @@ jobs:
         run: flutter pub get
 
       - name: Build Windows release
-        run: flutter build windows --release
+        shell: pwsh
+        run: >-
+          flutter build windows --release
+          --dart-define=TELEMETRY_ENDPOINT="$env:TELEMETRY_ENDPOINT"
+          --dart-define=SUPABASE_ANON_KEY="$env:SUPABASE_ANON_KEY"
 
       - name: Package Windows ZIP
         shell: pwsh
@@ -166,7 +184,10 @@ jobs:
         env:
           # Work around -Werror warnings in upstream hotkey_manager_linux 0.2.0 and tray_manager 0.5.3
           CXXFLAGS: -Wno-error=sometimes-uninitialized -Wno-error=deprecated-declarations
-        run: flutter build linux --release
+        run: >-
+          flutter build linux --release
+          --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
+          --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
       - name: Package Linux tar.gz with icon and desktop entry
         run: |
