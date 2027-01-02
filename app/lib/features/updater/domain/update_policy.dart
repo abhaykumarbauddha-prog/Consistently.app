@@ -31,13 +31,25 @@ abstract final class UpdatePolicy {
     );
   }
 
+  /// Returns `true` when [currentBuild] is strictly below `min_supported_build`.
+  static bool isBelowMinSupported({
+    required int currentBuild,
+    required UpdateManifest manifest,
+  }) {
+    final minBuild = manifest.minSupportedBuild;
+    return minBuild != null && currentBuild < minBuild;
+  }
+
   /// Returns `true` when [manifest] is strictly newer than the installed
-  /// [currentVersion] + [currentBuild].
+  /// [currentVersion] + [currentBuild], or below `min_supported_build`.
   static bool isUpdateAvailable({
     required String currentVersion,
     required int currentBuild,
     required UpdateManifest manifest,
   }) {
+    if (isBelowMinSupported(currentBuild: currentBuild, manifest: manifest)) {
+      return true;
+    }
     if (manifest.latestBuild > currentBuild) return true;
     final installed = parseSemVer(currentVersion);
     final remote = parseSemVer(manifest.latestVersion);
@@ -60,13 +72,16 @@ abstract final class UpdatePolicy {
   }
 
   /// Returns `true` if [manifest] should be surfaced to the user (newer and
-  /// not explicitly skipped).
+  /// not explicitly skipped, or forced by `min_supported_build`).
   static bool shouldNotifyUser({
     required String currentVersion,
     required int currentBuild,
     required String? skippedVersion,
     required UpdateManifest manifest,
   }) {
+    if (isBelowMinSupported(currentBuild: currentBuild, manifest: manifest)) {
+      return true;
+    }
     if (!isUpdateAvailable(
       currentVersion: currentVersion,
       currentBuild: currentBuild,
@@ -75,5 +90,29 @@ abstract final class UpdatePolicy {
       return false;
     }
     return skippedVersion?.trim() != manifest.latestVersion.trim();
+  }
+
+  /// Human-readable comparison result for Update Diagnostics.
+  static String comparisonSummary({
+    required String currentVersion,
+    required int currentBuild,
+    required String? skippedVersion,
+    required UpdateManifest? manifest,
+  }) {
+    if (manifest == null) return 'Not checked yet';
+    if (isBelowMinSupported(currentBuild: currentBuild, manifest: manifest)) {
+      return 'Required update (below min build ${manifest.minSupportedBuild})';
+    }
+    if (!isUpdateAvailable(
+      currentVersion: currentVersion,
+      currentBuild: currentBuild,
+      manifest: manifest,
+    )) {
+      return 'Up to date';
+    }
+    if (skippedVersion?.trim() == manifest.latestVersion.trim()) {
+      return 'Update available (skipped v${manifest.latestVersion})';
+    }
+    return 'Update available (v${manifest.latestVersion}+${manifest.latestBuild})';
   }
 }

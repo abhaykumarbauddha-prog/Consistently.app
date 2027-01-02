@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -76,6 +78,18 @@ class _UpdateSheet extends ConsumerWidget {
                 ),
               ),
             ],
+            if (!kIsWeb &&
+                (defaultTargetPlatform == TargetPlatform.macOS ||
+                    defaultTargetPlatform == TargetPlatform.windows ||
+                    defaultTargetPlatform == TargetPlatform.linux)) ...<Widget>[
+              const SizedBox(height: 12),
+              Text(
+                _desktopInstallHint(defaultTargetPlatform),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+                ),
+              ),
+            ],
             if (updateState.downloading) ...<Widget>[
               const SizedBox(height: 16),
               LinearProgressIndicator(value: updateState.progress),
@@ -120,5 +134,17 @@ class _UpdateSheet extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  static String _desktopInstallHint(TargetPlatform platform) {
+    return switch (platform) {
+      TargetPlatform.macOS =>
+        'macOS: downloads & verifies the DMG, then opens it. Drag Consistently to Applications to finish updating.',
+      TargetPlatform.windows =>
+        'Windows: downloads & verifies the ZIP, then opens it. Extract the folder to replace the app.',
+      TargetPlatform.linux =>
+        'Linux: downloads & verifies the tar.gz archive, then opens it. Extract to replace the app.',
+      _ => '',
+    };
   }
 }

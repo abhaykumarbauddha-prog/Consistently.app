@@ -526,6 +526,16 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     const Divider(height: 1),
                     ListTile(
+                      leading: const Icon(Icons.troubleshoot_outlined),
+                      title: const Text('Update diagnostics'),
+                      subtitle: const Text(
+                        'Installed build, manifest URL, and check status',
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/settings/update-diagnostics'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
                       leading: const Icon(Icons.feedback_outlined),
                       title: const Text('Send feedback'),
                       subtitle: const Text(

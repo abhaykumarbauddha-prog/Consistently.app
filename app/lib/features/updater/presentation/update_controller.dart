@@ -19,6 +19,10 @@ final Provider<UpdateService> updateServiceProvider = Provider<UpdateService>(
 class UpdateUiState {
   const UpdateUiState({
     this.availableManifest,
+    this.lastEvaluatedManifest,
+    this.lastCheckedAtUtc,
+    this.chosenPlatformKey = '',
+    this.skippedVersion,
     this.checking = false,
     this.downloading = false,
     this.progress = 0.0,
@@ -28,6 +32,10 @@ class UpdateUiState {
   });
 
   final UpdateManifest? availableManifest;
+  final UpdateManifest? lastEvaluatedManifest;
+  final DateTime? lastCheckedAtUtc;
+  final String chosenPlatformKey;
+  final String? skippedVersion;
   final bool checking;
   final bool downloading;
   final double progress;
@@ -38,6 +46,10 @@ class UpdateUiState {
   UpdateUiState copyWith({
     UpdateManifest? availableManifest,
     bool clearManifest = false,
+    UpdateManifest? lastEvaluatedManifest,
+    DateTime? lastCheckedAtUtc,
+    String? chosenPlatformKey,
+    String? skippedVersion,
     bool? checking,
     bool? downloading,
     double? progress,
@@ -50,6 +62,11 @@ class UpdateUiState {
       availableManifest: clearManifest
           ? null
           : (availableManifest ?? this.availableManifest),
+      lastEvaluatedManifest:
+          lastEvaluatedManifest ?? this.lastEvaluatedManifest,
+      lastCheckedAtUtc: lastCheckedAtUtc ?? this.lastCheckedAtUtc,
+      chosenPlatformKey: chosenPlatformKey ?? this.chosenPlatformKey,
+      skippedVersion: skippedVersion ?? this.skippedVersion,
       checking: checking ?? this.checking,
       downloading: downloading ?? this.downloading,
       progress: progress ?? this.progress,
@@ -110,12 +127,16 @@ class UpdateController extends Notifier<UpdateUiState> {
     final info = await PackageInfo.fromPlatform();
     final currentVersion = info.version;
     final currentBuild = int.tryParse(info.buildNumber) ?? 0;
+    final platformKey = await UpdateService.resolvePlatformKey();
 
     state = state.copyWith(
       checking: true,
       clearError: true,
       installedVersion: currentVersion,
       installedBuild: currentBuild,
+      lastCheckedAtUtc: lastChecked,
+      chosenPlatformKey: platformKey,
+      skippedVersion: skipped,
     );
 
     final manifest = await ref
@@ -138,6 +159,7 @@ class UpdateController extends Notifier<UpdateUiState> {
       state = state.copyWith(
         checking: false,
         clearManifest: true,
+        lastCheckedAtUtc: manual ? nowUtc : lastChecked,
         errorMessage: manual
             ? 'Could not reach update server. Check your connection and try again.'
             : null,
@@ -155,6 +177,8 @@ class UpdateController extends Notifier<UpdateUiState> {
         checking: false,
         clearError: true,
         availableManifest: manifest,
+        lastEvaluatedManifest: manifest,
+        lastCheckedAtUtc: nowUtc,
       );
       await _showUpdateNotification(manifest.latestVersion);
       return manifest;
@@ -164,6 +188,8 @@ class UpdateController extends Notifier<UpdateUiState> {
       checking: false,
       clearManifest: true,
       clearError: true,
+      lastEvaluatedManifest: manifest,
+      lastCheckedAtUtc: nowUtc,
     );
     return null;
   }
@@ -181,11 +207,16 @@ class UpdateController extends Notifier<UpdateUiState> {
   }
 
   Future<bool> downloadAndInstall(UpdateManifest manifest) async {
-    final platformKey = UpdateService.currentPlatformKey();
-    final artifact = manifest.artifactForPlatform(platformKey);
+    final platformKey = await UpdateService.resolvePlatformKey();
+    final artifact =
+        manifest.artifactForPlatform(platformKey) ??
+        (platformKey == 'android'
+            ? manifest.artifactForPlatform('android_universal')
+            : null);
     if (artifact == null) {
       state = state.copyWith(
-        errorMessage: 'No update package listed for $platformKey.',
+        errorMessage:
+            'No update package listed for this device ($platformKey).',
       );
       return false;
     }
@@ -201,7 +232,7 @@ class UpdateController extends Notifier<UpdateUiState> {
     }
 
     // Play Store channel opens store_url instead of downloading APKs.
-    if (platformKey == 'android' &&
+    if (platformKey.startsWith('android') &&
         distributionChannel.toLowerCase() != 'direct') {
       return service.installVerifiedArtifact(
         verifiedFile: null,
@@ -229,7 +260,7 @@ class UpdateController extends Notifier<UpdateUiState> {
       );
       if (!launched) {
         state = state.copyWith(
-          errorMessage: 'Could not launch the installer for $platformKey.',
+          errorMessage: 'Could not open the installer for $platformKey.',
         );
       }
       return launched;
@@ -237,7 +268,7 @@ class UpdateController extends Notifier<UpdateUiState> {
       state = state.copyWith(
         downloading: false,
         progress: 0.0,
-        errorMessage: '$err',
+        errorMessage: UpdateService.friendlyErrorMessage(err),
       );
       return false;
     }
@@ -245,7 +276,8 @@ class UpdateController extends Notifier<UpdateUiState> {
 
   String _fileNameForPlatform(String platformKey, String version) {
     return switch (platformKey) {
-      'android' => 'consistently-$version.apk',
+      'android' => 'consistently-$version-arm64.apk',
+      'android_universal' => 'consistently-$version-universal.apk',
       'macos' => 'consistently-$version-macos.dmg',
       'windows' => 'consistently-$version-windows.zip',
       'linux' => 'consistently-$version-linux.tar.gz',

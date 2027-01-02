@@ -33,37 +33,54 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Restore Android signing keystore (optional secret)
+      - name: Restore Android signing keystore (required in CI)
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
-            cat <<EOF > android/key.properties
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Missing required Android signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD). See docs/SIGNING.md."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
+          cat <<EOF > android/key.properties
           storePassword=$KEYSTORE_PASSWORD
           keyPassword=$KEY_PASSWORD
           keyAlias=$KEY_ALIAS
           storeFile=upload-keystore.jks
           EOF
-          else
-            echo "::warning::ANDROID_KEYSTORE_BASE64 not set; building with debug key fallback."
-          fi
 
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify pubspec version matches tag & export build args
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PUB_LINE="$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}')"
+          BUILD_NAME="${PUB_LINE%%+*}"
+          BUILD_NUMBER="${PUB_LINE##*+}"
+          if [ "$BUILD_NAME" != "$TAG_VER" ]; then
+            echo "::error::pubspec.yaml version ($BUILD_NAME) does not match tag ($TAG_VER)."
+            exit 1
+          fi
+          echo "BUILD_NAME=$BUILD_NAME" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+
       - name: Build split-per-abi APK (arm64-v8a)
         run: >-
           flutter build apk --release --split-per-abi
+          --build-name="${BUILD_NAME}"
+          --build-number="${BUILD_NUMBER}"
           --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
           --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
       - name: Build universal APK
         run: >-
           flutter build apk --release
+          --build-name="${BUILD_NAME}"
+          --build-number="${BUILD_NUMBER}"
           --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
           --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
@@ -73,6 +90,14 @@ jobs:
           mkdir -p ../dist
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "../dist/consistently-${VERSION}-android-arm64.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "../dist/consistently-${VERSION}-android-universal.apk"
+
+      - name: Print Android APK signing certificate SHA-256
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          for apk in "../dist/consistently-${VERSION}-android-arm64.apk" "../dist/consistently-${VERSION}-android-universal.apk"; do
+            echo "=== Signing certificate: $apk ==="
+            keytool -printcert -jarfile "$apk" | grep -E "Owner:|Issuer:|SHA256:"
+          done
 
       - name: Upload Android artifacts
         uses: actions/upload-artifact@v4
@@ -97,9 +122,24 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify pubspec version matches tag & export build args
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PUB_LINE="$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}')"
+          BUILD_NAME="${PUB_LINE%%+*}"
+          BUILD_NUMBER="${PUB_LINE##*+}"
+          if [ "$BUILD_NAME" != "$TAG_VER" ]; then
+            echo "::error::pubspec.yaml version ($BUILD_NAME) does not match tag ($TAG_VER)."
+            exit 1
+          fi
+          echo "BUILD_NAME=$BUILD_NAME" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+
       - name: Build macOS release
         run: >-
           flutter build macos --release
+          --build-name="${BUILD_NAME}"
+          --build-number="${BUILD_NUMBER}"
           --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
           --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 
@@ -136,10 +176,25 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify pubspec version matches tag & export build args
+        shell: pwsh
+        run: |
+          $tagVer = $env:GITHUB_REF_NAME -replace '^v', ''
+          $pubLine = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
+          $parts = $pubLine -split '\+'
+          if ($parts[0] -ne $tagVer) {
+            Write-Error "pubspec.yaml version ($($parts[0])) does not match tag ($tagVer)."
+            exit 1
+          }
+          "BUILD_NAME=$($parts[0])" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BUILD_NUMBER=$($parts[1])" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
       - name: Build Windows release
         shell: pwsh
         run: >-
           flutter build windows --release
+          --build-name="$env:BUILD_NAME"
+          --build-number="$env:BUILD_NUMBER"
           --dart-define=TELEMETRY_ENDPOINT="$env:TELEMETRY_ENDPOINT"
           --dart-define=SUPABASE_ANON_KEY="$env:SUPABASE_ANON_KEY"
 
@@ -180,12 +235,27 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify pubspec version matches tag & export build args
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PUB_LINE="$(grep -E '^version:' pubspec.yaml | head -n1 | awk '{print $2}')"
+          BUILD_NAME="${PUB_LINE%%+*}"
+          BUILD_NUMBER="${PUB_LINE##*+}"
+          if [ "$BUILD_NAME" != "$TAG_VER" ]; then
+            echo "::error::pubspec.yaml version ($BUILD_NAME) does not match tag ($TAG_VER)."
+            exit 1
+          fi
+          echo "BUILD_NAME=$BUILD_NAME" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+
       - name: Build Linux release
         env:
           # Work around -Werror warnings in upstream hotkey_manager_linux 0.2.0 and tray_manager 0.5.3
           CXXFLAGS: -Wno-error=sometimes-uninitialized -Wno-error=deprecated-declarations
         run: >-
           flutter build linux --release
+          --build-name="${BUILD_NAME}"
+          --build-number="${BUILD_NUMBER}"
           --dart-define=TELEMETRY_ENDPOINT="${TELEMETRY_ENDPOINT}"
           --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
 

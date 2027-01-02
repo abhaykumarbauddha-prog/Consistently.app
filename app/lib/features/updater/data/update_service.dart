@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -67,10 +68,24 @@ class UpdateService {
     final url = manifestUrl ?? UpdatePolicy.manifestUrl;
     if (!PlatformUpdateArtifact.isHttpsUrl(url)) return null;
 
+    final requestUri = force
+        ? Uri.parse(url).replace(
+            queryParameters: <String, String>{
+              ...Uri.parse(url).queryParameters,
+              't': nowUtc.millisecondsSinceEpoch.toString(),
+            },
+          )
+        : Uri.parse(url);
+
     try {
       final response = await _httpClient
-          .get(Uri.parse(url))
-          .timeout(const Duration(seconds: 8));
+          .get(
+            requestUri,
+            headers: force
+                ? const <String, String>{'Cache-Control': 'no-cache'}
+                : null,
+          )
+          .timeout(const Duration(seconds: 10));
       if (response.statusCode != 200) return null;
       final decoded = jsonDecode(response.body);
       if (decoded is! Map<String, dynamic>) return null;
@@ -79,6 +94,27 @@ class UpdateService {
       // Fail silently when offline or when manifest cannot be parsed.
       return null;
     }
+  }
+
+  /// Maps any download/install exception to a plain-language message (never raw).
+  static String friendlyErrorMessage(Object error) {
+    if (error is UpdateSecurityException) return error.message;
+    if (error is TimeoutException) {
+      return 'Download timed out. Please check your internet connection and try again.';
+    }
+    if (error is SocketException || error is http.ClientException) {
+      return 'Network connection failed. Please check your internet and try again.';
+    }
+    if (error is HttpException) {
+      return 'Could not download the update file from the release server.';
+    }
+    if (error is PlatformException) {
+      if (error.code == 'UNKNOWN_SOURCES_REQUIRED') {
+        return 'Allow "Install unknown apps" for Consistently in Android Settings, then tap Update Now again.';
+      }
+      return 'Could not open the Android installer. If a signature conflict occurs, export a JSON backup in Settings, uninstall the older app once, and install this APK.';
+    }
+    return 'Update could not be completed. Please try downloading from the website.';
   }
 
   /// Computes lowercase hex SHA-256 digest of [file].
@@ -131,7 +167,16 @@ class UpdateService {
     if (await outFile.exists()) await outFile.delete();
 
     final request = http.Request('GET', Uri.parse(url!));
-    final streamed = await _httpClient.send(request);
+    final streamed = await _httpClient
+        .send(request)
+        .timeout(const Duration(seconds: 20));
+    final finalUrl = streamed.request?.url.toString();
+    if (finalUrl != null && !PlatformUpdateArtifact.isHttpsUrl(finalUrl)) {
+      await streamed.stream.drain<void>();
+      throw const UpdateSecurityException(
+        'Update download redirected to an insecure (non-HTTPS) URL.',
+      );
+    }
     if (streamed.statusCode != 200) {
       throw HttpException(
         'Download failed with status ${streamed.statusCode}.',
@@ -224,6 +269,42 @@ class UpdateService {
       );
     }
     return false;
+  }
+
+  /// Returns the preferred manifest platform key for the current device,
+  /// choosing `android` (arm64) vs `android_universal` by device ABI.
+  static Future<String> resolvePlatformKey({
+    List<String>? supportedAbisOverride,
+    TargetPlatform? platformOverride,
+  }) async {
+    if (kIsWeb && platformOverride == null) return 'web';
+    final platform = platformOverride ?? defaultTargetPlatform;
+    if (platform == TargetPlatform.android) {
+      List<String> abis = supportedAbisOverride ?? const <String>[];
+      if (abis.isEmpty && platformOverride == null) {
+        try {
+          final result = await _androidInstallerChannel
+              .invokeListMethod<String>('getSupportedAbis');
+          abis = result ?? const <String>[];
+        } on Object {
+          abis = const <String>[];
+        }
+      }
+      if (abis.any((String a) => a.toLowerCase() == 'arm64-v8a')) {
+        return 'android';
+      }
+      if (abis.isNotEmpty) {
+        return 'android_universal';
+      }
+      return 'android';
+    }
+    return switch (platform) {
+      TargetPlatform.iOS => 'ios',
+      TargetPlatform.macOS => 'macos',
+      TargetPlatform.windows => 'windows',
+      TargetPlatform.linux => 'linux',
+      _ => 'android',
+    };
   }
 
   static String currentPlatformKey() {

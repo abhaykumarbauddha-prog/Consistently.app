@@ -12,6 +12,7 @@ import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/settings/presentation/whats_new_screen.dart';
+import '../../features/updater/presentation/update_diagnostics_screen.dart';
 import '../../features/stats/presentation/calendar_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/today/presentation/today_screen.dart';
@@ -122,6 +123,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: '/settings/whats-new',
         builder: (BuildContext context, GoRouterState state) =>
             const WhatsNewScreen(),
+      ),
+      GoRoute(
+        path: '/settings/update-diagnostics',
+        builder: (BuildContext context, GoRouterState state) =>
+            const UpdateDiagnosticsScreen(),
       ),
     ],
   );

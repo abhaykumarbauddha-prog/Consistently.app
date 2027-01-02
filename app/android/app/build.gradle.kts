@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.GradleException
 
 plugins {
     id("com.android.application")
@@ -9,9 +10,38 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
-val hasReleaseKeystore = keystorePropertiesFile.exists()
-if (hasReleaseKeystore) {
+if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
+fun signingProp(propName: String, envName: String): String? {
+    val fromFile = keystoreProperties.getProperty(propName)?.trim()
+    if (!fromFile.isNullOrEmpty()) return fromFile
+    val fromEnv = System.getenv(envName)?.trim()
+    return if (fromEnv.isNullOrEmpty()) null else fromEnv
+}
+
+val releaseKeyAlias = signingProp("keyAlias", "ANDROID_KEY_ALIAS")
+val releaseKeyPassword = signingProp("keyPassword", "ANDROID_KEY_PASSWORD")
+val releaseStoreFile = signingProp("storeFile", "ANDROID_KEYSTORE_PATH")
+val releaseStorePassword = signingProp("storePassword", "ANDROID_KEYSTORE_PASSWORD")
+val hasReleaseSigning =
+    releaseKeyAlias != null &&
+        releaseKeyPassword != null &&
+        releaseStoreFile != null &&
+        releaseStorePassword != null
+
+val isReleaseBuildRequested = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true)
+}
+val isCi = System.getenv("CI")?.equals("true", ignoreCase = true) == true
+
+if ((isReleaseBuildRequested || isCi) && !hasReleaseSigning) {
+    throw GradleException(
+        "Missing Android release signing config. Provide app/android/key.properties locally " +
+            "or ANDROID_KEYSTORE_PATH / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD / " +
+            "ANDROID_KEYSTORE_PASSWORD in CI. Debug fallback is disabled (see docs/SIGNING.md)."
+    )
 }
 
 android {
@@ -34,26 +64,20 @@ android {
     }
 
     signingConfigs {
-        if (hasReleaseKeystore) {
+        if (hasReleaseSigning) {
             create("release") {
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
             }
         }
     }
 
     buildTypes {
         release {
-            if (hasReleaseKeystore) {
+            if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
-            } else {
-                logger.lifecycle(
-                    "WARNING: app/android/key.properties not found; signing release build with debug key. " +
-                        "See docs/RELEASE_CHECKLIST.md for Play Store signing setup."
-                )
-                signingConfig = signingConfigs.getByName("debug")
             }
         }
     }
