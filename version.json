@@ -1,9 +1,9 @@
 {
-  "latest_version": "1.0.2",
-  "latest_build": 3,
+  "latest_version": "1.0.3",
+  "latest_build": 4,
   "min_supported_build": 1,
-  "published_at": "2027-01-02T05:46:20Z",
-  "release_page_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/tag/v1.0.2",
+  "published_at": "2027-01-02T09:30:37Z",
+  "release_page_url": "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/tag/v1.0.3",
   "release_notes": [
     "Added optional Privacy & Telemetry toggle in Settings (strictly OFF by default, zero network calls when OFF).",
     "Added expandable 'Preview exact data sent' JSON inspector so you can verify every field before opting in.",
