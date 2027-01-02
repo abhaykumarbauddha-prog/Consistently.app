@@ -27,6 +27,8 @@ abstract final class SettingKeys {
   static const String updateCheckEnabled = 'update_check_enabled';
   static const String updateLastCheckedAt = 'update_last_checked_at';
   static const String updateSkippedVersion = 'update_skipped_version';
+  static const String telemetryEnabled = 'telemetry_enabled';
+  static const String telemetryInstallId = 'telemetry_install_id';
 }
 
 abstract interface class SettingsRepository {

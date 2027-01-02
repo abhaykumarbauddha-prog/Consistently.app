@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Consistently — Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <!-- Auth Gate -->
+      <section id="loginView" class="card login-card">
+        <div class="brand-row">
+          <span class="dot" aria-hidden="true"></span>
+          <h1>Consistently Admin</h1>
+        </div>
+        <p class="muted">
+          Privacy-first telemetry dashboard. Sign in with an allowlisted admin
+          account to view aggregate opt-in metrics.
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Admin email</span>
+            <input type="email" id="adminEmail" required autocomplete="email" placeholder="you@consistently.app" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn btn-primary" id="loginBtn">Sign in</button>
+          <p id="loginError" class="error-text" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- Unauthorized View -->
+      <section id="unauthorizedView" class="card login-card" hidden>
+        <h1>Unauthorized</h1>
+        <p class="muted" id="unauthMessage">
+          This account is signed in but is not listed in <code>admin_users</code>.
+        </p>
+        <p class="error-text small" id="unauthError" hidden></p>
+        <button type="button" class="btn" id="unauthSignOutBtn">Sign out</button>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboardView" hidden>
+        <header class="topbar">
+          <div>
+            <h1>Live Admin Dashboard</h1>
+            <p class="muted small">
+              Opt-in anonymous telemetry only • No IPs, GPS, habits, or mood logs
+            </p>
+          </div>
+          <div class="topbar-actions">
+            <span class="live-pill" id="liveBadge">
+              <span class="pulse" aria-hidden="true"></span>
+              Realtime
+            </span>
+            <span class="muted small" id="lastUpdated">Last updated: —</span>
+            <button type="button" class="btn" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn" id="signOutBtn">Sign out</button>
+          </div>
+        </header>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-label">Live Active Now (10m)</span>
+            <strong class="kpi-value accent" id="kpiLiveNow">0</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">DAU (24h)</span>
+            <strong class="kpi-value" id="kpiDau">0</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">WAU (7d)</span>
+            <strong class="kpi-value" id="kpiWau">0</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">MAU (30d)</span>
+            <strong class="kpi-value" id="kpiMau">0</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Waitlist / Update Subs</span>
+            <strong class="kpi-value" id="kpiWaitlist">0</strong>
+          </article>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="two-col">
+          <article class="card">
+            <h2>OS / System Breakdown</h2>
+            <div id="osBars" class="bar-list"></div>
+          </article>
+          <article class="card">
+            <h2>App Version Adoption</h2>
+            <div id="versionBars" class="bar-list"></div>
+          </article>
+        </div>
+
+        <!-- Geo & Devices -->
+        <div class="two-col">
+          <article class="card">
+            <h2>Geographic Distribution (Country / Region)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Country</th><th>Region</th><th class="num">Devices</th></tr>
+                </thead>
+                <tbody id="geoTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head-row">
+              <h2>Generic Device Models</h2>
+              <select id="platformFilter" aria-label="Filter device models by platform">
+                <option value="all">All OS</option>
+                <option value="android">Android</option>
+                <option value="macos">macOS</option>
+                <option value="windows">Windows</option>
+                <option value="linux">Linux</option>
+                <option value="ios">iOS</option>
+              </select>
+            </div>
+            <input type="search" id="deviceSearch" placeholder="Search model..." aria-label="Search device models" />
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Model</th><th>OS</th><th class="num">Live</th><th class="num">Total</th></tr>
+                </thead>
+                <tbody id="devicesTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="admin.js?v=3"></script>
+  </body>
+</html>

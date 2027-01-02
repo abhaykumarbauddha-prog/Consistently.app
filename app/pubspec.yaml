@@ -55,6 +55,7 @@ dependencies:
   http: ^1.7.0
   crypto: ^3.0.8
   package_info_plus: ^10.2.2
+  device_info_plus: ^13.3.0
 
 dev_dependencies:
   flutter_test:

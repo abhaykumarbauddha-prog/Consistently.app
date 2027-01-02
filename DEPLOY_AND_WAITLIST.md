@@ -129,3 +129,85 @@ Change `"dry_run": true` to `"dry_run": false` in the command above. Each subscr
 
 ### 5. Optional: Automatic welcome emails
 In Supabase Dashboard → **Database → Webhooks**, create an `INSERT` webhook on `public.waitlist` pointing to `https://YOUR_PROJECT_REF.supabase.co/functions/v1/welcome-subscriber` with header `x-webhook-secret` matching `WELCOME_WEBHOOK_SECRET`.
+
+---
+
+## Step 5 — Optional Privacy-First Telemetry & Live Admin Dashboard
+
+Telemetry is **OFF by default** and makes **zero** network requests unless the user explicitly enables it in **Settings → Privacy & Telemetry** AND the build defines `TELEMETRY_ENDPOINT` + `SUPABASE_ANON_KEY`.
+
+### 1. Apply the telemetry & admin SQL migration
+In Supabase Dashboard → **SQL Editor → New query**, paste and run [supabase/migrations/20270102_telemetry_admin.sql](supabase/migrations/20270102_telemetry_admin.sql).
+
+This idempotently creates:
+- `public.admin_users`
+- `public.telemetry_active_devices` (Realtime enabled)
+- `public.telemetry_daily_stats`
+- Strict RLS on all tables (including `public.waitlist` so `anon` and normal users have **zero** `SELECT` access)
+- 5 `SECURITY DEFINER` RPCs guarded by `public.is_admin()`
+
+### 2. Create your Admin user
+1. In Supabase Dashboard → **Authentication → Users → Add user**, create your admin email + strong password.
+2. Copy the new user's UUID and insert it into `public.admin_users`:
+   ```sql
+   INSERT INTO public.admin_users (user_id)
+   VALUES ('YOUR_ADMIN_AUTH_USER_UUID')
+   ON CONFLICT (user_id) DO NOTHING;
+   ```
+
+### 3. Deploy the `telemetry-heartbeat` Edge Function
+```sh
+supabase functions deploy telemetry-heartbeat --no-verify-jwt
+```
+*(No extra secrets are required beyond Supabase's built-in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The function validates an exact field allowlist, reads country/region only from edge headers, and **never** logs or stores client IP addresses.)*
+
+### 4. Wire `--dart-define` flags in local & release builds
+Local run/build example:
+```sh
+flutter build apk --release \
+  --dart-define=TELEMETRY_ENDPOINT="https://YOUR_PROJECT_REF.supabase.co/functions/v1/telemetry-heartbeat" \
+  --dart-define=SUPABASE_ANON_KEY="YOUR_PUBLISHABLE_OR_ANON_KEY"
+```
+For GitHub Actions release builds in [.github/workflows/release.yml](.github/workflows/release.yml), add repository **Variables** (not `service_role`!) named `TELEMETRY_ENDPOINT` and `SUPABASE_ANON_KEY`, then pass:
+```yaml
+--dart-define=TELEMETRY_ENDPOINT=${{ vars.TELEMETRY_ENDPOINT }} \
+--dart-define=SUPABASE_ANON_KEY=${{ vars.SUPABASE_ANON_KEY }}
+```
+*(If those flags are omitted, the app builds cleanly and makes zero telemetry calls even if toggled.)*
+
+### 5. Verify with `curl` (heartbeat, RLS lockout, and opt-out)
+Replace `YOUR_PROJECT_REF` and `YOUR_PUBLISHABLE_OR_ANON_KEY`:
+
+```sh
+# 1) Send a synthetic heartbeat (expect HTTP 200 {"ok":true})
+curl -i -X POST "https://YOUR_PROJECT_REF.supabase.co/functions/v1/telemetry-heartbeat" \
+  -H "Content-Type: application/json" \
+  -H "apikey: YOUR_PUBLISHABLE_OR_ANON_KEY" \
+  -d '{
+    "install_id": "00000000-0000-4000-8000-000000000001",
+    "platform": "android",
+    "os_version": "Android 15",
+    "device_model": "Test Device",
+    "app_version": "1.0.0+1"
+  }'
+
+# 2) Confirm anon CANNOT read telemetry_active_devices (expect [] or HTTP 401/403)
+curl -i "https://YOUR_PROJECT_REF.supabase.co/rest/v1/telemetry_active_devices?select=*" \
+  -H "apikey: YOUR_PUBLISHABLE_OR_ANON_KEY" \
+  -H "Authorization: Bearer YOUR_PUBLISHABLE_OR_ANON_KEY"
+
+# 3) Clean up synthetic row via opt-out DELETE (expect HTTP 200 {"ok":true})
+curl -i -X DELETE "https://YOUR_PROJECT_REF.supabase.co/functions/v1/telemetry-heartbeat" \
+  -H "Content-Type: application/json" \
+  -H "apikey: YOUR_PUBLISHABLE_OR_ANON_KEY" \
+  -d '{
+    "install_id": "00000000-0000-4000-8000-000000000001",
+    "action": "opt_out"
+  }'
+```
+
+### 6. Open the Live Admin Dashboard
+- **Files:** [admin/index.html](admin/index.html), [admin/styles.css](admin/styles.css), [admin/admin.js](admin/admin.js)
+- Host `admin/` behind a private route (or open it over a local HTTP server such as `python3 -m http.server 8080 --directory admin` and visit `http://localhost:8080`).
+- Sign in with the admin email/password added to `public.admin_users`. Non-admin users are immediately blocked by `is_admin()` and Postgres RLS.
+- Never place `service_role` keys or admin passwords in `admin/admin.js` or commit them to Git.

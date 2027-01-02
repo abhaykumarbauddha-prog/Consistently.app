@@ -1,7 +1,7 @@
 # Privacy Policy (Draft) — Consistently
 
-**Effective date:** December 22, 2026  
-**Applies to:** Consistently app (`v0.1.0+1`) and `consistentlyapp.vercel.app`
+**Effective date:** January 2, 2027  
+**Applies to:** Consistently app (`v1.0.0+1`) and `consistently.app` (`consistentlyapp.vercel.app`)
 
 ---
 
@@ -24,9 +24,30 @@
 - Waitlist entries are stored in Supabase with Row Level Security (`INSERT`-only for visitors; nobody else can read your entry).
 - To request deletion of your waitlist entry, reply to your beta invite email or contact the developer.
 
-## 3. Contact
+## 3. Optional Anonymous Telemetry (Opt-In, Default OFF)
 
-Replace this placeholder with your real support email before App Store / Play Store submission: `support@consistently.app`
+Consistently includes **no** third-party analytics, advertising, or crash-reporting SDKs. Starting in `v1.0.0+1`, you may optionally turn on **Share anonymous usage stats** in **Settings → Privacy & Telemetry** to help improve platform support.
+
+- **Default OFF:** Telemetry is disabled by default. When OFF (or when builds omit the telemetry endpoint), the app makes **zero** network requests.
+- **Exact data sent (only when you opt in):**
+  - `install_id`: a random anonymous UUID generated locally only when you enable the toggle (never tied to your email, name, or device serial).
+  - `platform`: `android`, `ios`, `macos`, `windows`, or `linux`.
+  - `os_version`: coarse major/minor version only (e.g., `Android 15`, `macOS 15.2`).
+  - `device_model`: generic hardware model only (e.g., `Samsung SM-S918B`, `MacBookAir10,1`, or `Windows 8-core`).
+  - `app_version`: installed app version and build number (e.g., `1.0.0+1`).
+  - Approximate `country_code` / `region`: derived transiently in memory from incoming edge headers by the Supabase Edge Function.
+- **What we NEVER collect or store:**
+  - **No IP addresses** (never logged, stored, or returned).
+  - No GPS or precise location.
+  - No personal device names/hostnames (`UIDevice.name`, `computerName`, `localHostname`), serial numbers, Android IDs, IDFV, or advertising IDs.
+  - No habits, goals, check-ins, notes, streaks, identity statements, or `mood_logs`.
+- **Preview before sharing:** You can expand **Preview exact data sent** in Settings at any time to inspect the exact JSON payload.
+- **Withdrawing consent & deletion:** Toggle **Share anonymous usage stats** OFF at any time. The app immediately stops all heartbeat timers, sends a best-effort `opt_out` delete request to remove your anonymous `install_id` from `telemetry_active_devices`, and clears the local UUID.
+- **Under-18 users:** If you are under 18, please ask a parent or guardian before turning on optional telemetry. The app works identically with telemetry OFF.
+
+## 4. Contact
+
+For privacy requests, data deletion, or questions about this policy: `privacy@consistently.app` (replace with your active inbox before App Store / Play Store submission).
 
 ## Mood & energy check-in data (Phase 20)
 - Mood and energy logs (`mood_logs`) are personal data.

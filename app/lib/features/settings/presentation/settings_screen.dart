@@ -18,6 +18,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/account_sync_section.dart';
 import '../../quicklog/domain/hotkey_config.dart';
 import '../../stats/domain/streak_engine.dart';
+import '../../telemetry/presentation/privacy_telemetry_card.dart';
 import '../../updater/domain/update_policy.dart';
 import '../../updater/presentation/update_controller.dart';
 import '../../updater/presentation/update_sheet.dart';
@@ -442,6 +443,8 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 12),
+              const PrivacyTelemetryCard(),
               const SizedBox(height: 12),
               Card(
                 child: Column(
