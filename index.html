@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Consistently — Habit Tracker Built in Public</title>
+    <title>Consistently — Offline-First Habit Tracker</title>
     <meta
       name="description"
-      content="A minimal habit tracker built in public by a student developer using it to fix his own life. Join the waitlist and grab the free starter habit template."
+      content="Now live across Android, macOS, Windows, and Linux. An offline-first habit tracker with 21-day momentum, Hard Day Mode, Exam Mode, and zero accounts required."
     />
-    <meta property="og:title" content="Consistently — Fix Your Routine, One Day at a Time" />
+    <meta property="og:title" content="Consistently — Now Live Across All Platforms" />
     <meta
       property="og:description"
-      content="Minimal habit tracker, heatmaps, and 30-day student challenges. Built in public alongside college."
+      content="Offline-first habit tracking. Zero guilt. Free forever across Android, macOS, Windows, and Linux."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/app-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,14 +37,14 @@
             <img src="assets/logo-dark.png" alt="" class="brand-logo-img" width="28" height="28" />
           </picture>
           <span class="brand-name">Consistently</span>
-          <span class="brand-badge">BETA</span>
+          <span class="brand-badge">LIVE</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#screens">Preview</a>
           <a href="#download">Download</a>
           <a href="#demo">Live Demo</a>
-          <a href="#template">Free Template</a>
-          <a href="#roadmap">Build Log</a>
+          <a href="#template">Template</a>
         </nav>
 
         <div class="nav-actions">
@@ -57,47 +58,58 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="pill">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>Day 12 of building in public</span>
+            <div class="hero-brand-lockup">
+              <img src="assets/app-icon.png" alt="Consistently app icon" class="hero-app-icon" width="52" height="52" />
+              <div class="pill">
+                <span class="pill-dot" aria-hidden="true"></span>
+                <span>Now live across all platforms</span>
+              </div>
             </div>
 
             <h1>
               Show up every day.<br />
-              <span class="text-gradient">Track what actually matters.</span>
+              <span class="text-gradient">Zero guilt.</span>
             </h1>
 
             <p class="hero-subtitle">
-              A minimal habit tracker built by a student developer alongside college — to fix my own coding, gym, and study routines. No bloat, just streaks, heatmaps, and accountability.
+              An offline-first habit tracker built for real consistency — featuring 21-day momentum, Hard Day Mode, Exam Mode, Focus sessions, and zero accounts required.
             </p>
 
             <div class="hero-download-actions">
               <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
-                Download v1.0.0 — Free
+                Download v1.0.3 — Free
                 <span aria-hidden="true">↓</span>
               </a>
-              <a href="#download" class="btn btn-secondary" id="heroAllPlatformsBtn">
-                All platforms
+              <a href="#screens" class="btn btn-secondary" id="heroAllPlatformsBtn">
+                See the app
               </a>
             </div>
             <p class="form-note" id="heroTrustBadges">
-              <strong>v1.0.0</strong> • ₹0 Free Forever • 100% Offline-First • No Account Required
+              <strong>v1.0.3</strong> • ₹0 Free Forever • 100% Offline-First • No Account Required
             </p>
+
+            <div class="platform-pills" aria-label="Supported platforms">
+              <span class="platform-pill live">Android</span>
+              <span class="platform-pill live">macOS</span>
+              <span class="platform-pill live">Windows</span>
+              <span class="platform-pill live">Linux</span>
+              <span class="platform-pill soon">iOS Coming Soon</span>
+            </div>
 
             <div class="hero-proof">
               <div class="proof-item">
-                <span class="proof-value">Free</span>
-                <span class="proof-label">Starter template</span>
+                <span class="proof-value">4</span>
+                <span class="proof-label">Platforms live</span>
               </div>
               <div class="proof-divider" aria-hidden="true"></div>
               <div class="proof-item">
-                <span class="proof-value">20–50</span>
-                <span class="proof-label">First beta spots</span>
+                <span class="proof-value">100%</span>
+                <span class="proof-label">Offline-first</span>
               </div>
               <div class="proof-divider" aria-hidden="true"></div>
               <div class="proof-item">
                 <span class="proof-value">₹0</span>
-                <span class="proof-label">To join waitlist</span>
+                <span class="proof-label">Free forever</span>
               </div>
             </div>
           </div>
@@ -147,6 +159,59 @@
               </div>
             </div>
             <p class="preview-hint">Click any habit above to watch your streak and today's square update.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Screenshots Showcase -->
+      <section class="section section-alt" id="screens">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Inside Consistently</span>
+            <h2>Designed to stay calm, fast, and focused.</h2>
+            <p>Real screenshots from the desktop and mobile app — zero ads, zero clutter, dark &amp; light themes built in.</p>
+          </div>
+
+          <div class="showcase-grid">
+            <figure class="showcase-card showcase-featured">
+              <div class="showcase-frame">
+                <img src="assets/screens/today.jpg" alt="Consistently Today screen showing 21-day momentum, Hard Day Mode, 21-Day Lock-In grid, Exam Mode banner, and Morning/Evening habit sections" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong>Today</strong>
+                <span>21-day momentum, Hard Day Mode, 21-Day Lock-In grid, Exam Mode, and Morning/Evening buckets.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-card">
+              <div class="showcase-frame">
+                <img src="assets/screens/stats.jpg" alt="Consistently Stats screen showing Weekly Reset Ready, 90-day heatmap, and 7/30/90-day consistency rates" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong>Stats &amp; Weekly Reset</strong>
+                <span>90-day color-blind-safe heatmap, 7/30/90-day rates, streaks, and a 30-second Weekly Reset.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-card">
+              <div class="showcase-frame">
+                <img src="assets/screens/calendar.jpg" alt="Consistently Calendar screen showing monthly habit status dots" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong>Calendar</strong>
+                <span>Clean monthly overview. Tap any day to inspect or update habit statuses offline.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-card">
+              <div class="showcase-frame">
+                <img src="assets/screens/settings.jpg" alt="Consistently Settings screen showing Identity Statement, Minimal Mode toggles, Dark/Light/System theme, and Accent Colors" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong>Settings &amp; Minimal Mode</strong>
+                <span>Identity statement, 5 optional module toggles, Dark/Light/System themes, and custom accents.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -324,7 +389,7 @@
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Direct Downloads</span>
-            <h2>Get Consistently <span id="downloadVersionTitle">v1.0.0</span> — free, offline-first.</h2>
+            <h2>Get Consistently <span id="downloadVersionTitle">v1.0.3</span> — free, offline-first.</h2>
             <p>Zero signup, zero tracking, zero ads. Hosted directly on GitHub Releases with SHA-256 verification.</p>
           </div>
 
@@ -334,8 +399,8 @@
                 <h3>Android</h3>
                 <span class="download-tag">arm64 APK</span>
               </div>
-              <p class="download-meta" data-meta="android">v1.0.0 • Direct install</p>
-              <a class="btn btn-primary btn-block" data-link="android" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-android-arm64.apk" rel="noopener noreferrer">Download Android APK</a>
+              <p class="download-meta" data-meta="android">v1.0.3 • Direct install</p>
+              <a class="btn btn-primary btn-block" data-link="android" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-android-arm64.apk" rel="noopener noreferrer">Download Android APK</a>
               <div class="checksum-row" data-checksum-wrap="android" hidden>
                 <code data-checksum="android"></code>
                 <button type="button" class="copy-btn" data-copy="android">Copy SHA-256</button>
@@ -347,8 +412,8 @@
                 <h3>macOS</h3>
                 <span class="download-tag">DMG</span>
               </div>
-              <p class="download-meta" data-meta="macos">v1.0.0 • macOS 12+</p>
-              <a class="btn btn-primary btn-block" data-link="macos" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-macos.dmg" rel="noopener noreferrer">Download macOS DMG</a>
+              <p class="download-meta" data-meta="macos">v1.0.3 • macOS 12+</p>
+              <a class="btn btn-primary btn-block" data-link="macos" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-macos.dmg" rel="noopener noreferrer">Download macOS DMG</a>
               <div class="checksum-row" data-checksum-wrap="macos" hidden>
                 <code data-checksum="macos"></code>
                 <button type="button" class="copy-btn" data-copy="macos">Copy SHA-256</button>
@@ -360,8 +425,8 @@
                 <h3>Windows</h3>
                 <span class="download-tag">x64 ZIP</span>
               </div>
-              <p class="download-meta" data-meta="windows">v1.0.0 • Windows 10/11</p>
-              <a class="btn btn-primary btn-block" data-link="windows" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-windows-x64.zip" rel="noopener noreferrer">Download Windows ZIP</a>
+              <p class="download-meta" data-meta="windows">v1.0.3 • Windows 10/11</p>
+              <a class="btn btn-primary btn-block" data-link="windows" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-windows-x64.zip" rel="noopener noreferrer">Download Windows ZIP</a>
               <div class="checksum-row" data-checksum-wrap="windows" hidden>
                 <code data-checksum="windows"></code>
                 <button type="button" class="copy-btn" data-copy="windows">Copy SHA-256</button>
@@ -373,8 +438,8 @@
                 <h3>Linux</h3>
                 <span class="download-tag">x64 tar.gz</span>
               </div>
-              <p class="download-meta" data-meta="linux">v1.0.0 • GTK3 bundle</p>
-              <a class="btn btn-primary btn-block" data-link="linux" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.0/consistently-v1.0.0-linux-x64.tar.gz" rel="noopener noreferrer">Download Linux tar.gz</a>
+              <p class="download-meta" data-meta="linux">v1.0.3 • GTK3 bundle</p>
+              <a class="btn btn-primary btn-block" data-link="linux" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-linux-x64.tar.gz" rel="noopener noreferrer">Download Linux tar.gz</a>
               <div class="checksum-row" data-checksum-wrap="linux" hidden>
                 <code data-checksum="linux"></code>
                 <button type="button" class="copy-btn" data-copy="linux">Copy SHA-256</button>
