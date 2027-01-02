@@ -43,6 +43,7 @@ Consistently includes **no** third-party analytics, advertising, or crash-report
   - No habits, goals, check-ins, notes, streaks, identity statements, or `mood_logs`.
 - **Preview before sharing:** You can expand **Preview exact data sent** in Settings at any time to inspect the exact JSON payload.
 - **Withdrawing consent & deletion:** Toggle **Share anonymous usage stats** OFF at any time. The app immediately stops all heartbeat timers, sends a best-effort `opt_out` delete request to remove your anonymous `install_id` from `telemetry_active_devices`, and clears the local UUID.
+- **90-day automatic retention:** Device rows that have not checked in for **90 days** (`last_seen_at < now() - 90 days`) are automatically deleted by a scheduled cleanup job (`cleanup_stale_telemetry()`).
 - **Under-18 users:** If you are under 18, please ask a parent or guardian before turning on optional telemetry. The app works identically with telemetry OFF.
 
 ## 4. Contact

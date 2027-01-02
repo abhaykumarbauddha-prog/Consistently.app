@@ -6,7 +6,6 @@ const ALLOWED_PLATFORMS = new Set([
   "macos",
   "windows",
   "linux",
-  "web",
 ]);
 
 const ALLOWED_POST_KEYS = new Set([
@@ -20,7 +19,41 @@ const ALLOWED_POST_KEYS = new Set([
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const APP_VERSION_REGEX = /^\d+\.\d+\.\d+\+\d+$/;
 const COUNTRY_REGEX = /^[A-Z]{2}$/;
+const MAX_BODY_BYTES = 2048;
+
+// Ephemeral per-isolate salt so raw IPs are NEVER stored even in memory.
+const EPHEMERAL_SALT = crypto.randomUUID();
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQ_PER_IP = 60;
+const MAX_REQ_PER_INSTALL = 12;
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(key: string, limit: number): boolean {
+  const now = Date.now();
+  const entry = rateBuckets.get(key);
+  if (!entry || now >= entry.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= limit) return false;
+  entry.count += 1;
+  return true;
+}
+
+async function hashEphemeralIp(req: Request): Promise<string> {
+  const rawIp =
+    req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  const data = new TextEncoder().encode(`${EPHEMERAL_SALT}:${rawIp}`);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 12)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 function sanitizeText(raw: unknown, maxLen: number): string | null {
   if (typeof raw !== "string") return null;
@@ -59,9 +92,23 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: "Server configuration missing" }, 500);
   }
 
+  const contentLen = Number(req.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLen) && contentLen > MAX_BODY_BYTES) {
+    return jsonResponse({ error: "Payload too large" }, 413);
+  }
+
+  const ipHash = await hashEphemeralIp(req);
+  if (!checkRateLimit(`ip:${ipHash}`, MAX_REQ_PER_IP)) {
+    return jsonResponse({ error: "Rate limit exceeded" }, 429);
+  }
+
   let body: Record<string, unknown>;
   try {
-    const parsed = await req.json();
+    const rawText = await req.text();
+    if (new TextEncoder().encode(rawText).length > MAX_BODY_BYTES) {
+      return jsonResponse({ error: "Payload too large" }, 413);
+    }
+    const parsed = JSON.parse(rawText);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return jsonResponse({ error: "Invalid JSON object" }, 400);
     }
@@ -76,6 +123,10 @@ Deno.serve(async (req: Request) => {
       : "";
   if (!UUID_REGEX.test(installId)) {
     return jsonResponse({ error: "Invalid install_id" }, 400);
+  }
+
+  if (!checkRateLimit(`id:${installId}`, MAX_REQ_PER_INSTALL)) {
+    return jsonResponse({ error: "Rate limit exceeded" }, 429);
   }
 
   const supabase = createClient(supabaseUrl, serviceRoleKey);
@@ -115,9 +166,17 @@ Deno.serve(async (req: Request) => {
   const osVersion = sanitizeText(body.os_version, 48);
   const deviceModel = sanitizeText(body.device_model, 64);
   const appVersion = sanitizeText(body.app_version, 32);
-  if (!osVersion || !deviceModel || !appVersion) {
+  if (
+    !osVersion ||
+    !deviceModel ||
+    !appVersion ||
+    !APP_VERSION_REGEX.test(appVersion)
+  ) {
     return jsonResponse(
-      { error: "os_version, device_model, and app_version are required" },
+      {
+        error:
+          "Valid os_version, device_model, and app_version (X.Y.Z+N) are required",
+      },
       400,
     );
   }
