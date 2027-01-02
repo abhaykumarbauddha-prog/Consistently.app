@@ -511,9 +511,14 @@ class SettingsScreen extends ConsumerWidget {
                               if (found != null) {
                                 await showUpdateSheet(context, found);
                               } else {
+                                final err = ref
+                                    .read(updateStateProvider)
+                                    .errorMessage;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text(l10n.updateUpToDateMessage),
+                                    content: Text(
+                                      err ?? l10n.updateUpToDateMessage,
+                                    ),
                                   ),
                                 );
                               }
@@ -533,7 +538,11 @@ class SettingsScreen extends ConsumerWidget {
                     ListTile(
                       leading: const Icon(Icons.new_releases_outlined),
                       title: const Text("What's new"),
-                      subtitle: const Text('v0.1.0+1 release notes'),
+                      subtitle: Text(
+                        updateState.installedVersion.isNotEmpty
+                            ? 'v${updateState.installedVersion} release notes'
+                            : 'View release notes',
+                      ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push('/settings/whats-new'),
                     ),

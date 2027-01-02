@@ -118,8 +118,8 @@ curl -X POST "https://YOUR_PROJECT_REF.supabase.co/functions/v1/notify-release" 
       "Never Miss Twice rescue banner & 2-min focus handoff",
       "Weekly Pattern Autopsy & Identity Statement friction wall"
     ],
-    "download_url": "https://consistently.app/#download",
-    "template_url": "https://consistently.app/#template",
+    "download_url": "https://consistentlyapp.vercel.app/#download",
+    "template_url": "https://consistentlyapp.vercel.app/#template",
     "dry_run": true
   }'
 ```

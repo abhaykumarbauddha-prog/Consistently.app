@@ -249,5 +249,6 @@ jobs:
             echo "version.json already up to date."
           else
             git commit -m "chore(release): auto-update version.json to ${{ github.ref_name }} [skip ci]"
+            git pull --rebase -X ours origin main
             git push origin main
           fi

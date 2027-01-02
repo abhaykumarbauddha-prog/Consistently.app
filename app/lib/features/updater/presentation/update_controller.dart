@@ -134,19 +134,37 @@ class UpdateController extends Notifier<UpdateUiState> {
       );
     }
 
-    if (manifest != null &&
-        UpdatePolicy.shouldNotifyUser(
-          currentVersion: currentVersion,
-          currentBuild: currentBuild,
-          skippedVersion: skipped,
-          manifest: manifest,
-        )) {
-      state = state.copyWith(checking: false, availableManifest: manifest);
+    if (manifest == null) {
+      state = state.copyWith(
+        checking: false,
+        clearManifest: true,
+        errorMessage: manual
+            ? 'Could not reach update server. Check your connection and try again.'
+            : null,
+      );
+      return null;
+    }
+
+    if (UpdatePolicy.shouldNotifyUser(
+      currentVersion: currentVersion,
+      currentBuild: currentBuild,
+      skippedVersion: skipped,
+      manifest: manifest,
+    )) {
+      state = state.copyWith(
+        checking: false,
+        clearError: true,
+        availableManifest: manifest,
+      );
       await _showUpdateNotification(manifest.latestVersion);
       return manifest;
     }
 
-    state = state.copyWith(checking: false, clearManifest: true);
+    state = state.copyWith(
+      checking: false,
+      clearManifest: true,
+      clearError: true,
+    );
     return null;
   }
 
@@ -205,10 +223,16 @@ class UpdateController extends Notifier<UpdateUiState> {
         },
       );
       state = state.copyWith(downloading: false, progress: 1.0);
-      return await service.installVerifiedArtifact(
+      final launched = await service.installVerifiedArtifact(
         verifiedFile: file,
         artifact: artifact,
       );
+      if (!launched) {
+        state = state.copyWith(
+          errorMessage: 'Could not launch the installer for $platformKey.',
+        );
+      }
+      return launched;
     } catch (err) {
       state = state.copyWith(
         downloading: false,

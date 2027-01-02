@@ -257,7 +257,7 @@
 | `skipWallHardDayCapNote` | Monthly Hard Day quota reached (4/4 used). | इस महीने का कठिन दिन कोटा पूरा (4/4 उपयोग)। | `UNVERIFIED` |
 | `skipWallSkipForToday` | Skip for today | आज के लिए छोड़ें | `UNVERIFIED` |
 | `updateCheckToggleTitle` | Check for app updates | ऐप अपडेट जांचें | `UNVERIFIED` |
-| `updatePrivacyNote` | Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched. | केवल consistently.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं। | `UNVERIFIED` |
+| `updatePrivacyNote` | Only fetches consistentlyapp.vercel.app/version.json with zero user data or analytics. Your local habits stay untouched. | केवल consistentlyapp.vercel.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं। | `UNVERIFIED` |
 | `updateAvailableTitle` | Update available: v{version} | अपडेट उपलब्ध: v{version} | `UNVERIFIED` |
 | `updateAvailableCardSub` | Tap to see what's new and update safely. | क्या नया है देखने और सुरक्षित रूप से अपडेट करने के लिए टैप करें। | `UNVERIFIED` |
 | `updateWhatsNewLabel` | What's New | क्या नया है | `UNVERIFIED` |

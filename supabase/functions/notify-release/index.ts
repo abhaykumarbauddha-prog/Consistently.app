@@ -102,9 +102,9 @@ Deno.serve(async (req: Request) => {
 
   const dryRun = payload.dry_run !== false;
   const downloadUrl =
-    payload.download_url ?? "https://consistently.app/#download";
+    payload.download_url ?? "https://consistentlyapp.vercel.app/#download";
   const templateUrl =
-    payload.template_url ?? "https://consistently.app/#template";
+    payload.template_url ?? "https://consistentlyapp.vercel.app/#template";
   const releaseNotes = Array.isArray(payload.release_notes)
     ? payload.release_notes
     : [];
