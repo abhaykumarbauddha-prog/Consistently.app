@@ -535,34 +535,83 @@ function osLabel(osKey) {
   }
 }
 
+const LATEST_RELEASE_FALLBACK_URL =
+  "https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest";
+
 async function loadVersionManifest() {
   try {
-    const res = await fetch("./version.json", { cache: "no-store" });
+    const res = await fetch(`./version.json?t=${Date.now()}`, {
+      cache: "no-store",
+    });
     if (!res.ok) return null;
-    return await res.json();
+    const data = await res.json();
+    if (!data || typeof data.latest_version !== "string" || !data.latest_version.trim()) {
+      return null;
+    }
+    return data;
   } catch {
     return null;
   }
 }
 
+function formatPublishedDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-IN", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 function applyManifestAndOS(manifest) {
   const os = detectVisitorOS();
-  const version = manifest?.latest_version || "1.0.0";
-  const platforms = manifest?.platforms || {};
-
   const titleEl = document.getElementById("downloadVersionTitle");
-  if (titleEl) titleEl.textContent = `v${version}`;
-
+  const publishedEl = document.getElementById("downloadPublishedAt");
+  const heroBadgeEl = document.getElementById("heroVersionBadge");
+  const errorWrap = document.getElementById("downloadErrorWrap");
+  const downloadGrid = document.getElementById("downloadGrid");
   const heroBtn = document.getElementById("heroDownloadBtn");
   const allBtn = document.getElementById("heroAllPlatformsBtn");
+
+  if (!manifest) {
+    if (titleEl) titleEl.textContent = "Latest release";
+    if (publishedEl) publishedEl.textContent = "";
+    if (heroBadgeEl) heroBadgeEl.textContent = "Latest";
+    if (errorWrap) errorWrap.hidden = false;
+    if (downloadGrid) downloadGrid.hidden = true;
+    if (heroBtn) {
+      heroBtn.textContent = "View Latest Release on GitHub";
+      heroBtn.setAttribute("href", LATEST_RELEASE_FALLBACK_URL);
+      heroBtn.setAttribute("target", "_blank");
+      heroBtn.setAttribute("rel", "noopener noreferrer");
+    }
+    return;
+  }
+
+  if (errorWrap) errorWrap.hidden = true;
+  if (downloadGrid) downloadGrid.hidden = false;
+
+  const version = manifest.latest_version.trim();
+  const platforms = manifest.platforms || {};
+  const publishedDate = formatPublishedDate(manifest.published_at);
+
+  if (titleEl) titleEl.textContent = `Latest: v${version}`;
+  if (publishedEl) {
+    publishedEl.textContent = publishedDate ? ` (${publishedDate})` : "";
+  }
+  if (heroBadgeEl) heroBadgeEl.textContent = `Latest: v${version}`;
+
   if (heroBtn) {
     if (os === "ios") {
       heroBtn.textContent = "iOS Coming Soon — Get Notified ↓";
       heroBtn.setAttribute("href", "#waitlist");
+      heroBtn.removeAttribute("target");
       heroBtn.removeAttribute("rel");
       if (allBtn) allBtn.textContent = "Android & Desktop downloads";
     } else {
-      const targetUrl = platforms[os]?.download_url || "#download";
+      const targetUrl = platforms[os]?.download_url || LATEST_RELEASE_FALLBACK_URL;
       heroBtn.textContent = `Download v${version} for ${osLabel(os)} — Free ↓`;
       heroBtn.setAttribute("href", targetUrl);
       if (targetUrl.startsWith("https://")) {
@@ -581,14 +630,21 @@ function applyManifestAndOS(manifest) {
   // Hydrate each platform card from version.json
   ["android", "macos", "windows", "linux"].forEach((key) => {
     const p = platforms[key];
-    if (!p) return;
-
     const link = document.querySelector(`[data-link="${key}"]`);
-    if (link && p.download_url) {
-      link.setAttribute("href", p.download_url);
+    const meta = document.querySelector(`[data-meta="${key}"]`);
+    if (!p || !p.download_url) {
+      if (link) link.setAttribute("href", LATEST_RELEASE_FALLBACK_URL);
+      if (meta) meta.textContent = "Unavailable — see GitHub Releases";
+      return;
     }
 
-    const meta = document.querySelector(`[data-meta="${key}"]`);
+    if (link) {
+      link.setAttribute("href", p.download_url);
+      if (p.file_name) {
+        link.setAttribute("title", p.file_name);
+      }
+    }
+
     if (meta) {
       const sizeText = p.size_mb ? `${p.size_mb} MB` : "Direct release";
       meta.textContent = `v${version} • ${sizeText}`;
@@ -619,7 +675,7 @@ function applyManifestAndOS(manifest) {
   });
 
   // Render What's New bullets
-  const notes = Array.isArray(manifest?.release_notes)
+  const notes = Array.isArray(manifest.release_notes)
     ? manifest.release_notes
     : [];
   const whatsNewWrap = document.getElementById("whatsNewWrap");

@@ -77,7 +77,7 @@
 
             <div class="hero-download-actions">
               <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
-                Download v1.0.3 — Free
+                Download Latest — Free
                 <span aria-hidden="true">↓</span>
               </a>
               <a href="#screens" class="btn btn-secondary" id="heroAllPlatformsBtn">
@@ -85,7 +85,7 @@
               </a>
             </div>
             <p class="form-note" id="heroTrustBadges">
-              <strong>v1.0.3</strong> • ₹0 Free Forever • 100% Offline-First • No Account Required
+              <strong id="heroVersionBadge">Latest</strong> • ₹0 Free Forever • 100% Offline-First • No Account Required
             </p>
 
             <div class="platform-pills" aria-label="Supported platforms">
@@ -389,8 +389,19 @@
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Direct Downloads</span>
-            <h2>Get Consistently <span id="downloadVersionTitle">v1.0.3</span> — free, offline-first.</h2>
-            <p>Zero signup, zero tracking, zero ads. Hosted directly on GitHub Releases with SHA-256 verification.</p>
+            <h2>Get Consistently — free, offline-first.</h2>
+            <p>
+              <strong id="downloadVersionTitle">Latest release</strong>
+              <span id="downloadPublishedAt" class="muted"></span>
+              • Hosted directly on GitHub Releases with SHA-256 verification.
+            </p>
+          </div>
+
+          <div class="card" id="downloadErrorWrap" hidden style="margin-bottom: 18px;">
+            <p id="downloadErrorMessage" style="margin: 0 0 12px;">Couldn't load the latest version info.</p>
+            <a class="btn btn-secondary" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest" target="_blank" rel="noopener noreferrer">
+              View Latest Release on GitHub
+            </a>
           </div>
 
           <div class="download-grid" id="downloadGrid" aria-live="polite">
@@ -399,8 +410,8 @@
                 <h3>Android</h3>
                 <span class="download-tag">arm64 APK</span>
               </div>
-              <p class="download-meta" data-meta="android">v1.0.3 • Direct install</p>
-              <a class="btn btn-primary btn-block" data-link="android" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-android-arm64.apk" rel="noopener noreferrer">Download Android APK</a>
+              <p class="download-meta" data-meta="android">Loading latest release...</p>
+              <a class="btn btn-primary btn-block" data-link="android" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest" target="_blank" rel="noopener noreferrer">Download Android APK</a>
               <div class="checksum-row" data-checksum-wrap="android" hidden>
                 <code data-checksum="android"></code>
                 <button type="button" class="copy-btn" data-copy="android">Copy SHA-256</button>
@@ -412,8 +423,8 @@
                 <h3>macOS</h3>
                 <span class="download-tag">DMG</span>
               </div>
-              <p class="download-meta" data-meta="macos">v1.0.3 • macOS 12+</p>
-              <a class="btn btn-primary btn-block" data-link="macos" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-macos.dmg" rel="noopener noreferrer">Download macOS DMG</a>
+              <p class="download-meta" data-meta="macos">Loading latest release...</p>
+              <a class="btn btn-primary btn-block" data-link="macos" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest" target="_blank" rel="noopener noreferrer">Download macOS DMG</a>
               <div class="checksum-row" data-checksum-wrap="macos" hidden>
                 <code data-checksum="macos"></code>
                 <button type="button" class="copy-btn" data-copy="macos">Copy SHA-256</button>
@@ -425,8 +436,8 @@
                 <h3>Windows</h3>
                 <span class="download-tag">x64 ZIP</span>
               </div>
-              <p class="download-meta" data-meta="windows">v1.0.3 • Windows 10/11</p>
-              <a class="btn btn-primary btn-block" data-link="windows" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-windows-x64.zip" rel="noopener noreferrer">Download Windows ZIP</a>
+              <p class="download-meta" data-meta="windows">Loading latest release...</p>
+              <a class="btn btn-primary btn-block" data-link="windows" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest" target="_blank" rel="noopener noreferrer">Download Windows ZIP</a>
               <div class="checksum-row" data-checksum-wrap="windows" hidden>
                 <code data-checksum="windows"></code>
                 <button type="button" class="copy-btn" data-copy="windows">Copy SHA-256</button>
@@ -438,8 +449,8 @@
                 <h3>Linux</h3>
                 <span class="download-tag">x64 tar.gz</span>
               </div>
-              <p class="download-meta" data-meta="linux">v1.0.3 • GTK3 bundle</p>
-              <a class="btn btn-primary btn-block" data-link="linux" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/download/v1.0.3/consistently-v1.0.3-linux-x64.tar.gz" rel="noopener noreferrer">Download Linux tar.gz</a>
+              <p class="download-meta" data-meta="linux">Loading latest release...</p>
+              <a class="btn btn-primary btn-block" data-link="linux" href="https://github.com/abhaykumarbauddha-prog/Consistently.app/releases/latest" target="_blank" rel="noopener noreferrer">Download Linux tar.gz</a>
               <div class="checksum-row" data-checksum-wrap="linux" hidden>
                 <code data-checksum="linux"></code>
                 <button type="button" class="copy-btn" data-copy="linux">Copy SHA-256</button>
@@ -472,12 +483,12 @@
             </details>
             <details class="faq-item">
               <summary>Linux</summary>
-              <p>Extract the archive (<code>tar -xzf consistently-v1.0.0-linux-x64.tar.gz</code>), ensure execute permission (<code>chmod +x ./consistently</code>), and run <code>./consistently</code>.</p>
+              <p>Extract the archive (<code>tar -xzf consistently-&lt;version&gt;-linux-x64.tar.gz</code>), ensure execute permission (<code>chmod +x ./consistently</code>), and run <code>./consistently</code>.</p>
             </details>
           </div>
 
           <div class="whats-new" id="whatsNewWrap" hidden>
-            <h3>What's New in <span id="whatsNewVersion">v1.0.0</span></h3>
+            <h3>What's New in <span id="whatsNewVersion">Latest</span></h3>
             <ul class="checklist compact" id="whatsNewList"></ul>
           </div>
         </div>
@@ -491,7 +502,7 @@
               <span class="eyebrow">Release Alerts</span>
               <h2>Get iOS &amp; update notifications.</h2>
               <p>
-                Downloading v1.0.0 does <strong>not</strong> require an email. Subscribe only if you want alerts for future updates, the iOS launch, and the instant 30-day starter template.
+                Downloading the app does <strong>not</strong> require an email. Subscribe only if you want alerts for future updates, the iOS launch, and the instant 30-day starter template.
               </p>
               <div class="social-links">
                 <a href="https://www.youtube.com/channel/UCtrviG_8nt0ELasEbc5uq_A" target="_blank" rel="noopener noreferrer">YouTube Shorts ↗</a>
@@ -539,7 +550,7 @@
               </button>
 
               <p class="form-feedback" id="mainFormFeedback" role="status" aria-live="polite"></p>
-              <p class="form-note">Emails are used only for release &amp; iOS updates (no signup needed to download v1.0.0). See our <a href="https://github.com/abhaykumarbauddha-prog/Consistently.app/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+              <p class="form-note">Emails are used only for release &amp; iOS updates (no signup needed to download). See our <a href="https://github.com/abhaykumarbauddha-prog/Consistently.app/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
             </form>
           </div>
         </div>
