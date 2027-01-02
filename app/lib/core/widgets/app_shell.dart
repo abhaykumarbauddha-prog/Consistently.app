@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'brand_logo.dart';
 
 /// Responsive app shell: bottom NavigationBar below 800px, NavigationRail at/above 800px.
 class AppShell extends StatelessWidget {
@@ -56,12 +57,9 @@ class AppShell extends StatelessWidget {
                   selectedIndex: navigationShell.currentIndex,
                   onDestinationSelected: _onSelect,
                   labelType: NavigationRailLabelType.all,
-                  leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Icon(
-                      Icons.grid_on_rounded,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                  leading: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: BrandLogo(size: 36, borderRadius: 9),
                   ),
                   destinations: localizedDestinations
                       .map(

@@ -96,6 +96,18 @@ a {
   letter-spacing: -0.02em;
 }
 
+.brand-logo-picture {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  display: block;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
 .brand-mark {
   display: grid;
   grid-template-columns: repeat(2, 6px);

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.10.4
@@ -87,13 +87,15 @@ flutter:
   assets:
     - assets/CHANGELOG.md
     - assets/brand/icon.png
+    - assets/brand/icon_dark.png
+    - assets/brand/icon_light.png
 
 flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
   image_path: "assets/brand/icon.png"
-  adaptive_icon_background: "#000000"
+  adaptive_icon_background: "#0B0E15"
   adaptive_icon_foreground: "assets/brand/icon.png"
   macos:
     generate: true
@@ -103,11 +105,15 @@ flutter_launcher_icons:
     image_path: "assets/brand/icon.png"
 
 flutter_native_splash:
-  color: "#000000"
-  image: "assets/brand/icon.png"
+  color: "#F8FAFB"
+  image: "assets/brand/icon_light.png"
+  color_dark: "#091014"
+  image_dark: "assets/brand/icon_dark.png"
   android_12:
-    image: "assets/brand/icon.png"
-    color: "#000000"
+    color: "#F8FAFB"
+    image: "assets/brand/icon_light.png"
+    color_dark: "#091014"
+    image_dark: "assets/brand/icon_dark.png"
 
   # To add assets to your application, add an assets section, like this:
   # assets:

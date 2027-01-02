@@ -20,6 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/png" href="assets/logo-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="assets/logo-light.png" media="(prefers-color-scheme: light)" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -29,9 +31,10 @@
     <header class="nav">
       <div class="container nav-inner">
         <a href="#top" class="brand" aria-label="Consistently home">
-          <span class="brand-mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
+          <picture class="brand-logo-picture" aria-hidden="true">
+            <source srcset="assets/logo-light.png" media="(prefers-color-scheme: light)" />
+            <img src="assets/logo-dark.png" alt="" class="brand-logo-img" width="28" height="28" />
+          </picture>
           <span class="brand-name">Consistently</span>
           <span class="brand-badge">BETA</span>
         </a>
@@ -510,9 +513,10 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
+          <picture class="brand-logo-picture" aria-hidden="true">
+            <source srcset="assets/logo-light.png" media="(prefers-color-scheme: light)" />
+            <img src="assets/logo-dark.png" alt="" class="brand-logo-img" width="24" height="24" />
+          </picture>
           <span>consistently.app</span>
         </div>
         <p class="footer-copy">Built in public · Student developer + discipline · © <span id="year">2026</span></p>
