@@ -65,11 +65,25 @@ class PrivacyTelemetryCard extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: theme.colorScheme.outlineVariant),
                   ),
-                  child: SelectableText(
-                    previewJson,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontFamily: 'monospace',
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SelectableText(
+                        previewJson,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Server-side only: derives coarse country_code & region in memory from edge headers (IP is never logged or stored).',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.7,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

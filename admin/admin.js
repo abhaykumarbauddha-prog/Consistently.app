@@ -14,7 +14,46 @@ const client = window.supabase.createClient(
 );
 
 let realtimeChannel = null;
+let pollingTimer = null;
 let cachedDevices = [];
+
+function formatIst(isoOrDate) {
+  const date = isoOrDate ? new Date(isoOrDate) : new Date();
+  if (Number.isNaN(date.getTime())) return "—";
+  return (
+    date.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }) + " IST"
+  );
+}
+
+function setConnectionStatus(mode, label) {
+  const badge = document.getElementById("liveBadge");
+  const text = document.getElementById("liveStatusText");
+  if (!badge || !text) return;
+  badge.classList.remove("polling", "offline");
+  if (mode === "polling") badge.classList.add("polling");
+  if (mode === "offline") badge.classList.add("offline");
+  text.textContent = label;
+}
+
+function setMetricValue(id, value, hasAnyDevices) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!hasAnyDevices) {
+    el.textContent = "No data yet";
+    el.classList.add("empty-text");
+    return;
+  }
+  el.classList.remove("empty-text");
+  el.textContent = String(value ?? 0);
+}
 
 const loginView = document.getElementById("loginView");
 const unauthView = document.getElementById("unauthorizedView");
@@ -168,13 +207,34 @@ async function refreshMetrics() {
   }
 
   const s = summary.data || {};
-  document.getElementById("kpiLiveNow").textContent = String(s.live_now ?? 0);
-  document.getElementById("kpiDau").textContent = String(s.dau_24h ?? 0);
-  document.getElementById("kpiWau").textContent = String(s.wau_7d ?? 0);
-  document.getElementById("kpiMau").textContent = String(s.mau_30d ?? 0);
-  document.getElementById("kpiWaitlist").textContent = String(
-    s.total_waitlist ?? 0,
-  );
+  const hasDevices = Number(s.total_devices ?? 0) > 0;
+  setMetricValue("kpiLiveNow", s.live_now, hasDevices);
+  setMetricValue("kpiTodayIst", s.today_ist_devices, hasDevices);
+  setMetricValue("kpiDau", s.dau_24h, hasDevices);
+  setMetricValue("kpiWau", s.wau_7d, hasDevices);
+  setMetricValue("kpiMau", s.mau_30d, hasDevices);
+
+  const waitlistEl = document.getElementById("kpiWaitlist");
+  if (waitlistEl) {
+    const wCount = Number(s.total_waitlist ?? 0);
+    waitlistEl.textContent = wCount > 0 ? String(wCount) : "No data yet";
+    waitlistEl.classList.toggle("empty-text", wCount === 0);
+  }
+
+  // Ingestion Health panel
+  const lastHbEl = document.getElementById("healthLastHeartbeat");
+  if (lastHbEl) {
+    lastHbEl.textContent = s.last_heartbeat_at
+      ? formatIst(s.last_heartbeat_at)
+      : "No heartbeats yet";
+  }
+  const new24El = document.getElementById("healthNew24h");
+  if (new24El) new24El.textContent = String(s.new_devices_24h ?? 0);
+  const err24El = document.getElementById("healthErrors24h");
+  if (err24El) err24El.textContent = String(s.edge_errors_24h ?? 0);
+
+  // Server-side GitHub Release downloads (no token in browser)
+  await refreshReleaseDownloads();
 
   renderBars("osBars", osRes.data || [], "platform");
   renderBars("versionBars", verRes.data || [], "app_version");
@@ -186,11 +246,55 @@ async function refreshMetrics() {
     osRes.error || verRes.error || geoRes.error || devRes.error;
   document.getElementById("lastUpdated").textContent = breakdownErr
     ? `Partial update error: ${breakdownErr.message}`
-    : `Last updated: ${new Date().toLocaleTimeString()}`;
+    : `Last updated: ${formatIst()}`;
+}
+
+async function refreshReleaseDownloads() {
+  const el = document.getElementById("kpiDownloads");
+  if (!el) return;
+  try {
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData?.session?.access_token;
+    if (!token) return;
+    const res = await fetch(
+      `${ADMIN_SUPABASE_CONFIG.url}/functions/v1/admin-release-stats`,
+      {
+        headers: {
+          apikey: ADMIN_SUPABASE_CONFIG.anonKey,
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    if (!res.ok) {
+      el.textContent = "Unavailable";
+      el.classList.add("empty-text");
+      return;
+    }
+    const payload = await res.json();
+    el.classList.remove("empty-text");
+    el.textContent = String(payload.total_downloads ?? 0);
+  } catch {
+    el.textContent = "Unavailable";
+    el.classList.add("empty-text");
+  }
+}
+
+function startPollingFallback() {
+  if (pollingTimer) return;
+  setConnectionStatus("polling", "Polling (60s fallback)");
+  pollingTimer = setInterval(() => refreshMetrics(), 60000);
+}
+
+function stopPollingFallback() {
+  if (pollingTimer) {
+    clearInterval(pollingTimer);
+    pollingTimer = null;
+  }
 }
 
 function startRealtime() {
   if (realtimeChannel) return;
+  setConnectionStatus("polling", "Connecting...");
   realtimeChannel = client
     .channel("telemetry-live")
     .on(
@@ -198,14 +302,27 @@ function startRealtime() {
       { event: "*", schema: "public", table: "telemetry_active_devices" },
       () => refreshMetrics(),
     )
-    .subscribe();
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") {
+        stopPollingFallback();
+        setConnectionStatus("realtime", "Realtime: Connected");
+      } else if (
+        status === "CHANNEL_ERROR" ||
+        status === "TIMED_OUT" ||
+        status === "CLOSED"
+      ) {
+        startPollingFallback();
+      }
+    });
 }
 
 function stopRealtime() {
+  stopPollingFallback();
   if (realtimeChannel) {
     client.removeChannel(realtimeChannel);
     realtimeChannel = null;
   }
+  setConnectionStatus("offline", "Disconnected");
 }
 
 async function enterIfAdmin() {

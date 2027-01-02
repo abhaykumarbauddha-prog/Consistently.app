@@ -168,11 +168,58 @@ input, select {
 }
 
 .kpi-value {
-  font-size: 30px;
+  font-size: 28px;
   letter-spacing: -0.02em;
 }
 
+.kpi-value.empty-text {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
 .kpi-value.accent { color: var(--accent); }
+
+.section-caption {
+  margin: 0 0 12px;
+}
+
+.health-card {
+  margin-bottom: 16px;
+}
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.health-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.live-pill.polling {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.live-pill.polling .pulse {
+  background: #fbbf24;
+}
+
+.live-pill.offline {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.live-pill.offline .pulse {
+  background: #f87171;
+  animation: none;
+}
 
 .two-col {
   display: grid;

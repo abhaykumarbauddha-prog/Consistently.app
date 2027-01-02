@@ -57,8 +57,8 @@
           </div>
           <div class="topbar-actions">
             <span class="live-pill" id="liveBadge">
-              <span class="pulse" aria-hidden="true"></span>
-              Realtime
+              <span class="pulse" id="livePulse" aria-hidden="true"></span>
+              <span id="liveStatusText">Connecting...</span>
             </span>
             <span class="muted small" id="lastUpdated">Last updated: —</span>
             <button type="button" class="btn" id="refreshBtn">Refresh</button>
@@ -66,29 +66,63 @@
           </div>
         </header>
 
+        <p class="muted small section-caption">
+          <strong>Opt-in active devices (subset of users)</strong> — telemetry defaults to OFF and did not exist before v1.0.1. "Today" uses IST (Asia/Kolkata).
+        </p>
+
         <!-- KPI Row -->
         <div class="kpi-grid">
           <article class="card kpi-card">
-            <span class="kpi-label">Opt-In Live (10m)</span>
-            <strong class="kpi-value accent" id="kpiLiveNow">0</strong>
+            <span class="kpi-label">Opt-in Active (Live 10m)</span>
+            <strong class="kpi-value accent" id="kpiLiveNow">No data yet</strong>
           </article>
           <article class="card kpi-card">
-            <span class="kpi-label">Opt-In DAU (24h)</span>
-            <strong class="kpi-value" id="kpiDau">0</strong>
+            <span class="kpi-label">Opt-in Active (Today IST)</span>
+            <strong class="kpi-value" id="kpiTodayIst">No data yet</strong>
           </article>
           <article class="card kpi-card">
-            <span class="kpi-label">Opt-In WAU (7d)</span>
-            <strong class="kpi-value" id="kpiWau">0</strong>
+            <span class="kpi-label">Opt-in Active (24h)</span>
+            <strong class="kpi-value" id="kpiDau">No data yet</strong>
           </article>
           <article class="card kpi-card">
-            <span class="kpi-label">Opt-In MAU (30d)</span>
-            <strong class="kpi-value" id="kpiMau">0</strong>
+            <span class="kpi-label">Opt-in Active (7d)</span>
+            <strong class="kpi-value" id="kpiWau">No data yet</strong>
           </article>
           <article class="card kpi-card">
-            <span class="kpi-label">Waitlist / Update Subs</span>
+            <span class="kpi-label">Opt-in Active (30d)</span>
+            <strong class="kpi-value" id="kpiMau">No data yet</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">GitHub Release Downloads</span>
+            <strong class="kpi-value" id="kpiDownloads">Loading...</strong>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Waitlist Signups</span>
             <strong class="kpi-value" id="kpiWaitlist">0</strong>
           </article>
         </div>
+
+        <!-- Ingestion Health Panel -->
+        <article class="card health-card">
+          <div class="card-head">
+            <h2>Ingestion Health</h2>
+            <span class="muted small">Telemetry pipeline diagnostics (IST)</span>
+          </div>
+          <div class="health-grid">
+            <div class="health-item">
+              <span class="kpi-label">Last heartbeat received</span>
+              <strong id="healthLastHeartbeat">No heartbeats yet</strong>
+            </div>
+            <div class="health-item">
+              <span class="kpi-label">New devices added (24h)</span>
+              <strong id="healthNew24h">0</strong>
+            </div>
+            <div class="health-item">
+              <span class="kpi-label">Edge-function errors (24h)</span>
+              <strong id="healthErrors24h">0</strong>
+            </div>
+          </div>
+        </article>
 
         <!-- Charts Grid -->
         <div class="two-col">
@@ -142,6 +176,6 @@
       </section>
     </main>
 
-    <script src="admin.js?v=3"></script>
+    <script src="admin.js?v=4"></script>
   </body>
 </html>

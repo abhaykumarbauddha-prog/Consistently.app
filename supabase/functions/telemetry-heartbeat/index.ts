@@ -87,6 +87,9 @@ Deno.serve(async (req: Request) => {
       .delete()
       .eq("install_id", installId);
     if (error) {
+      await supabase
+        .from("telemetry_ingestion_errors")
+        .insert({ error_code: "opt_out_failed" });
       return jsonResponse({ error: "Failed to delete telemetry row" }, 500);
     }
     return jsonResponse({ ok: true, opted_out: true });
@@ -156,6 +159,9 @@ Deno.serve(async (req: Request) => {
     );
 
   if (upsertError) {
+    await supabase
+      .from("telemetry_ingestion_errors")
+      .insert({ error_code: "active_device_upsert_failed" });
     return jsonResponse({ error: "Failed to record heartbeat" }, 500);
   }
 
@@ -189,6 +195,9 @@ Deno.serve(async (req: Request) => {
   );
   if (dailyError) {
     console.error("telemetry_daily_stats upsert failed:", dailyError.message);
+    await supabase
+      .from("telemetry_ingestion_errors")
+      .insert({ error_code: "daily_stats_upsert_failed" });
   }
 
   // Return minimal ack with zero IP or personal metadata echoed back
