@@ -12,6 +12,8 @@ Thumbs.db
 *.log
 .env
 .env.local
+__pycache__/
+*.pyc
 
 # Xcode local SwiftPM configuration (keep Package.resolved tracked)
 **/xcshareddata/swiftpm/configuration/
