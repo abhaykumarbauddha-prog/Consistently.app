@@ -182,8 +182,11 @@ async function refreshMetrics() {
   cachedDevices = devRes.data || [];
   renderDevicesTable();
 
-  document.getElementById("lastUpdated").textContent =
-    `Last updated: ${new Date().toLocaleTimeString()}`;
+  const breakdownErr =
+    osRes.error || verRes.error || geoRes.error || devRes.error;
+  document.getElementById("lastUpdated").textContent = breakdownErr
+    ? `Partial update error: ${breakdownErr.message}`
+    : `Last updated: ${new Date().toLocaleTimeString()}`;
 }
 
 function startRealtime() {

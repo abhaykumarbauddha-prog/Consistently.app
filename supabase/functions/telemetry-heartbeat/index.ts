@@ -43,7 +43,14 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
-    return jsonResponse({ ok: true }, 204);
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "POST, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey",
+      },
+    });
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -170,7 +177,7 @@ Deno.serve(async (req: Request) => {
     .eq("app_version", appVersion)
     .gte("last_seen_at", `${statDate}T00:00:00Z`);
 
-  await supabase.from("telemetry_daily_stats").upsert(
+  const { error: dailyError } = await supabase.from("telemetry_daily_stats").upsert(
     {
       stat_date: statDate,
       platform,
@@ -180,6 +187,9 @@ Deno.serve(async (req: Request) => {
     },
     { onConflict: "stat_date,platform,country_code,app_version" },
   );
+  if (dailyError) {
+    console.error("telemetry_daily_stats upsert failed:", dailyError.message);
+  }
 
   // Return minimal ack with zero IP or personal metadata echoed back
   return jsonResponse({ ok: true });

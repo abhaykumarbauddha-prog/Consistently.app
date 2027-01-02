@@ -54,7 +54,7 @@ class TelemetryService {
             headers: <String, String>{
               'Content-Type': 'application/json',
               if (anonKey.isNotEmpty) 'apikey': anonKey,
-              if (anonKey.isNotEmpty) 'Authorization': 'Bearer $anonKey',
+              if (anonKey.startsWith('eyJ')) 'Authorization': 'Bearer $anonKey',
             },
             body: jsonEncode(sanitized),
           )
@@ -77,7 +77,7 @@ class TelemetryService {
             headers: <String, String>{
               'Content-Type': 'application/json',
               if (anonKey.isNotEmpty) 'apikey': anonKey,
-              if (anonKey.isNotEmpty) 'Authorization': 'Bearer $anonKey',
+              if (anonKey.startsWith('eyJ')) 'Authorization': 'Bearer $anonKey',
             },
             body: jsonEncode(<String, String>{
               'action': 'opt_out',
