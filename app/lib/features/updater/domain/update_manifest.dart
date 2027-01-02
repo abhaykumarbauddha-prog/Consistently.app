@@ -29,7 +29,7 @@ class PlatformUpdateArtifact {
   }
 }
 
-/// Static, zero-tracking manifest fetched from `https://consistently.app/version.json`.
+/// Static, zero-tracking manifest fetched from `https://consistentlyapp.vercel.app/version.json`.
 class UpdateManifest {
   const UpdateManifest({
     required this.latestVersion,

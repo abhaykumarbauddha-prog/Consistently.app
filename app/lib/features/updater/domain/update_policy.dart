@@ -9,7 +9,8 @@ const String distributionChannel = String.fromEnvironment(
 /// Pure-Dart version comparison, throttling, and privacy policy for updates.
 abstract final class UpdatePolicy {
   /// Default manifest URL (zero tracking, static JSON).
-  static const String manifestUrl = 'https://consistently.app/version.json';
+  static const String manifestUrl =
+      'https://consistentlyapp.vercel.app/version.json';
 
   /// Minimum interval between automatic background update checks.
   static const Duration checkInterval = Duration(hours: 24);
