@@ -837,7 +837,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get updatePrivacyNote =>
-      'केवल consistently.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं।';
+      'केवल consistentlyapp.vercel.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं।';
 
   @override
   String updateAvailableTitle(String version) {

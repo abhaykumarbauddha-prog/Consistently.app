@@ -336,7 +336,7 @@
   "skipWallHardDayCapNote": "Monthly Hard Day quota reached (4/4 used).",
   "skipWallSkipForToday": "Skip for today",
   "updateCheckToggleTitle": "Check for app updates",
-  "updatePrivacyNote": "Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.",
+  "updatePrivacyNote": "Only fetches consistentlyapp.vercel.app/version.json with zero user data or analytics. Your local habits stay untouched.",
   "updateAvailableTitle": "Update available: v{version}",
   "@updateAvailableTitle": {
     "placeholders": {

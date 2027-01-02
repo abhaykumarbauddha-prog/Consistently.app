@@ -1616,7 +1616,7 @@ abstract class AppLocalizations {
   /// No description provided for @updatePrivacyNote.
   ///
   /// In en, this message translates to:
-  /// **'Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.'**
+  /// **'Only fetches consistentlyapp.vercel.app/version.json with zero user data or analytics. Your local habits stay untouched.'**
   String get updatePrivacyNote;
 
   /// No description provided for @updateAvailableTitle.

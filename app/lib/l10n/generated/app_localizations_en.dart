@@ -836,7 +836,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updatePrivacyNote =>
-      'Only fetches consistently.app/version.json with zero user data or analytics. Your local habits stay untouched.';
+      'Only fetches consistentlyapp.vercel.app/version.json with zero user data or analytics. Your local habits stay untouched.';
 
   @override
   String updateAvailableTitle(String version) {

@@ -226,3 +226,28 @@ jobs:
           generate_release_notes: true
           files: |
             release-assets/*
+
+      - name: Checkout main to auto-update version.json
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          clean: false
+
+      - name: Auto-update version.json with version, build, sizes, and SHA-256 checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          ASSETS_DIR: release-assets
+        run: python3 scripts/update_version_json.py
+
+      - name: Commit and push updated version.json to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          if git diff --cached --quiet; then
+            echo "version.json already up to date."
+          else
+            git commit -m "chore(release): auto-update version.json to ${{ github.ref_name }} [skip ci]"
+            git push origin main
+          fi

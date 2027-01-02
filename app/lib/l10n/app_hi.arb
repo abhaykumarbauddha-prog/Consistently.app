@@ -253,7 +253,7 @@
   "skipWallHardDayCapNote": "इस महीने का कठिन दिन कोटा पूरा (4/4 उपयोग)।",
   "skipWallSkipForToday": "आज के लिए छोड़ें",
   "updateCheckToggleTitle": "ऐप अपडेट जांचें",
-  "updatePrivacyNote": "केवल consistently.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं।",
+  "updatePrivacyNote": "केवल consistentlyapp.vercel.app/version.json लाता है — कोई उपयोगकर्ता डेटा या एनालिटिक्स नहीं। आपकी स्थानीय आदतें सुरक्षित रहती हैं।",
   "updateAvailableTitle": "अपडेट उपलब्ध: v{version}",
   "updateAvailableCardSub": "क्या नया है देखने और सुरक्षित रूप से अपडेट करने के लिए टैप करें।",
   "updateWhatsNewLabel": "क्या नया है",
